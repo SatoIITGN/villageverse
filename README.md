@@ -13,7 +13,7 @@ A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is sl
 | W A S D, mouse | Walk and look around |
 | Shift, Space | Run, jump |
 | F | Get on or off a bike or the saucer |
-| E | Ring the bell, get in the plane |
+| E | Open or close a door, ring the bell, get in the plane |
 | C, T | View, time of day |
 | Tab | Open the menu |
 
