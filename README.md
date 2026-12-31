@@ -1,6 +1,6 @@
 # Villageverse
 
-A 3D browser game set in a real village in Kolhapur district, Maharashtra. Walk the lanes, step into two homes and Ramling Mandir, ride a motorcycle or bicycle, and fly a plane or a flying saucer, even through the canal tunnel to Naratwade.
+A 3D browser game set in a real village in Kolhapur district, Maharashtra. Walk the lanes, step into any house or Ramling Mandir, climb the stairs of two-storey homes, ride a motorcycle or bicycle, and fly a plane or a flying saucer, even through the canal tunnel to Naratwade.
 
 ## Play
 
@@ -12,10 +12,15 @@ A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is sl
 | --- | --- |
 | W A S D, mouse | Walk and look around |
 | Shift, Space | Run, jump |
-| F | Get on or off a bike or the saucer |
+| F | Get on or off a bike or the saucer, or sit behind a friend |
 | E | Open or close a door, ring the bell, get in the plane |
 | C, T | View, time of day |
+| Click, X | Shoot at other players, only when sitting behind a driver |
 | Tab | Open the menu |
+
+## Play together
+
+Press O to make a group and share its code (up to 8 players). Two players fit on every bicycle, motorcycle, saucer and plane: one drives, and the one behind does the shooting. Everybody in a group needs the same version of the game, so reload the page after an update.
 
 ## Files
 
@@ -23,4 +28,4 @@ A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is sl
 
 ## Credits
 
-Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the two open homes are an artist's guess, not a record of real homes.
+Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.

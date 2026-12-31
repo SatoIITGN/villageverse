@@ -87,7 +87,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
     <div class="two s2"><button type="button" id="pback">Back</button><button type="button" id="pgo" class="big">Build this place</button></div>
   </section>
   <h1 lang="en" class="vv">Villageverse<small>Walk, ride and fly through a real village</small></h1>
-  <p>Wander or ride through the real lanes, step into two homes, ring the bell at Ramling Mandir, and go down to the Dudhaganga. Everything within 1 km of the Grampanchayat is open.</p>
+  <p>Wander or ride through the real lanes, step into any house, ring the bell at Ramling Mandir, and go down to the Dudhaganga. Everything within 1 km of the Grampanchayat is open.</p>
   <div id="loading"><div id="bar"><i></i></div><div id="load" role="status">Getting ready</div></div>
   <div id="fail" hidden><p id="failsay" role="alert"></p><button type="button" id="failtry">Try again</button><button type="button" id="failback">Choose another place</button></div>
   <button id="go" disabled>Waking up the village</button>
@@ -98,12 +98,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
     <label>Graphics<select id="gsel"><option value="">Automatic</option><option value="2">High, with river reflections</option><option value="1">Medium</option><option value="0">Low, for phones</option></select></label>
     <label>Time of day<select id="tsel"><option value="0">Morning</option><option value="1">Noon</option><option value="2" selected>Golden hour</option><option value="3">Sunset</option><option value="4">Night</option></select></label>
   </div>
-  <dl><dt>W A S D</dt><dd>Walk</dd><dt>Mouse</dt><dd>Look around (click the view first)</dd><dt>Shift</dt><dd>Run</dd><dt>E</dt><dd>Ring the bell, get in the plane</dd><dt>F</dt><dd>Ride a motorcycle or bicycle</dd><dt>C</dt><dd>See yourself from behind</dd></dl>
+  <dl><dt>W A S D</dt><dd>Walk</dd><dt>Mouse</dt><dd>Look around (click the view first)</dd><dt>Shift</dt><dd>Run</dd><dt>E</dt><dd>Open or close a door, ring the bell, get in the plane</dd><dt>F</dt><dd>Ride a motorcycle or bicycle</dd><dt>C</dt><dd>See yourself from behind</dd></dl>
   <details><summary>Plane settings</summary><div class="opts">
     <label>Flying mode<select id="easy"><option value="1">Easy, stays level</option><option value="0">Real, can loop and stall</option></select></label>
     <label>↑ key raises the nose<input type="checkbox" id="inv"></label></div></details>
   <button type="button" id="gochange" hidden>Choose another place</button>
-  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The temple, two homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
+  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The temple, furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
 </main>
 
 <style>
@@ -151,7 +151,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <div id="leave" class="sheet" hidden role="dialog" aria-labelledby="leaveh"><h2 id="leaveh">Leave this game?</h2><p>You go back to the start page.</p><div class="pair two"><button id="leaveyes">Go to home page</button><button class="shut">Keep playing</button></div></div>
   <div id="touch"><button id="updo">Up</button><button id="dndo">Down</button><button id="run" aria-pressed="false">Run</button><button id="jump">Jump</button><button id="fire">Shoot</button><div id="pad"><div id="nub"></div></div><button id="brake">Brake</button><div id="lever"><div id="lv"></div><span>Power</span></div></div>
   <div id="card" hidden><h2></h2><p></p><button></button></div><div id="paused" hidden>Paused</div>
-  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>F</dt><dd>Get on or off a bike (blue dots on the map)</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>E</dt><dd>Ring the bell, get in the plane</dd><dt>G</dt><dd>Go to a place</dd><dt>C T</dt><dd>View, time of day</dd><dt>Click, X</dt><dd>Shoot, on foot or in the saucer</dd><dt>Saucer</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, F land</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P R</dt><dd>Sound, pause, back to the start</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>G</dt><dd>Get out and walk, once stopped</dd><dt>C T</dt><dd>View, time of day</dd><dt>X</dt><dd>Shoot</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
+  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>F</dt><dd>Get on or off a bike or the saucer, or sit behind a friend</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>E</dt><dd>Open or close a door, ring the bell, get in the plane</dd><dt>G</dt><dd>Go to a place</dd><dt>C T</dt><dd>View, time of day</dd><dt>Click, X</dt><dd>Shoot at other players, only from the seat behind a friend</dd><dt>Saucer</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, F land</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P R</dt><dd>Sound, pause, back to the start</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>G</dt><dd>Get out and walk, once stopped</dd><dt>C T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
 </div>
 <script src="map.js"></script>
 <script src="models.js"></script>
@@ -238,11 +238,11 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
    Public relays are used only so that players with the same code can find each other; what they carry is encrypted with the code.
    Everything received from others is treated as plain data: numbers are checked, text is only ever shown as text. */
 (() => {
-  const APP = "sulambi-walk-game-4", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = 6;
+  const APP = "villageverse-5", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = 6;
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, W = sim.W;
   const el = { box: $("#group"), out: $("#gout"), in: $("#gin"), name: $("#gname"), look: $("#glook"), code: $("#gcode"), say: $("#gsay"), state: $("#gstate"), list: $("#glist"), chat: $("#chat"), line: $("#chat input"), mic: $("#bmic"), tags: $("#pals") };
   const awake = () => [...(resting() || !G.id ? [] : [G.id]), ...[...friends.values()].filter(f => f.name && !f.away).map(f => f.id)].sort();
-  const G = window.pals = { tick, labels, map, time, id: null, note: (...a) => note(...a), resting: () => resting(), list: () => [...friends.values()],
+  const G = window.pals = { tick, labels, map, time, id: null, note: (...a) => note(...a), hello: () => hello(), door: (i, on) => { if (room && friends.size) send.d.send([on ? i + 1 : -i - 1]).catch(() => {}); }, me: () => mirrorMe(), resting: () => resting(), list: () => [...friends.values()],
     // The awake player with the lowest id moves the wild animals for all.
     bossId: () => awake()[0], boss: () => !room || !friends.size || awake()[0] === G.id,
     tell: (n, d, target) => { if (room && friends.size) send[n].send(d, target ? { target } : undefined).catch(() => {}); }, get relay() { return relayState; }, get size() { return friends.size; }, get friends() { return [...friends.values()].map(f => ({ name: f.name, mode: f.cur?.[0], relayed: f.relayed, x: f.x, y: f.y, z: f.z, heard: f.level, bodyShown: f.body ? !f.body.hide : null })); } };
@@ -320,7 +320,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     } catch (e) { console.error(e); room = null; return void (el.say.textContent = "Could not connect here. Open the game file directly in your browser. (" + e.message + ")"); }
     code = c; joinedAt = performance.now(); warned = false; clock = [mine ? 1 : 0, sim.hourIndex]; el.say.textContent = "";
     const act = n => room.makeAction(n);
-    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k") };
+    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d") };
+    send.d.onMessage((d, { peerId }) => { const D = sim.hd.doors; if (!friends.has(peerId) || !Array.isArray(d) || d.length > 1500) return; for (const v of d) if (Number.isInteger(v) && v && D[Math.abs(v) - 1]) sim.hd.setDoor(D[Math.abs(v) - 1], v > 0, true); });
     send.k.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length == 2) f.left = d.map((v, i) => Array.isArray(v) && v.length == (i ? 7 : 3) && v.every(Number.isFinite) ? v : null); });
     room.getSelf().then(s => { G.id = s.peerId; }).catch(() => {});
     for (const n of ["a", "h", "g", "b"]) send[n].onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f) window.wild?.hear(n, d, f); });
@@ -328,6 +329,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       if (friends.size >= MAX - 1 || friends.has(peerId)) return;
       add(peerId);
       hello(peerId); leftSent = "";
+      { const o = sim.hd.doors.map((D, i) => D.open ? i + 1 : 0).filter(Boolean); if (o.length) send.d.send(o, { target: peerId }).catch(() => {}); }
       if (clock[0]) send.t.send(clock, { target: peerId }).catch(() => {});
       if (stream) room.addStream(stream, { target: peerId }).catch(e => console.warn(e));
     });
@@ -337,10 +339,10 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       if (e.code == "room-full" && !friends.size) { leave(); open(); el.say.textContent = "That group is full. Up to 8 people can play together."; }
       else if (e.code == "peer-connect-failed" && !warned) { warned = true; sim.toast("Still trying to reach a friend", relayState == "ready" ? "The first try failed. The game keeps trying through the relay." : "The direct way is blocked and the relay cannot be reached. Press O to see what to do."); }
     });
-    send.s.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length < 14 && "wbcsf".includes(d[0]) && d.slice(1).every(Number.isFinite)) { f.seen = performance.now(); f.buf.push([f.seen, d]); if (f.buf.length > 40) f.buf.shift(); } });
+    send.s.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length < 14 && typeof d[0] == "string" && "wbcsfp".includes(d[0]) && d.slice(1).every(Number.isFinite)) { f.seen = performance.now(); f.buf.push([f.seen, d]); if (f.buf.length > 40) f.buf.shift(); } });
     send.i.onMessage((d, { peerId }) => {
       const f = friends.get(peerId); if (!f || !d || typeof d != "object") return;
-      const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true;
+      const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " is sitting behind you", "You drive. " + f.name + " can shoot."); note(null, f.name + " got on behind you"); } } }
       const look = num(d.l | 0, 0, LOOKS - 1); if (look != f.look) { release(f); f.look = look; }
       if (!known) { note(null, f.name + " joined"); sim.toast(f.name + " is here", "Look for the name above their head, or press O to go to them."); }
       paint();
@@ -381,7 +383,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     if (t != leftSent) { leftSent = t; send.k.send(d).catch(() => {}); }
   }
 
-  const hello = target => { if (room) send.i.send({ n: myName(), l: +el.look.value || 0, m: !!stream, a: resting() }, target ? { target } : undefined).catch(() => {}); };
+  const hello = target => { if (room) send.i.send({ n: myName(), l: +el.look.value || 0, m: !!stream, a: resting(), p: sim.ride.pillion.id || "" }, target ? { target } : undefined).catch(() => {}); };
   const resting = () => document.hidden || !!window.rec4k?.busy || !$("#paused").hidden;
   let rested = false;
 
@@ -393,6 +395,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     const r = v => Math.round(v * 1000) / 1000, m = sim.mode, c = sim.ride.cur; let d;
     if (m == "fly" || m == "crash" || m == "landed") { const p = sim.P, q = p.q; d = ["f", p.pos.x, p.pos.y, p.pos.z, q.x, q.y, q.z, q.w, p.rpm, p.vel.length()]; }
     else if (m != "walk") return;
+    else if (sim.ride.pillion.on) d = ["p", W.x, W.eye, W.z, W.yaw];
     else if (sim.ride.ufo.on) d = ["s", W.x, W.y, W.z, W.yaw];
     else if (c) d = [c.kind == "cycle" ? "c" : "b", c.x, W.eye, c.z, c.h, c.lean || 0, c.v, W.gait, c.st || 0];
     else {
@@ -450,7 +453,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
 
   function tick(dt) {
     if (!room) return;
-    const now = performance.now();
+    const now = performance.now(), later = [], PL = sim.ride.pillion;
     for (const f of friends.values()) {
       const d = where(f, now), m = d?.[0]; f.cur = d;
       const S = f.left?.[0], L = f.left?.[1];   // bikes simply stay where they were last ridden
@@ -461,8 +464,10 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
         p.update({ rpm: 0, v: 0, cr: 0, cp: 0, cy: 0, thr: 0, agl: 0, vs: 0, bank: 0, pitch: 0, hdg: 0, wheel: 0 }, now / 1000, dt);
       } else if (f.plane) f.plane.root.visible = m == "f";
       if (!d) continue;
+      if (dt > 0) { const X = num(d[1], -4000, 4000), Y = num(d[2], -500, 4000), Z = num(d[3], -4000, 4000), k = Math.min(1, dt * 8), lim = v => Math.max(-90, Math.min(90, v)); f.vel ||= [0, 0, 0]; if (f.was) { f.vel[0] += (lim((X - f.x) / dt) - f.vel[0]) * k; f.vel[1] += (lim((Y - f.y) / dt) - f.vel[1]) * k; f.vel[2] += (lim((Z - f.z) / dt) - f.vel[2]) * k; } f.was = 1; f.sp = Math.hypot(...f.vel); }
       f.x = num(d[1], -4000, 4000); f.y = num(d[2], -500, 4000); f.z = num(d[3], -4000, 4000);
-      f.body ||= body(f.look); const b = f.body; if (!b) continue;
+      f.body ||= body(f.look); const b = f.body; if (!b) continue; b.s0 ??= b.s; b.s = b.s0;
+      if (m == "p") { later.push(f); continue; }
       b.hide = m == "s" || m == "f"; b.lean = b.roll = 0; b.x = f.x; b.y = f.y; b.z = f.z;
       f.top = 2.05;
       b.gest = false;
@@ -481,7 +486,16 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       }
       place(f);
     }
-    // My own look, when I see myself from behind.
+    // Pillions sit on their driver's vehicle exactly where it is drawn here.
+    for (const f of later) {
+      const b = f.body, o = friends.get(f.on), v = f.on === G.id ? PL.mine() : o && PL.theirs(o); f.top = 2.1; f.ride = o ? o.name : f.on === G.id ? "you" : "";
+      if (!v) { b.hide = true; place(f); continue; }
+      const s = PL.seat(v); b.hide = false; b.gest = false; b.sw = 0; b.gait = 0; b.x = s.x; b.y = s.y; b.z = s.z; b.yaw = s.yaw; b.lean = s.lean; b.roll = s.roll; b.mode = s.mode; b.kind = s.kind; f.x = s.x; f.y = s.y; f.z = s.z; f.top = v.k == "f" ? 1.6 : 1.95; place(f);
+    }
+  }
+  // My own look, when I see myself from behind.
+  function mirrorMe() {
+    if (!room) return;
     const look = +el.look.value || 0;
     if (self && self.look != look) { self.hide = true; self.used = false; self = null; }
     if (!self && (self = body(look))) self.look = look;
@@ -612,11 +626,11 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     const net = relayState == "checking" ? "Checking the relay…" : relayState == "ready" ? "Relay: ready. Used only if a direct connection is blocked." : warned && !friends.size ? "Relay: cannot be reached, and the direct way is blocked. Leave the group and add your own free relay, or try a phone hotspot." : "Relay: cannot be reached from here. Direct connections can still work.";
     if ($("#gnet").textContent != net) $("#gnet").textContent = net;
     $("#gshow").textContent = spaced(code); const st = status(); if (el.state.textContent != st) el.state.textContent = st;
-    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the saucer", f: "flying" })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.relayed ? ", through the relay" : ""), f)));
+    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the saucer", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.relayed ? ", through the relay" : ""), f)));
   }
   function row(name, what, f) {
     const li = document.createElement("li"), s = document.createElement("small"); s.textContent = what; li.append(name, s);
-    if (f?.cur) { const b = document.createElement("button"); b.textContent = "Go to"; b.onclick = () => { if (sim.mode != "walk") return sim.toast("Land first", "Get out of the plane, then go to your friend."); if (sim.ride.ufo.on) return sim.toast("Land first", "Get out of the saucer, then go to your friend."); sim.goPlace({ id: "friend", x: f.x, z: f.z }); shut(); }; li.append(b); }
+    if (f?.cur) { const b = document.createElement("button"); b.textContent = "Go to"; b.onclick = () => { if (sim.mode != "walk") return sim.toast("Land first", "Get out of the plane, then go to your friend."); if (sim.ride.pillion.on) return sim.toast("Get off first", "You are riding with a friend."); if (sim.ride.ufo.on) return sim.toast("Land first", "Get out of the saucer, then go to your friend."); sim.goPlace({ id: "friend", x: f.x, z: f.z }); shut(); }; li.append(b); }
     return li;
   }
   const web = /^https?:$/.test(location.protocol) && window.top == window;
@@ -677,11 +691,14 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   const BOLT = { foot: { v: 110, life: 1.5, dmg: 20, gap: .24 }, ufo: { v: 170, life: 2.4, dmg: 40, gap: .17 } }, HULL_HIT = 10;
   const beasts = [];   // filled once the village has been built
   const gather = () => { for (const [i, a] of (window.wildBeasts || []).entries()) beasts.push({ i, a, k: KINDS[a.t], on: false, hp: 0, v: 0, dead: 0, bite: 0, tx: 0, tz: 0, ty: 0, think: 0, goal: null, stuck: 0 }); };
-  let clock = 0, health = 100, hull = 100, hurtAt = -99, safe = 0, armed = 0, firing = false, nextShot = 0, spawnAt = 40, downed = null, repair = 0, wasUfo = false, shield = 0, last = { x: 0, y: 0, z: 0 }, vel = [0, 0, 0], flash = 0, lastA = -99, sendA = 0, scan = 0, warned = -99, sulk = 0, enemy = null, hinted = false;
+  let nag = 0, bumpAt = 0, clock = 0, health = 100, hull = 100, hurtAt = -99, safe = 0, armed = 0, firing = false, nextShot = 0, spawnAt = 40, downed = null, repair = 0, wasUfo = false, shield = 0, last = { x: 0, y: 0, z: 0 }, vel = [0, 0, 0], flash = 0, lastA = -99, sendA = 0, scan = 0, warned = -99, sulk = 0, enemy = null, hinted = false;
   const score = { beasts: 0, ufos: 0 };
   const P = () => window.pals, ufo = () => sim.ride.ufo, group = () => P()?.list?.() || [], boss = () => P()?.boss ? P().boss() : true;
   const wildOn = () => false;
-  const G = window.wild = { tick, aim, map, hear, fall, get falling() { return !!downed; }, broken, state: () => ({ health, hull, score: { ...score }, downed: !!downed, clock, bolts: bolts.filter(b => b.on).length, beasts: beasts.filter(b => b.on).map(b => ({ i: b.i, k: b.k.en, x: b.a.x, y: b.a.y, z: b.a.z, hp: b.hp, dead: b.dead })), hurt: K.people().filter(p => p.wild).length, boss: boss() }), spawn, beasts };
+  const PL = () => sim.ride.pillion, rideR = { s: [.95, 2.5], f: [.4, 2.7], b: [.95, 1.15], c: [.95, 1.1], w: [.95, .75] };
+  // players the pillion may hit: everybody except the own driver and people sitting behind others
+  const foes = () => group().filter(f => f.cur && !f.away && f.id !== PL().id && rideR[f.cur[0]] && !f.falling);
+  const G = window.wild = { tick, bump, aim, map, hear, fall, get falling() { return !!downed; }, broken, state: () => ({ health, hull, score: { ...score }, downed: !!downed, clock, bolts: bolts.filter(b => b.on).length, beasts: beasts.filter(b => b.on).map(b => ({ i: b.i, k: b.k.en, x: b.a.x, y: b.a.y, z: b.a.z, hp: b.hp, dead: b.dead })), hurt: K.people().filter(p => p.wild).length, boss: boss() }), spawn, beasts };
 
   /* ---------- Things to draw: bolts, sparks, smoke, the blaster ---------- */
 
@@ -724,29 +741,29 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     let best = 260;
     const test = (x, y, z, r) => { tmp.set(x - c.x, y - c.y, z - c.z); const t = tmp.dot(dir); if (t > from && t < best && tmp.lengthSq() - t * t < r * r) best = t; };
     for (const b of beasts) if (b.on && !b.dead) test(b.a.x, b.a.y + .6, b.a.z, b.k.r);
-    if (ufo().on) for (const f of group()) if (f.cur?.[0] == "s") test(f.x, f.y + .95, f.z, 2.4);
+    if (PL().on) for (const f of foes()) { const [h, r] = rideR[f.cur[0]]; test(f.x, f.y + h, f.z, r); }
     for (let t = from; t < best; t += 2 + t * .02) if (c.y + dir.y * t < kit.wild.height(c.x + dir.x * t, c.z + dir.z * t)) { best = t; break; }
     return best;
   }
   function aim() {
-    const walk = sim.mode == "walk", fly = walk && ufo().on, cam = sim.cam, t = clock;
-    if (sim.mode == "fly") return plane(t); if (el.cross.style.left) el.cross.style.left = el.cross.style.top = "";
+    const walk = sim.mode == "walk", pil = walk && !!PL().on, fly = pil && PL().big, cam = sim.cam, t = clock;
+    if (PL().driving()) { gun.visible = false; el.cross.hidden = true; if (firing && t > nag) { nag = t + 7; const who = PL().carries(); sim.toast("The driver cannot shoot", who ? who.name + " sits behind you and does the shooting." : "Only the player sitting behind the driver can shoot. Ask a friend to get on."); } return; } if (el.cross.style.left) el.cross.style.left = el.cross.style.top = "";
     if (!walk) { gun.visible = false; el.cross.hidden = true; return; }
     cam.updateMatrixWorld(); const m = cam.matrixWorld.elements;
     c.set(m[12], m[13], m[14]); side.set(m[0], m[1], m[2]); up.set(m[4], m[5], m[6]); dir.set(-m[8], -m[9], -m[10]).normalize();
     const kind = fly ? "ufo" : "foot", pad = !![...navigator.getGamepads?.() || []].find(Boolean)?.buttons[7]?.pressed;
     if ((firing || pad) && t >= nextShot && !downed && !(sulk > t)) {
       nextShot = t + BOLT[kind].gap; armed = t + 7;
-      const third = fly || W.third || sim.ride.cur, D = reach(fly ? 12 : third ? 4 : 1);
-      const s = fly ? tmp.set(W.x, W.y + .75, W.z).addScaledVector(dir, 1.6).clone() : third ? tmp.set(W.x, W.eye + 1.35, W.z).addScaledVector(dir, .5).clone() : c.clone().addScaledVector(dir, .5).addScaledVector(side, .17).addScaledVector(up, -.13);
+      const third = pil || W.third, D = reach(fly ? 14 : pil ? 5 : third ? 4 : 1);
+      const s = pil ? (W.third ? tmp.set(W.x, W.eye + (fly ? 2.2 : 1.5), W.z) : tmp.copy(c)).addScaledVector(dir, fly ? 3.2 : 1.1).addScaledVector(side, .16).addScaledVector(up, -.12).clone() : third ? tmp.set(W.x, W.eye + 1.35, W.z).addScaledVector(dir, .5).clone() : c.clone().addScaledVector(dir, .5).addScaledVector(side, .17).addScaledVector(up, -.13);
       const g = c.clone().addScaledVector(dir, D).sub(s).normalize();
       bolt(kind, s.x, s.y, s.z, g.x, g.y, g.z, true);
       P()?.tell?.("b", [fly ? 1 : 0, ...[s.x, s.y, s.z, g.x, g.y, g.z].map(v => Math.round(v * 1000) / 1000)]);
     }
-    const ready = armed > t && !fly && !W.third && !sim.ride.cur;
+    const ready = (pil || armed > t) && !W.third;
     gun.visible = ready;
     if (ready) { const kick = Math.max(0, nextShot - t) * .22; gun.position.copy(c).addScaledVector(dir, .52 - kick).addScaledVector(side, .2).addScaledVector(up, -.19); gun.quaternion.copy(cam.quaternion); gun.rotateY(Math.PI); }
-    el.cross.hidden = !(fly || armed > t) || !!downed;
+    el.cross.hidden = !(pil || armed > t) || !!downed;
     el.cross.className = flash > t ? "hit" : "";
   }
 
@@ -775,12 +792,12 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       let end = b.age > S.life;
       if (b.own && !end) {
         for (const w of beasts) if (w.on && !w.dead && miss(w.a.x, w.a.y + .55, w.a.z) < w.k.r) { hitBeast(w, S.dmg); end = true; break; }
-        if (!end && b.kind == "ufo") for (const f of group()) if (f.cur?.[0] == "s" && miss(f.x, f.y + .95, f.z) < 2.5) { flash = clock + .16; audio.tone(1500, .07, .09, "square", 1700); P().tell("h", ["s"], f.id); end = true; break; }
+        if (!end && PL().on) for (const f of foes()) { const [h, r] = rideR[f.cur[0]]; if (miss(f.x, f.y + h, f.z) < r) { flash = clock + .16; audio.tone(1500, .07, .09, "square", 1700); P().tell("h", ["x"], f.id); end = true; break; } }
         if (end) puff("spark", b.p.x, b.p.y, b.p.z, 6, 5, .5, .3);
       }
       if (!end) {
-        const g = K.height(b.p.x, b.p.z), wall = K.wall(b.p.x, b.p.z, 0);
-        if (b.p.y < g || wall && b.p.y < K.height(wall.x, wall.z) + 4.2) { end = true; puff("dust", b.p.x, Math.max(g, b.p.y), b.p.z, 3, 2.5, .6, .5); }
+        const g = K.height(b.p.x, b.p.z), n = Math.ceil(step / .22); let wall = null; for (let i = 1; i <= n && !wall; i++) { q.copy(a).addScaledVector(ab, i / n); wall = K.block(q.x, q.y, q.z); if (wall) b.p.copy(q); }
+        if (b.p.y < g || wall) { end = true; puff("dust", b.p.x, Math.max(g, b.p.y), b.p.z, 3, 2.5, .6, .5); }
       }
       if (end) { b.on = false; b.m.visible = false; }
     }
@@ -917,6 +934,27 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     P()?.note?.(null, "You were knocked down by a " + b.k.en);
   }
 
+  /* ---------- Hits from other players: only a pillion's shots count ---------- */
+
+  function hitMe(f) {
+    if (PL().on || downed) return;                       // whoever drives takes the hits
+    if (ufo().on) return hitHull(f);
+    if (sim.mode == "fly") {
+      if (shield > clock) return; hull -= HULL_HIT; hurtAt = clock; audio.thud(1); const p = sim.P.pos; puff("spark", p.x, p.y, p.z, 7, 6, .7, .4);
+      if (hull <= 0) { hull = 100; shield = clock + 6; P().tell("g", { d: 2, by: f.id }); P().note(null, (f.name || "A friend") + " shot down your plane"); sim.crash((f.name || "A friend") + " shot you down."); }
+      return;
+    }
+    if (sim.mode != "walk" || safe > clock) return;
+    health -= 10; hurtAt = clock; audio.thud(1); if (health > 0) return;
+    health = 100; safe = clock + 8; P().tell("g", { d: 2, by: f.id }); P().note(null, (f.name || "A friend") + " knocked you out");
+    sim.goPlace({ id: "friend", x: 0, z: 0 }); sim.toast((f.name || "A friend") + " knocked you out", "You are back at the Grampanchayat, well again.");
+  }
+  // A saucer struck something solid: sparks, and damage when it was fast.
+  function bump(x, y, z, v, what) {
+    puff("spark", x, y + .6, z, 5, 5, .6, .35); if (v > 9) puff("dust", x, y + .4, z, 4, 3, 1, .6);
+    if (v < 24 || !ufo().on || downed || shield > clock || bumpAt > clock) return; bumpAt = clock + 1; hull = Math.max(5, hull - Math.min(25, v * .5)); hurtAt = clock; if (what) sim.toast("Crash!", "You hit " + what + ". Fly slower near things.");
+  }
+
   /* ---------- Saucer battles ---------- */
 
   function hitHull(f) {
@@ -932,6 +970,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function fall(dt, T) {
     const d = downed; d.t += dt; d.y -= 13 * dt; d.x *= Math.exp(-dt * .5); d.z *= Math.exp(-dt * .5);
     T.x += d.x * dt; T.z += d.z * dt; T.y += d.y * dt; T.yaw += dt * 2.4; T.speed = Math.hypot(d.x, d.y, d.z); T.vx = T.vz = 0;
+    { const v = [d.x, d.y, d.z]; T.y = sim.solid.move(T, d.px ?? T.x, d.py ?? T.y, d.pz ?? T.z, T.x, T.y, T.z, v); if (v[1] > d.y + 1) d.t = 99; d.x = v[0]; d.z = v[2]; d.px = T.x; d.py = T.y; d.pz = T.z; }
     const g = K.height(T.x, T.z); if (T.y < g + .1) T.y = g + .1; T.eye = T.y;
     d.puff -= dt; if (d.puff <= 0) { d.puff = .05; puff("smoke", T.x, T.y + 1.2, T.z, 1, 1.5, 1.5, 1.3); puff("spark", T.x, T.y + .9, T.z, 1, 3, .8, .4); }
     if (T.y > g + .15 && d.t < 14) return;
@@ -950,13 +989,14 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   const fin = a => Array.isArray(a) && a.every(Number.isFinite);
   function hear(n, d, f) {
     if (n == "b") {
+      if (f.cur && "bcsf".includes(f.cur[0])) return;   // drivers do not shoot
       if (!fin(d) || d.length != 7 || Math.abs(d[4]) + Math.abs(d[5]) + Math.abs(d[6]) < .1) return;
       f.shots = (f.shots || []).filter(t => clock - t < 1); if (f.shots.length > 9) return; f.shots.push(clock);
       bolt(d[0] ? "ufo" : "foot", ...d.slice(1).map(v => clamp(v, -5000, 5000)), false);
     } else if (n == "h") {
       if (!Array.isArray(d)) return;
       f.hits = (f.hits || []).filter(t => clock - t < 1); if (f.hits.length > 8) return; f.hits.push(clock);
-      if (d[0] == "s") { if (f.cur?.[0] == "s") hitHull(f); }
+      if (d[0] == "x") { if (f.cur?.[0] == "p" && f.on && f.on !== P().id) hitMe(f); }
       else if (d[0] == "a" && boss()) { const b = beasts[d[1] | 0]; if (b && (d[2] == 20 || d[2] == 40)) strike(b, d[2]); }
     } else if (n == "a") {
       if (P().bossId() !== f.id || !Array.isArray(d) || d.length > beasts.length) return;
@@ -970,11 +1010,12 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       }
       for (const b of beasts) if (b.on && !b.dead && !seen.has(b)) clear(b);
     } else if (n == "g" && d && typeof d == "object") {
-      f.falling = d.d === 1;
+      if (d.d !== 2) f.falling = d.d === 1;
       if (d.d === 1) {
         if (d.by === P().id) { score.ufos++; audio.cheer(); sim.toast("You shot down " + (f.name || "a friend") + "!", "Saucers brought down: " + score.ufos); P().note(null, "You shot down " + f.name); }
         else P().note(null, (f.name || "A friend") + " was shot down");
-      } else if (f.cur) { puff("spark", f.x, f.y + .8, f.z, 16, 11, 1.4, .8); puff("smoke", f.x, f.y + 1, f.z, 8, 4, 4, 2); const k = near(f.x, f.z); if (k > .05) audio.hiss(.9, .5 * k, 1300); }
+      } else if (d.d === 2) { if (d.by === P().id) { score.ufos++; audio.cheer(); sim.toast("You knocked out " + (f.name || "a friend") + "!", "Knock-outs: " + score.ufos); } else P().note(null, (f.name || "A friend") + " was knocked out"); }
+      else if (f.cur) { puff("spark", f.x, f.y + .8, f.z, 16, 11, 1.4, .8); puff("smoke", f.x, f.y + 1, f.z, 8, 4, 4, 2); const k = near(f.x, f.z); if (k > .05) audio.hiss(.9, .5 * k, 1300); }
     }
   }
 
@@ -984,9 +1025,9 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     if (sim.mode == "menu") return;
     if (!beasts.length) gather();
     clock += dt;
-    const on = ufo().on;
+    const on = ufo().on || sim.mode == "fly";
     if (on && !wasUfo) { hull = 100; shield = clock + 3; }
-    if (!on && downed) downed = null;   // restarted or left while falling
+    if (!ufo().on && downed) downed = null;   // restarted or left while falling
     wasUfo = on;
     if (dt > 0) { vel = [(W.x - last.x) / dt, (W.y - last.y) / dt, (W.z - last.z) / dt].map(v => clamp(v, -70, 70)); last = { x: W.x, y: W.y, z: W.z }; }
     if (clock - hurtAt > 6) { if (on) hull = Math.min(100, hull + dt * 5); else health = Math.min(100, health + dt * 6); }
@@ -994,10 +1035,10 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     if (downed) { const m = ufo().mesh; if (m) m.rotation.set(Math.sin(clock * 5) * .35, W.yaw, Math.cos(clock * 4) * .4); }
     for (const f of group()) if (f.falling && f.cur?.[0] == "s" && f.ufo) { f.ufo.rotation.set(Math.sin(clock * 5) * .35, f.ufo.rotation.y, Math.cos(clock * 4) * .4); if (Math.random() < dt * 18) puff("smoke", f.x, f.y + 1.2, f.z, 1, 1.5, 1.5, 1.3); }
     // The bar appears only when it matters.
-    const walk = sim.mode == "walk", value = on ? hull : health, show = walk && (on || armed > clock || health < 99.5 || beasts.some(b => b.on && !b.dead && Math.hypot(b.a.x - W.x, b.a.z - W.z) < 90));
+    const walk = sim.mode == "walk", value = on ? hull : health, show = on && sim.mode == "fly" ? hull < 99.5 : walk && (on || armed > clock || health < 99.5 || beasts.some(b => b.on && !b.dead && Math.hypot(b.a.x - W.x, b.a.z - W.z) < 90));
     el.life.hidden = !show;
     if (show) {
-      const w = Math.ceil(value) + "%", a = on ? "Saucer shield" : "Health", s = `Animals ${score.beasts}` + (P()?.size || score.ufos ? ` · Saucers ${score.ufos}` : "");
+      const w = Math.ceil(value) + "%", a = sim.mode == "fly" ? "Plane" : on ? "Saucer shield" : "Health", s = P()?.size || score.ufos ? `Knock-outs ${score.ufos}` : "";
       if (el.bar.style.width != w) { el.bar.style.width = w; el.bar.className = value < 35 ? "low" : ""; }
       if (el.what.textContent != a) el.what.textContent = a; if (el.score.textContent != s) el.score.textContent = s;
     }
