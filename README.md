@@ -1,12 +1,12 @@
-# Villageverse
+# Kshetra-Quest
 
-A 3D browser game set in a real village in Kolhapur district, Maharashtra. Walk the lanes, step into any house, farm shed or Ramling Mandir, climb the stairs of two-storey homes, ride a motorcycle or bicycle, and fly a plane or a two-seat fighter spaceship, even through the canal tunnel to Naratwade. The spaceship glides through crops and can land on any surface, roofs included.
+A 3D browser game in a real village in Kolhapur district, Maharashtra. Search the houses for guns, then fight your friends on foot, on a motorcycle or bicycle, in the plane or in the fighter spaceship.
 
 ## Play
 
 Open the website link shown on the right of this page. On your own computer, download all the files into one folder and open `index.html`.
 
-This is version 0.5.
+This is version 1.0 of Kshetra-Quest (it follows Villageverse 0.5).
 
 A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is slow, choose **Medium** or **Low** under **Graphics** on the start page.
 
@@ -14,15 +14,21 @@ A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is sl
 | --- | --- |
 | W A S D, mouse | Walk and look around |
 | Shift, Space | Run, jump |
-| F | Get on or off a bike or the spaceship, or sit behind a friend |
-| E | Open or close a door, ring the bell, get in the plane |
-| C, T | View, time of day |
-| Click, X | Shoot at other players while riding or flying, as the driver or from the seat behind |
+| E | Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend |
+| C | Crouch |
+| V, T | View, time of day |
+| Click, X | Shoot |
 | Tab | Open the menu |
+
+## Guns and fights
+
+You start without a gun. Nineteen guns and a hand grenade lie on wooden crates inside houses all over the village, in different places every game. Press E beside one to pick it up; the gun you were holding stays there. A gun that was taken comes back after a minute.
+
+Every player has 100 health. Hits to the head count double. Health comes back after six seconds without a hit. A player who is killed returns near the Grampanchayat after four seconds, without a gun. The plane and the spaceship have their own guns.
 
 ## Play together
 
-Press O to make a group and share its code (up to 8 players). Two players fit on every bicycle, motorcycle, spaceship and plane: one drives, and both can shoot. Everybody in a group needs the same version of the game, so reload the page after an update.
+Press O to make a group and share its code (up to 8 players). Two players fit on every bicycle, motorcycle, spaceship and plane. Everybody in a group needs the same version of the game, so reload the page after an update.
 
 ## Files
 
@@ -30,4 +36,4 @@ Press O to make a group and share its code (up to 8 players). Two players fit on
 
 ## Credits
 
-Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
+The 21 characters are from "Ultimate Modular Men" and "Ultimate Modular Women", and the guns from a gun pack, all by [Quaternius](https://quaternius.com) (CC0 1.0). Skin tones were changed for this game. Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
