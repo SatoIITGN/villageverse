@@ -1,4 +1,6 @@
-# Kshetra-Quest
+# Saṃsāra
+
+**The battle in your own territory**
 
 A 3D browser game in a real village in Kolhapur district, Maharashtra. Search the houses for guns, then fight your friends on foot, on a motorcycle or bicycle, in the plane or in the fighter spaceship.
 
@@ -6,7 +8,7 @@ A 3D browser game in a real village in Kolhapur district, Maharashtra. Search th
 
 Open the website link shown on the right of this page. On your own computer, download all the files into one folder and open `index.html`.
 
-This is version 1.2 of Kshetra-Quest (it follows Villageverse 0.5).
+This is version 1.3 of Saṃsāra (before: Kshetra-Quest).
 
 A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is slow, choose **Medium** or **Low** under **Graphics** on the start page.
 
@@ -32,7 +34,7 @@ Motorcycles and bicycles stand all over the village; press E beside one to ride.
 
 ## Play together
 
-Press "Play with friends", then "Make our link", and send the link to your friends once (up to 8 players). The game remembers the group: from then on everybody only presses "Play with my friends". "New group" makes a fresh link if the old one reached the wrong people. Two players fit on every bicycle, motorcycle, spaceship and plane. Everybody in a group needs the same version of the game, so reload the page after an update.
+Press "Play with friends", then "Make our link", and send the link to your friends once (up to 8 players). The game remembers the group: from then on everybody only presses "Play with my friends". When somebody of your group is playing, the start page of the others shows it, for example "Ravi is playing now", and one click on Join puts them in the same game. "New group" makes a fresh link if the old one reached the wrong people. Two players fit on every bicycle, motorcycle, spaceship and plane. Everybody in a group needs the same version of the game, so reload the page after an update.
 
 ## Files
 
@@ -40,4 +42,4 @@ Press "Play with friends", then "Make our link", and send the link to your frien
 
 ## Credits
 
-The bare arms in your own view match the "FPS arms" rig on [OpenGameArt](https://opengameart.org) (CC0 1.0); the skin colour follows your character. The muzzle flash is based on "Muzzle Flash" by Julius Krischan Makowka (2007, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), made smaller and given a new, simpler shape; the changed picture is under the same licence. The 21 characters are from "Ultimate Modular Men" and "Ultimate Modular Women", and the guns from a gun pack, all by [Quaternius](https://quaternius.com) (CC0 1.0). Skin tones were changed for this game. Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The motorcycle, bicycle, two kinds of car and the bus are "Red Commuter Motorcycle", "Classic Roadster Bicycle", "Classic Indian Sedan Car", "1980s Boxy Hatchback" and "Indian State Transport Bus" from the [Mint free 3D library](https://mint.gg/free-3d-models) (CC0 1.0), split into moving parts and made lighter for this game. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
+The bare arms in your own view match the "FPS arms" rig on [OpenGameArt](https://opengameart.org) (CC0 1.0); the skin colour follows your character. The muzzle flash is based on "Muzzle Flash" by Julius Krischan Makowka (2007, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), made smaller and given a new, simpler shape; the changed picture is under the same licence. The title is set in [Eczar](https://github.com/rosettatype/eczar) by Rosetta (SIL Open Font License 1.1). The 21 characters are from "Ultimate Modular Men" and "Ultimate Modular Women", and the guns from a gun pack, all by [Quaternius](https://quaternius.com) (CC0 1.0). Skin tones were changed for this game. Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The motorcycle, bicycle, two kinds of car and the bus are "Red Commuter Motorcycle", "Classic Roadster Bicycle", "Classic Indian Sedan Car", "1980s Boxy Hatchback" and "Indian State Transport Bus" from the [Mint free 3D library](https://mint.gg/free-3d-models) (CC0 1.0), split into moving parts and made lighter for this game. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
