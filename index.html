@@ -104,11 +104,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <p>Search the houses of a real village for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship.</p>
   <div id="loading"><div id="bar"><i></i></div><div id="load" role="status">Getting ready</div></div>
   <div id="fail" hidden><p id="failsay" role="alert"></p><button type="button" id="failtry">Try again</button><button type="button" id="failback">Choose another place</button></div>
-  <div id="now" hidden role="status"><span><i></i><b></b></span><button type="button" id="nowgo">Join</button></div>
+  <div id="now" hidden role="status"></div>
   <button id="go" disabled>Waking up the village</button>
-  <button id="gopals" disabled>Play with friends</button>
+  <button id="gopals" disabled>Play with friends only</button>
+  <p id="opensay">With Start game, everybody on this page sees your name here and can ask you to join. With Play with friends only, just your group sees it.</p>
   <p id="nowsay" hidden></p>
-  <label id="myname">Your name<input id="hname" type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
+  <label id="myname">Your name or nickname<input id="hname" type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
   <div id="who"><b>Your character: <span id="whon"></span></b><div id="looks" role="group" aria-label="Your character"></div></div>
   <p id="about"></p>
   <div class="opts">
@@ -159,23 +160,24 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <div id="spdo" hidden><b>0</b><small>km/h</small><span>On foot</span><div><i></i></div></div>
   <div id="errand" hidden><i>↑</i><div><span></span><small></small></div></div>
   <div id="labels"></div>
-  <div id="bar2"><button id="bmore" aria-expanded="false" title="Tab"><i aria-hidden="true"></i>Menu</button><button id="bplace" title="G">Places</button><button id="bout" title="G">Get out and walk</button><button id="bleave">Leave</button><button id="bview" title="V">View</button><button id="btime" title="T">Time: Golden hour</button><button id="bsnd" title="M">Sound: on</button><button id="bpals" aria-pressed="false" title="O">Friends</button><button id="bmic" aria-pressed="false" title="N" hidden>Mic: off</button><button id="bchat" title="Y" hidden>Message</button><button id="bpause" title="P">Pause</button><button id="bhelp" title="H">Keys</button></div>
+  <div id="bar2"><button id="bmore" aria-expanded="false" title="Tab"><i aria-hidden="true"></i>Menu</button><button id="bplace">Places</button><button id="bout" title="E">Get out and walk</button><button id="bleave">Leave</button><button id="bview" title="V">View</button><button id="btime" title="T">Time: Golden hour</button><button id="bsnd" title="M">Sound: on</button><button id="bpals" aria-pressed="false" title="O">Friends</button><button id="bmic" aria-pressed="false" title="N" hidden>Mic: off</button><button id="bchat" title="Y" hidden>Message</button><button id="bpause" title="P">Pause</button><button id="bhelp" title="H">Keys</button></div>
   <div id="mapbox"><canvas id="map" width="392" height="392"></canvas><div><span class="far"><span id="dist"></span> from centre</span><span id="seen" hidden></span></div></div>
   <div id="dials"><div><b id="spd">0</b>km/h</div><div><b id="alt">0</b>m above ground</div><div class="opt"><b id="hd">0</b>heading</div><div><b id="thr">0%</b>throttle</div></div>
-  <div id="warn" role="status" hidden></div><div id="toast" role="status"><b></b><span></span></div>
+  <div id="warn" role="status" hidden></div><div id="ask" hidden role="alertdialog" aria-label="Somebody wants to join"><b></b> <small></small><span><button type="button" id="askyes">Yes <kbd>Y</kbd></button><button type="button" id="askno">No <kbd>N</kbd></button></span></div>
+  <div id="toast" role="status"><b></b><span></span></div>
   <button id="act" hidden aria-label="Use">E</button><div id="say" hidden><b></b><span></span></div>
   <div id="places" hidden><h2>Go to a place</h2><div id="plist"></div></div>
   <div id="leave" class="sheet" hidden role="dialog" aria-labelledby="leaveh"><h2 id="leaveh">Leave this game?</h2><p>You go back to the start page.</p><div class="pair two"><button id="leaveyes">Go to home page</button><button class="shut">Keep playing</button></div></div>
-  <div id="touch"><button id="updo">Up</button><button id="dndo">Down</button><button id="run" aria-pressed="false">Run</button><button id="jump">Jump</button><button id="duck">Crouch</button><button id="fire">Shoot</button><div id="pad"><div id="nub"></div></div><button id="brake">Brake</button><div id="lever"><div id="lv"></div><span>Power</span></div></div>
+  <div id="touch"><button id="updo">Up</button><button id="dndo">Down</button><button id="run" aria-pressed="false">Run</button><button id="jump">Jump</button><button id="duck">Crouch</button><button id="fire">Shoot</button><button id="bthrow">Throw</button><div id="pad"><div id="nub"></div></div><button id="brake">Brake</button><div id="lever"><div id="lv"></div><span>Power</span></div></div>
   <div id="card" hidden><h2></h2><p></p><button></button></div><div id="paused" hidden>Paused</div>
-  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>E</dt><dd>Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend</dd><dt>Click, X</dt><dd>Shoot, on foot and while you ride or fly</dd><dt>C</dt><dd>Crouch or stand up</dd><dt>V T</dt><dd>View, time of day</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>G</dt><dd>Go to a place</dd><dt>Spaceship</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, E land on the ground, a roof or any other surface</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P</dt><dd>Sound, pause</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>Click, X</dt><dd>Fire the guns (hold the right button to look around)</dd><dt>E</dt><dd>Get out and walk, once stopped</dd><dt>V T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
+  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>E</dt><dd>Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend</dd><dt>Click, X</dt><dd>Shoot, on foot and while you ride or fly</dd><dt>C</dt><dd>Crouch or stand up</dd><dt>V T</dt><dd>View, time of day</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>G</dt><dd>Throw away the gun in your hand. Anybody can pick it up with E</dd><dt>Spaceship</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, E land on the ground, a roof or any other surface</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P</dt><dd>Sound, pause</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>Click, X</dt><dd>Fire the guns (hold the right button to look around)</dd><dt>E</dt><dd>Get out and walk, once stopped</dd><dt>V T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
 </div>
 <style>
 @font-face{font-family:Samsara;font-weight:800;font-display:block;src:url(data:font/woff2;base64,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)}
 html #menu h1.vv{font:800 clamp(60px,6vw,88px)/1 Samsara,"Baloo 2",serif;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 0 #7a2410,0 5px 26px #000c;margin-bottom:2px}
 html #menu h1.vv i{font-style:normal;position:relative;text-shadow:0 2px 0 #7d2a10}html #menu h1.vv i::after{content:"";position:absolute;left:50%;bottom:.345em;width:.15em;height:.15em;margin-left:-.085em;background:currentColor;border-radius:28%;transform:rotate(45deg);box-shadow:.02em .02em 0 #7d2a10}
 html #menu h1.vv small{white-space:normal;font:800 clamp(17px,1.6vw,22px)/1.2 Samsara,"Baloo 2",serif;letter-spacing:.015em;margin-top:.55em;color:#ffb35c;text-shadow:0 1px 8px #000b}
-html #now{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#1d7a45;color:#fff;font-size:17px;line-height:1.25}html #now b{font-weight:700;overflow-wrap:anywhere}html #now i{display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:#9dffbf}html #now button{flex:none;background:#fff;color:#0f4526;padding:4px 22px;font-size:17px}html #now button:disabled{opacity:.6;cursor:default}
+html #now{display:grid;gap:8px}html #now .gm{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#1d7a45;color:#fff;font-size:17px;line-height:1.25}html #now .gm b{font-weight:700;overflow-wrap:anywhere}html #now .gm i{display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:#9dffbf}html #now .gm small{display:block;font-size:14px;padding-left:19px}html #now .gm small:empty{display:none}html #now .gm button{flex:none;background:#fff;color:#0f4526;padding:4px 16px;font-size:16px}html #now .gm button:disabled{opacity:.6;cursor:default}
 html #menu #nowsay{font-size:14px;color:#c9c5b8;margin-top:-6px}html #myname{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}html #menu #myname input{width:60%;min-height:42px;border:0;border-radius:10px;padding:4px 12px;font:600 16px "Baloo 2",system-ui,sans-serif;-webkit-user-select:text;user-select:text}
 @media(max-width:900px){html #menu h1.vv{font-size:54px}html #menu h1.vv small{font-size:17px;margin-top:4px}}
 /* messages in the game: small, see-through, no boxes */
@@ -190,9 +192,14 @@ html #card button,html #group .main,html .pair button[data-fly],html #leaveyes{b
 html #group li small{color:#c9c5b8}
 @media(max-width:720px){html #toast{top:150px;max-width:86vw}}@media(max-height:480px){html #toast{top:12px}}
 </style>
-<script src="map.js?v=1.3"></script>
-<script src="models.js?v=1.3"></script>
-<script src="textures.js?v=1.3"></script>
+<style>
+html #ask{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9;text-align:center;color:#fff;font-size:17px;line-height:1.3;text-shadow:0 1px 2px #000c,0 0 10px #000a;pointer-events:auto}html #ask b{font-weight:700}html #ask small{opacity:.8}html #ask span{display:flex;gap:8px;justify-content:center;margin-top:6px}html #ask button{background:rgba(12,17,26,.55);color:#fff;font-size:15px;padding:4px 14px;min-height:36px}html #ask button:hover{background:rgba(12,17,26,.8)}html #ask kbd{font:700 12px "Baloo 2",sans-serif;opacity:.75;margin-left:5px;border:1px solid #fff8;border-radius:5px;padding:0 5px}html [hidden]#ask{display:none}
+html #menu #opensay{font-size:14px;color:#c9c5b8;margin-top:-4px}html #menu #myname{gap:10px}html #menu #myname input{width:52%}html #gpubl{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35;margin:4px 0 10px}html #gpubl input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:#e8622c}
+#bthrow{display:none}@media(pointer:coarse){html .walking.armed #bthrow{display:block;position:fixed;right:200px;bottom:88px;width:64px;height:64px;border-radius:50%;background:rgba(16,26,54,.75);color:#fff;font-size:14px;padding:0}}@media(max-width:720px){html #ask{top:200px;width:86vw}}
+</style>
+<script src="map.js?v=1.4"></script>
+<script src="models.js?v=1.4"></script>
+<script src="textures.js?v=1.4"></script>
 <script>window.VILLAGE={};</script>
 <script>(()=>{const a=e=>document.querySelector(e),w=document.body,H=window.VILLAGE,de=[["बोला","बात करें","Talk"],["यानात बसा","यान में बैठें","Fly the spaceship"],["अंतराळयान","अंतरिक्ष यान","Fighter spaceship"],["विमानात बसा","विमान में बैठें","Fly Sato-92"],["उतरा","उतरें","Get off"],["बसा","बैठें",""],["घंटा वाजवा","घंटी बजाएँ","Ring the bell"],["चहा घ्या","चाय लें","Have a tea"],["गरम चहा!","गरम चाय!","Hot tea!"],["गावाची हद्द","गाँव की सीमा","The edge"],["धावपट्टी","हवाई पट्टी","Airstrip"],["चहा · वडापाव","चाय · समोसा","Tea and snacks"],["फिरायला चला · Start walking","घूमने चलें · Start walking","Start walking"],["दूध","दूध","Milk"],["डबा","टिफ़िन","Tiffin"],["फुलांचे हार","फूलों की माला","Garlands"],["टपाल","डाक","Post"],["गूळ","गुड़","Jaggery"],["औषध","दवा","Medicine"],["शाब्बास! Delivered","शाबाश! Delivered","Delivered"],["उड्डाण! Airborne","उड़ान! Airborne","Airborne"]],ue={mr:null,hi:["किराना दुकान","सैलून","कृषि सेवा केंद्र","मोबाइल सेंटर","जनरल स्टोर","दर्ज़ी की दुकान","साइकिल मरम्मत"],en:["General store","Barber","Farm supplies","Mobile centre","Bakery","Tailor","Cycle repairs"]},he={mr:[["राम राम! कसं काय?","Ram Ram! How are you?"],["या, बसा. चहा घेणार का?","Come, sit. Will you have tea?"],["शेतात कामं सुरू झाली बघा.","Work has begun in the fields, look."],["धावपट्टीवर पिवळं विमान उभं आहे!","There is a yellow plane standing on the airstrip!"],["कधी आलात गावाला?","When did you arrive here?"],["जेवायला थांबा, भाकरी आणि पिठलं आहे.","Stay for a meal, there is bhakri and pithla."],["एसटी आत्ता येईलच बघा.","The ST bus will be here any minute."],["यंदा पाऊस चांगला झाला.","The rains were good this year."]],hi:[["राम राम! कैसे हैं आप?","Ram Ram! How are you?"],["आइए, बैठिए. चाय लेंगे?","Come, sit. Will you have tea?"],["खेतों में काम शुरू हो गया है.","Work has begun in the fields."],["हवाई पट्टी पर पीला विमान खड़ा है!","There is a yellow plane standing on the airstrip!"],["आप कब आए?","When did you arrive here?"],["खाना खाकर जाइए, दाल-रोटी बनी है.","Stay for a meal, there is dal and roti."],["बस अभी आती ही होगी.","The bus will be here any minute."],["इस साल बारिश अच्छी हुई.","The rains were good this year."]],en:[["Hello! How are you?",""],["Come, sit. Will you have tea?",""],["There is a yellow plane standing on the airstrip!",""],["When did you arrive here?",""],["The bus will be here any minute.",""],["The rains were good this year.",""]]},me={mr:[["आमच्या शाळेत चला ना!","Come and see our school!"],["दादा, विमानात बसायचं आहे!","I want to sit in the plane!"]],hi:[["हमारे स्कूल चलिए ना!","Come and see our school!"],["भैया, मुझे विमान में बैठना है!","I want to sit in the plane!"]],en:[["Come and see our school!",""],["I want to sit in the plane!",""]]},M=window.PLACE={custom:!1,name:"Sulambi",mid:[40,60],detail:520,tree:[50,66],scrubH:33,rim:5,gate:[29,-186],bell:[33,73],sun:[209,-44],stripSign:`सुळंबी धावपट्टी
 SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचायत सुळंबी",name:"ग्रामपंचायत",en:"Grampanchayat"},ram:{at:[33.7,-73,0],sign:"॥ श्री रामलिंग मंदिर ॥",name:"रामलिंग मंदिर",en:"Ramling Mandir"},han:[{id:"han",at:[56,-54,-1.62],sign:"हनुमान मंदिर",name:"हनुमान मंदिर",en:"Hanuman Mandir"}],school:{at:[61.4,-112,-.09],sign:"विद्या मंदिर, सुळंबी",name:"विद्या मंदिर",en:"Village school"},hall:{at:[594,-162.5,1.79],sign:"जय भवानी मंगल कार्यालय",name:"मंगल कार्यालय",en:"Jay Bhawani hall"},bus:{near:[28,-193],sign:"सुळंबी बस थांबा",name:"बस थांबा · SH116",en:"Bus stop, SH116"},tank:[209,44]},t:e=>e};let $;window.placeReady=new Promise(e=>$=e);const _=["name","local","kind","state","cc"],V=e=>[e.lat.toFixed(4),e.lon.toFixed(4),..._.map(t=>encodeURIComponent(e[t]||""))].join("~");function pe(e){const t=e.split("~"),n=+t[0],i=+t[1];if(!(Math.abs(n)<=80&&Math.abs(i)<=180)||t.length<3)return null;const s={lat:n,lon:i};try{_.forEach((l,u)=>s[l]=decodeURIComponent(t[u+2]||"").slice(0,60))}catch{return null}return s.name||="This place",s}const N=e=>{try{return e&&(localStorage.villageRecent=JSON.stringify(e)),JSON.parse(localStorage.villageRecent||"[]")}catch{return[]}};let q=0;const ge="https://nominatim.openstreetmap.org/";async function D(e){const t=q+1100-Date.now();return q=Math.max(Date.now(),q+1100),t>0&&await new Promise(n=>setTimeout(n,t)),H.get(ge+e+"&format=jsonv2&addressdetails=1&namedetails=1&accept-language=en",{ms:12e3})}const X=/^(city|town|village|hamlet|suburb|neighbourhood|quarter|borough|municipality|city_district|isolated_dwelling)$/;function J(e){const t=e.address||{},n=e.namedetails||{},i=X.test(e.addresstype||""),s=(t.country_code||"").toLowerCase(),l=t.state||t.state_district||"",u=i?e.addresstype:t.village?"village":t.hamlet?"hamlet":t.suburb||t.city?"suburb":t.town?"town":"village",c=i&&e.name||t.village||t.hamlet||t.town||t.suburb||t.city||t.municipality||t.county||e.name||(e.display_name||"This place").split(",")[0],m=i||e.name==c,h=r=>/[\u0900-\u097f]/.test(r||"")?r:"",g=/maharashtra/i.test(l),f=m?g&&n["name:mr"]||n["name:hi"]||h(n.name):"";return{lat:+e.lat,lon:+e.lon,name:c,local:f||"",kind:u,state:l,cc:s,full:e.display_name||c,title:e.name||c}}async function fe(e){const t=/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/.exec(decodeURIComponent(e.replace(/%(?![0-9a-f]{2})/gi,"")));if(t&&Math.abs(t[1])<80&&Math.abs(t[2])<=180)return[await K(+t[1],+t[2])];try{let n=await D("search?limit=6&countrycodes=in&q="+encodeURIComponent(e));return n.length||(n=await D("search?limit=6&q="+encodeURIComponent(e))),n.map(J)}catch{return(await H.get("https://photon.komoot.io/api/?limit=6&lang=en&q="+encodeURIComponent(e),{ms:12e3})).features.map(s=>{const l=s.properties,u=X.test(l.osm_value)?l.osm_value:"village";return{lat:s.geometry.coordinates[1],lon:s.geometry.coordinates[0],name:l.name||l.city||e,local:"",kind:u,state:l.state||"",cc:(l.countrycode||"").toLowerCase(),full:[l.name,l.county,l.state,l.country].filter(Boolean).join(", "),title:l.name||e}})}}async function K(e,t){try{const n=await D(`reverse?zoom=14&lat=${e}&lon=${t}`);if(n.error)throw 0;return{...J(n),lat:e,lon:t}}catch{return{lat:e,lon:t,name:"This place",local:"",kind:"village",state:"",cc:e>6&&e<36&&t>68&&t<98?"in":"",full:`${e.toFixed(4)}, ${t.toFixed(4)}`}}}const o={lat:21.5,lon:79,z:5},S=a("#pickmap"),E=new Map;let x="find",d=null;const z=(e,t,n)=>{const i=256*2**n,s=e*Math.PI/180;return[(t+180)/360*i,(1-Math.asinh(Math.tan(s))/Math.PI)/2*i]},O=(e,t,n)=>{const i=256*2**n;return[Math.atan(Math.sinh(Math.PI*(1-2*t/i)))*180/Math.PI,e/i*360-180]},T=()=>{const e=a("#menu").getBoundingClientRect();return innerWidth>900?[(e.right+innerWidth)/2,innerHeight/2]:[innerWidth/2,Math.max(90,e.top/2)]};function p(){if(!w.matches(".picking,.building"))return;const[e,t]=T(),n=o.z,[i,s]=z(o.lat,o.lon,n),l=2**n,u=new Set;for(let h=Math.floor((i-e)/256);h<=Math.floor((i-e+innerWidth)/256);h++)for(let g=Math.max(0,Math.floor((s-t)/256));g<=Math.min(l-1,Math.floor((s-t+innerHeight)/256));g++){const f=n+"/"+h+"/"+g;u.add(f);let r=E.get(f);r||(r=new Image,r.alt="",r.src=`https://tile.openstreetmap.org/${n}/${(h%l+l)%l}/${g}.png`,r.onerror=()=>r.style.visibility="hidden",E.set(f,r),a("#tiles").append(r)),r.style.transform=`translate(${Math.round(h*256-i+e)}px,${Math.round(g*256-s+t)}px)`}for(const[h,g]of E)u.has(h)||(g.remove(),E.delete(h));const c=x=="check",m=1e3/(156543.034*Math.cos(o.lat*Math.PI/180)/2**n);for(const h of[a("#ring"),a("#pin")])h.hidden=!c,h.style.left=e+"px",h.style.top=t+"px";a("#ring").style.width=a("#ring").style.height=2*m+"px"}function L(e,t=T()){if(e=Math.min(18,Math.max(3,e)),e==o.z)return;const n=x=="check"?T():t,i=T(),[s,l]=z(o.lat,o.lon,o.z),u=2**(e-o.z),c=(s+n[0]-i[0])*u-n[0]+i[0],m=(l+n[1]-i[1])*u-n[1]+i[1];[o.lat,o.lon]=O(c,m,e),o.z=e,p()}const Z=()=>innerWidth>900&&innerHeight>700?15:14,b=new Map;let F=0,C=0,R=0;S.addEventListener("pointerdown",e=>{e.target.closest("button,a")||(S.setPointerCapture(e.pointerId),b.set(e.pointerId,[e.clientX,e.clientY]),F=b.size>1?99:0,C=0)}),S.addEventListener("pointermove",e=>{const t=b.get(e.pointerId);if(!t)return;const n=e.clientX-t[0],i=e.clientY-t[1];if(b.set(e.pointerId,[e.clientX,e.clientY]),b.size>1){const[u,c]=[...b.values()],m=Math.hypot(u[0]-c[0],u[1]-c[1]);C||=m,m/C>1.45?(C=m,L(o.z+1)):m/C<.7&&(C=m,L(o.z-1));return}if(F+=Math.abs(n)+Math.abs(i),F<5)return;const[s,l]=z(o.lat,o.lon,o.z);[o.lat,o.lon]=O(s-n,l-i,o.z),o.lat=Math.max(-78,Math.min(78,o.lat)),p()});let A;const Q=e=>{if(!(!b.delete(e.pointerId)||b.size))if(F<5&&e.type=="pointerup"){const[t,n]=T(),[i,s]=z(o.lat,o.lon,o.z),l=O(i+e.clientX-t,s+e.clientY-n,o.z);x=="find"?o.z<9?([o.lat,o.lon]=l,o.z+=3,p()):P({lat:l[0],lon:l[1]}):([o.lat,o.lon]=l,p(),ee())}else x=="check"&&ee()};S.addEventListener("pointerup",Q),S.addEventListener("pointercancel",Q),S.addEventListener("wheel",e=>{e.preventDefault(),R+=e.deltaY,Math.abs(R)>60&&(L(o.z+(R<0?1:-1),[e.clientX,e.clientY]),R=0)},{passive:!1});const[ye,we]=document.querySelectorAll("#zoom button");ye.onclick=()=>L(o.z+1),we.onclick=()=>L(o.z-1),addEventListener("resize",p);function ee(){clearTimeout(A),d.lat=o.lat,d.lon=o.lon,a("#pgmap").href=G(d),Math.hypot(d.lat-d.named[0],d.lon-d.named[1])>.008&&(A=setTimeout(j,1200))}async function j(){const e=d;a("#pwhere").textContent="Looking up the name…";const t=await K(e.lat,e.lon);d==e&&(Object.assign(e,t,{lat:e.lat,lon:e.lon,named:[t.lat,t.lon]}),te())}const G=e=>`https://www.google.com/maps/@?api=1&map_action=map&center=${e.lat.toFixed(5)}%2C${e.lon.toFixed(5)}&zoom=17&basemap=satellite`,te=()=>{a("#pgmap").href=G(d),a("#pname").textContent=d.name,a("#pwhere").textContent=d.full||""};function P(e){d={...e,named:[e.lat,e.lon]},x=a("#pick").dataset.step="check",k(""),o.lat=e.lat,o.lon=e.lon,o.z=Z(),e.name?te():(a("#pname").textContent="Your place",d.kind="village",d.name="",j()),p(),requestAnimationFrame(p)}const k=e=>a("#pmsg").textContent=e,be=(e,t)=>{const n=document.createElement("button"),i=document.createElement("small");return n.type="button",n.className="row",n.textContent=e.title||e.name,i.textContent=e.full||[e.state,(e.cc||"").toUpperCase()].filter(Boolean).join(", "),n.append(i),n.onclick=()=>t(e),n};a("#pform").onsubmit=async e=>{e.preventDefault();const t=a("#pq").value.trim();if(!t){a("#pq").focus();return}a("#found").replaceChildren(),k("Searching…");try{const n=await fe(t);k(n.length?"":"No place found. Try the taluka or district too, for example “Sulambi, Kolhapur”, or tap the map."),n.length==1?P(n[0]):a("#found").replaceChildren(...n.map(i=>be(i,P)))}catch{k("The search did not answer. Check your internet connection, or find the place on the map and tap it.")}p()},a("#pgps").onclick=()=>{if(!navigator.geolocation)return k("This browser cannot share your location. Please type the place instead.");k("Waiting for your location…"),a("#pgps").disabled=!0,navigator.geolocation.getCurrentPosition(e=>{a("#pgps").disabled=!1,P({lat:+e.coords.latitude.toFixed(3),lon:+e.coords.longitude.toFixed(3)})},e=>{a("#pgps").disabled=!1,k(e.code==1?"Location is blocked for this page. Allow it in the browser's site settings, or type the place instead.":"Your location could not be found. Please type the place instead.")},{enableHighAccuracy:!1,timeout:15e3,maximumAge:3e5})},a("#pback").onclick=()=>{x=a("#pick").dataset.step="find",d=null,clearTimeout(A),k(""),p()},a("#pgo").onclick=async()=>{clearTimeout(A),a("#pgo").disabled=!0;const e=d;(!e.name||Math.hypot(e.lat-e.named[0],e.lon-e.named[1])>.008)&&await j(),a("#pgo").disabled=!1,d==e&&Me({...e,lat:+e.lat.toFixed(4),lon:+e.lon.toFixed(4)})},a("#psul").onclick=()=>se(!0);const ne=()=>{history.replaceState(null,"",location.pathname+location.search),location.reload()};a("#gochange").onclick=a("#failback").onclick=ne,a("#failtry").onclick=()=>location.reload();const ke=document.querySelectorAll(".sheet"),Y=()=>{ke.forEach(e=>e.hidden=!0),B&&(B=!1,a("#bpause").click())};let B=!1;function ve(e){const t=a(e),n=!t.hidden;Y(),!n&&(document.exitPointerLock?.(),a("#places").hidden=!0,a("#paused").hidden&&(B=!0,a("#bpause").click(),a("#paused").hidden=!0),t.hidden=!1,t.querySelector("button").focus({preventScroll:!0}))}const Te=e=>{const t=window.sim,n=t.mode=="walk"?t.W:t.P.pos,i=Math.hypot(e.x-n.x,e.z-n.z);return i<6?"right here":Math.round(i/5)*5+" m away"};a("#bleave").onclick=()=>ve("#leave"),document.querySelectorAll(".sheet .shut").forEach(e=>e.onclick=Y),a("#leaveyes").onclick=()=>ne(),addEventListener("keydown",e=>{e.code=="Escape"&&Y()});const v=a("#full"),U=document.documentElement,ae=U.requestFullscreen||U.webkitRequestFullscreen,oe=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);v.hidden=!ae||document.fullscreenEnabled===!1&&!document.webkitFullscreenEnabled,v.onclick=async()=>{try{oe()?await(document.exitFullscreen||document.webkitExitFullscreen).call(document):await ae.call(U,{navigationUI:"hide"})}catch{window.sim?.toast("Full screen is blocked here","Open the game file directly in your browser, then try again.")}v.blur()};for(const e of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(e,()=>{const t=oe();w.classList.toggle("full",t),v.querySelector("span").textContent=t?"Exit full screen":"Full screen",v.setAttribute("aria-label",v.querySelector("span").textContent),v.title=v.querySelector("span").textContent});const W=a("#bar2"),I=e=>{W.classList.toggle("open",e),a("#bmore").setAttribute("aria-expanded",e),e&&document.exitPointerLock?.()};a("#bmore").onclick=()=>I(!W.classList.contains("open")),W.addEventListener("click",e=>{const t=e.target.closest("button");t&&!/^(bmore|bview|btime|bsnd|bmic)$/.test(t.id)&&I(!1)}),a("#view").addEventListener("pointerdown",()=>I(!1)),addEventListener("keydown",e=>{e.code=="Escape"&&I(!1),e.code=="Tab"&&window.sim&&sim.mode!="menu"&&!document.querySelector("#group:not([hidden])")&&!e.target.closest?.("input,select,textarea")&&(e.preventDefault(),I(!W.classList.contains("open")))});for(const[e,t]of[["#updo","jump"],["#dndo","down"]]){const n=a(e);n.onpointerdown=i=>{i.preventDefault(),window.sim.wkeys.add(t)},n.onpointerup=n.onpointercancel=n.onpointerleave=()=>window.sim.wkeys.delete(t)}setInterval(()=>{const e=window.sim;e?.ready&&(w.classList.toggle("saucer",e.mode=="walk"&&e.ride.ufo.on),w.classList.toggle("plane",e.mode=="fly"))},200);const xe=async(e,t)=>{a("#load").textContent=e,a("#bar i").style.width=t*100+"%",await new Promise(n=>setTimeout(n,16))},ie=e=>{try{history.replaceState(null,"",e)}catch{}},le=e=>{w.classList.remove("picking"),w.classList.toggle("building",e)};function re(e){w.classList.add("building"),a("#loading").hidden=!0,a("#fail").hidden=!1,a("#failsay").textContent=e}M.onready=()=>w.classList.remove("building"),M.fail=re;function se(e){e&&ie("#sulambi"),le(!1),$()}async function Me(e){e.lang=e.cc=="in"?/maharashtra|^goa$/i.test(e.state)?"mr":"hi":"en";const t={mr:0,hi:1,en:2}[e.lang],n=e.local||e.name,i=a("#menu>h1");location.hash.startsWith("#join-")||ie("#at-"+V(e)),document.title="Saṃsāra: "+e.name,i.textContent=n,i.lang=e.local?e.lang:"en",i.classList.toggle("long",n.length>8);const s=document.createElement("small");s.lang="en",s.textContent="Walk through "+e.name,i.append(s),a("#view").setAttribute("aria-label","3D view of "+e.name),x="check",o.lat=e.lat,o.lon=e.lon,o.z=Z(),le(!0),p(),requestAnimationFrame(p);let l;try{l=await H.build(e,xe)}catch(r){return console.error(r),re(r.message||"This place could not be built.")}const u=new Map(de.filter(r=>r[t]).map(r=>[r[0],r[t]])),c=(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l.lm),m=r=>[r.at[0],-r.at[1]],h=c.ram||c.han[0];u.set("सुळंबीत स्वागत!",e.lang=="mr"?n+" मध्ये स्वागत!":e.lang=="hi"?n+" में आपका स्वागत है!":"Welcome to "+n+"!").set("शाब्बास! Landed at Sulambi",["शाब्बास! ","शाबाश! ",""][t]+"Landed at "+e.name).set("This is the edge of the 1 km circle around the Grampanchayat.","This is the edge of the 1 km circle around the centre.").set("Hot tea in hand. Sit on the bench and watch SH116 go by.","Hot tea in hand. Sit on the bench and watch the road go by.").set("Villagers carried you to the Grampanchayat. You are well again.","Villagers carried you back to the centre. You are well again."),Object.assign(M,(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l),{name:e.name,link:V(e),face:Object.fromEntries([...["gp","ram","school","hall"].filter(r=>c[r]).map(r=>[r,c[r].at[2]]),...[...c.han,...c.shrine,...c.spots].map(r=>[r.id,r.at[2]])]),mid:[0,0],bell:h?m(h):[9e4,9e4],sun:c.tank?[c.tank[0],-c.tank[1]]:l.ridge[1],stripSign:e.lang=="en"?`AIRSTRIP
@@ -200,7 +207,7 @@ SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचा�
 AIRSTRIP`,t:r=>u.get(r)??r,lines:he[e.lang],kids:me[e.lang],shops:ue[e.lang]}),e.lang=="mr"&&(M.stripSign=n+` धावपट्टी
 AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.textContent=`Search the houses for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship. Everything within 1 km of the point you chose is open.`,a("#about").textContent=l.notes.join(" ")+" ";const f=document.createElement("a");f.href=G(e),f.target="_blank",f.rel="noopener",f.textContent="Compare in Google Maps",a("#about").append(f),a("#menu>footer").textContent="Roads, water, places and mapped houses: © OpenStreetMap contributors"+(l.source=="tiles"?", OpenMapTiles, OpenFreeMap":"")+(l.real?". House outlines: Google Open Buildings (CC BY 4.0) and Microsoft, joined by VIDA (ODbL). Some place names: Overture Maps Foundation":"")+". Terrain: Mapzen terrain tiles (SRTM and others). House heights and fronts, fields, trees, people, the airstrip and anything marked “estimated” are made up.",N([{...e,full:e.full},...N().filter(r=>r.name!=e.name||Math.hypot(r.lat-e.lat,r.lon-e.lon)>.02)].slice(0,4)),$()}const Se=location.hash,ce=/^#(?:at-|join-[a-z0-9]{8}@)(.+)$/i.exec(Se),Le=ce&&pe(ce[1]);se();const y=a("#gsel");try{y.value=localStorage.sulambiGraphics||""}catch{}y.onchange=()=>{try{localStorage.sulambiGraphics=y.value}catch{}const e=window.sim;e&&(e.hd.fixed=y.value===""?void 0:+y.value,e.setQuality(y.value===""?2:+y.value))};const Ce=M.onready;M.onready=()=>{Ce(),y.value!==""&&setTimeout(y.onchange,50)}})();
 </script>
-<script src="game.js?v=1.3"></script>
+<script src="game.js?v=1.4"></script>
 <style>
 #brec::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#ff4b3a;vertical-align:-1px}
 #bar2 #brec[aria-pressed=true]{background:#b3261e;color:#fff;font-variant-numeric:tabular-nums}
@@ -243,7 +250,7 @@ AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.t
 <div id="group" role="dialog" aria-label="Play with friends" hidden>
   <div id="gout">
     <h2 id="gtitle">Play with friends</h2>
-    <p>Up to 8 people can play together and talk. You send one link, once. After that everybody only presses Play with my friends.</p>
+    <p>Up to 8 people can play together and talk. You send one link, once. After that you always land in the same game.</p>
     <label>Your name<input id="gname" maxlength="16" autocomplete="off"></label>
     <label>Your look<select id="glook"><option value="0">Farmer in a pheta</option><option value="1">Blue shirt</option><option value="2">Yellow shirt</option><option value="3">Red shirt and topi</option><option value="4">Pink sari</option><option value="5">Green sari</option></select></label>
     <div id="gfile"><label>Friend's code<input id="gcode" maxlength="9" autocomplete="off" spellcheck="false"></label><button id="gjoin">Join with a code</button></div>
@@ -260,6 +267,7 @@ AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.t
     <p id="gstate" role="status"></p>
     <p id="gnet" role="status"></p>
     <ul id="glist"></ul>
+    <label id="gpubl"><input type="checkbox" id="gpub" checked> Show this game on the start page, so that others can ask to join</label>
     <div class="row"><button id="gcopy" class="main">Copy link</button><button id="gmic">Turn microphone on</button><button id="gleave">Play alone</button><button id="gfresh">New group</button><button class="gclose">Back to the game</button></div>
   </div>
 </div>
@@ -574,7 +582,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   let spots = [], seed = 0; const changed = new Map, crates = []; let boxGeo = null, boxMat = null;
   const rng = s => () => { s = s + 1831565813 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   function scatter(s) {
-    seed = s >>> 0; for (const p of spots) { if (p.m) sim.scene.remove(p.m); if (p.b) sim.scene.remove(p.b); } spots = []; changed.clear();
+    seed = s >>> 0; for (const p of spots) { if (p.m) sim.scene.remove(p.m); if (p.b) sim.scene.remove(p.b); } spots = []; changed.clear(); for (const id of [...thrown.keys()]) remove(id);
     const R = rng(seed), list = [...sim.houses.list].sort((a, b) => a.R.x - b.R.x || a.R.z - b.R.z); for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     const want = Math.max(Math.min(40, list.length), Math.round(list.length * .4)); let g = 0; const bag = GUNS.map((_, i) => i).sort(() => R() - .5);
     for (const h of list) {
@@ -614,9 +622,58 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       }
     });
   }
+  /* ---------- Guns thrown away with G: they fly in an arc, lie on the ground and can be picked up by anybody ---------- */
+  let armed = false; const thrown = new Map; let throwN = 0;
+  const nid = () => (window.pals?.id || "me").slice(0, 8) + "-" + (++throwN) + "-" + Math.floor(Math.random() * 1e6).toString(36);
+  function remove(id) { const p = thrown.get(id); if (!p) return; if (p.m) sim.scene.remove(p.m); thrown.delete(id); }
+  function lay(id, g, a, b, T) {
+    if (thrown.has(id)) return; if (thrown.size >= 80) remove(thrown.keys().next().value);
+    thrown.set(id, { id, g, a, b, T, t0: clock, x: b[0], y: b[1], z: b[2], r: (a[0] * 7 + a[2] * 3) % 6.28 });
+  }
+  const floorAt = (x, y, z) => { const f = K.under(x, z, y); return Number.isFinite(f) ? f : y; };
+  function toss() {
+    const R = sim.ride; if (!KQ.on || sim.mode != "walk" || X.dead || me.gun < 0 || R.cur || R.ufo.on || R.pillion.on) return;
+    const h = X.yaw + Math.PI, c = Math.cos(clamp(X.pitch, -1, 1)), dx = Math.sin(h) * c, dz = Math.cos(h) * c, v = 7.5, vy = 2.4 + Math.sin(clamp(X.pitch, -1, 1)) * 6, y0 = X.y + (X.crouch ? .8 : 1.35), a = [X.x + Math.sin(h) * .35, y0, X.z + Math.cos(h) * .35];
+    // Follow the arc step by step: walls stop it, the floor below catches it.
+    let x = a[0], z = a[2], y = y0, sx = dx * v, sz = dz * v, u = vy, t = 0, ok = [X.x, X.z]; const clear = (p, q, k) => !K.block(p, k, q);
+    if (!clear(x, z, y)) { x = X.x; z = X.z; a[0] = x; a[2] = z; sx = sz = 0; }
+    for (; t < 4; t += .03) {
+      const nx = x + sx * .03, nz = z + sz * .03; u -= 9.8 * .03; const ny = y + u * .03;
+      if (clear(nx, nz, Math.max(ny, y - .1))) { x = nx; z = nz; } else sx = sz = 0;
+      const f = floorAt(x, y, z); if (ny <= f + .04) { y = f; break; } y = ny;
+    }
+    const q = v => Math.round(v * 100) / 100, id = nid(), from = a.map(q), to = [q(x), q(y), q(z)], T = q(Math.max(.25, t)), g = me.gun;
+    lay(id, g, from, to, T); me.gun = -1; window.pals?.tell?.("w", [1, id, g, from, to, T]); window.pals?.hello?.(); sim.audio.hiss?.(.09, .12, 1400); setTimeout(() => sim.audio.tone(150, .06, .1, "square", 90), T * 1000);
+  }
+  function grab(id) {
+    const p = thrown.get(id); if (!p) return; const old = me.gun, got = p.g; remove(id); window.pals?.tell?.("w", [0, id]); me.gun = got;
+    if (old >= 0) { const n = nid(), at = [p.x, p.y, p.z]; lay(n, old, at, at, .01); window.pals?.tell?.("w", [1, n, old, at, at, .01]); }
+    window.pals?.hello?.(); sim.audio.tone(320, .07, .12, "square", 190); sim.audio.hiss?.(.06, .2, 3200);
+  }
+  const vec3 = a => Array.isArray(a) && a.length == 3 && a.every(v => Number.isFinite(v) && Math.abs(v) < 4000);
+  function hearThrow(d) {
+    if (!Array.isArray(d) || typeof d[1] != "string" || d[1].length > 40) return;
+    if (d[0] === 0) return remove(d[1]);
+    if (d[0] === 1 && Number.isInteger(d[2]) && d[2] >= 0 && d[2] < GUNS.length && vec3(d[3]) && vec3(d[4]) && d[5] > 0 && d[5] <= 5) lay(d[1], d[2], d[3], d[4], d[5]);
+  }
+  const allThrown = () => [...thrown.values()].map(p => [1, p.id, p.g, p.b, p.b, .01]);
+  function showThrown(t) {
+    const c = sim.cam.position;
+    for (const p of thrown.values()) {
+      const near = Math.abs(p.x - c.x) < 45 && Math.abs(p.z - c.z) < 45; if (!near) { if (p.m) { sim.scene.remove(p.m); p.m = null; } continue; }
+      const G = GUNS[p.g], d = D.guns[p.g], k = clamp((t - p.t0) / p.T, 0, 1); if (p.m && p.done) continue;
+      if (!p.m) { p.m = gunMesh(p.g); sim.scene.add(p.m); p.done = false; }
+      const spin = (1 - k) * p.T * 7, lie = -Math.PI / 2; p.m.rotation.set(lie + spin, p.r + spin * .4, 0, "YXZ");
+      v1.set((d.lo[0] + d.s[0] / 2 - G.g[0]) * G.s, (d.lo[1] + d.s[1] / 2 - G.g[1]) * G.s, 0).applyQuaternion(p.m.quaternion);
+      const up = d.s[2] / 2 * G.s + .012, T = p.T, s = k * T, v0 = (p.b[1] - p.a[1]) / T + 4.9 * T, y = p.a[1] + v0 * s - 4.9 * s * s;   // the same arc, from start and end
+      p.m.position.set(mix(p.a[0], p.b[0], k) - v1.x, y + up - v1.y, mix(p.a[2], p.b[2], k) - v1.z); if (k == 1) p.done = true;
+    }
+  }
   function near(dr) {
     if (!KQ.on || X.dead || sim.ride.cur || sim.ride.ufo.on || sim.ride.pillion.on) return null;
     let b = null, d = 1.7; spots.forEach((p, i) => { if (p.g < 0) return; const q = Math.hypot(p.x - X.x, p.z - X.z); if (q < d && Math.abs(p.y - X.y) < 1.2) { d = q; b = i; } });
+    let w = null; for (const p of thrown.values()) { if (clock - p.t0 < p.T + .15) continue; const q = Math.hypot(p.x - X.x, p.z - X.z); if (q < d && Math.abs(p.y - X.y) < 1.3) { d = q; w = p; } }
+    if (w && !(dr && dr.x !== undefined && dr.open === undefined && Math.hypot(dr.x - X.x, dr.z - X.z) < d * .8)) return { label: "E", en: "E", x: w.x, z: w.z, gun: 1, fn: () => grab(w.id) };
     if (b === null || dr && dr.x !== undefined && dr.open === undefined && Math.hypot(dr.x - X.x, dr.z - X.z) < d * .8) return null;
     return { label: "E", en: "E", x: spots[b].x, z: spots[b].z, gun: 1, fn: () => take(b) };
   }
@@ -635,7 +692,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     /* the pilot in the plane */
     const fly = sim.mode == "fly" || sim.mode == "crash" || sim.mode == "landed"; if (fly) { seatPilot(pilot, sim.P.pos, sim.P.q); pilot.look = me.look; pilot.hide = document.body.classList.contains("inside"); } else pilot.hide = true;
     me.hide = !walk || R.ufo.on || !X.third || R.pillion.flying == "s";
-    showSpots(clock);
+    if (armed != (me.gun >= 0)) document.body.classList.toggle("armed", armed = me.gun >= 0);
+    showSpots(clock); showThrown(clock);
   }
   function seatPilot(a, pos, q) {
     v1.set(0, -.3, 1).applyQuaternion(q); a.x = pos.x + v1.x; a.y = pos.y + v1.y; a.z = pos.z + v1.z;
@@ -645,7 +703,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   let lastT = 0;
   function draw() { if (!KQ.on) return; const n = performance.now() / 1000, dt = clamp(KQ.fixed ?? n - lastT, 0, .1); lastT = n; for (const a of all) pose(a, dt, clock); }
 
-  const KQ = window.KQ = { on: false, ready, GUNS, looks: D.chars.map(c => ({ sex: c.x, name: c.name, label: `${c.name} (${names[c.x]})` })), actor, drop, pose, me, setLook, crouch, hands, unhand, muzzle, near, take, scatter, hearSpots, tick, draw, seatPilot, all,
+  const KQ = window.KQ = { on: false, ready, GUNS, looks: D.chars.map(c => ({ sex: c.x, name: c.name, label: `${c.name} (${names[c.x]})` })), actor, drop, pose, me, setLook, crouch, hands, unhand, muzzle, near, take, scatter, hearSpots, toss, hearThrow, allThrown, get thrown() { return [...thrown.values()]; }, tick, draw, seatPilot, all,
     gun: i => GUNS[i], give(i) { me.gun = i; window.pals?.hello?.(); }, get flash() { return AD.flash; }, load, get arms() { return arms; }, shot(a = me) { a.hot = clock + 2.5; a.shot = clock; }, raise() { me.hot = Math.max(me.hot || 0, clock + 1.2); }, get spots() { return spots; }, get clock() { return clock; }, changes: () => [...changed], get seed() { return seed; }, fixed: undefined,
     hash: s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; } };
   const g = $("#glook"); if (g) { g.replaceChildren(...KQ.looks.map((l, i) => { const o = document.createElement("option"); o.value = i; o.textContent = l.label; return o; })); g.onchange = () => setLook(+g.value); }
@@ -655,12 +713,177 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   addEventListener("keydown", e => { if (e.code == "KeyC" && sim.mode == "walk" && !e.repeat && !e.metaKey && !e.ctrlKey && !e.target.closest?.("input,select,textarea")) crouch(); });
 })();
 </script>
-<script>/* Playing together. Browsers connect directly to each other (WebRTC), at most 8 in a group.
+<script>/* Two ways to reach a friend at the same time:
+   1. directly, browser to browser (fast, and the only way for voices);
+   2. through free public message servers, over an ordinary web connection, for networks that block the direct way.
+   A friend counts as present when either way works; what is sent goes the direct way if there is one.
+   Everything sent through the servers is encrypted with the group's code, which the servers never see. */
+window.BRIDGE = (() => {
+  const SERVERS = window.sulambiBrokers || ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+  const enc = new TextEncoder(), dec = new TextDecoder(), b64 = u => btoa(String.fromCharCode(...u)), rnd = n => [...crypto.getRandomValues(new Uint8Array(n))].map(v => (v & 31).toString(32)).join("");
+  const HELLO = 3000, GONE = 20000, GONE_HIDDEN = 130000, BATCH = 90;
+
+  /* ---------- A very small MQTT 3.1.1 client: connect, subscribe, publish without receipt ---------- */
+  const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  function packet(head, ...parts) {
+    let n = 0; for (const p of parts) n += p.length;
+    const len = []; let m = n; do { let d = m % 128; m = m / 128 | 0; if (m) d |= 128; len.push(d); } while (m);
+    const out = new Uint8Array(1 + len.length + n); out[0] = head; out.set(len, 1); let o = 1 + len.length; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  class Server {
+    constructor(url, i) { this.url = url; this.i = i; this.up = false; this.wait = 1000; this.topics = new Map(); this.ws = null; }
+    use(topic, fn) { this.topics.set(topic, fn); if (this.up) this.subscribe(topic); else this.open(); }
+    drop(topic) { this.topics.delete(topic); if (this.up) this.raw(packet(0xa2, [0, 2], str(topic))); if (!this.topics.size) setTimeout(() => { if (!this.topics.size) this.close(); }, 4000); }
+    subscribe(topic) { this.raw(packet(0x82, [0, 1], str(topic), [0])); }
+    raw(u) { try { if (this.ws?.readyState == 1) this.ws.send(u); } catch {} }
+    publish(topic, body) { if (this.up && this.ws.bufferedAmount < 200000) this.raw(packet(0x30, str(topic), body)); }
+    close() { clearTimeout(this.again); clearInterval(this.ping); const w = this.ws; this.ws = null; this.up = false; try { w?.close(); } catch {} }
+    open() {
+      if (this.ws) return; clearTimeout(this.again);
+      let w; try { w = new WebSocket(this.url, "mqtt"); } catch { return; }
+      this.ws = w; w.binaryType = "arraybuffer"; let rest = new Uint8Array(0);
+      const slow = setTimeout(() => { if (!this.up) try { w.close(); } catch {} }, 12000);
+      w.onopen = () => this.raw(packet(0x10, str("MQTT"), [4, 2, 0, 180], str("ss" + rnd(16))));
+      w.onmessage = e => {
+        if (this.ws !== w || !(e.data instanceof ArrayBuffer)) return;
+        let u = new Uint8Array(e.data); if (rest.length) { const t = new Uint8Array(rest.length + u.length); t.set(rest); t.set(u, rest.length); u = t; }
+        let o = 0;
+        for (;;) {
+          let p = o + 1, n = 0, k = 1, c; if (p >= u.length) break;
+          do { c = u[p++]; n += (c & 127) * k; k *= 128; } while (c & 128 && p < u.length && k < 3e8);
+          if (c & 128 || p + n > u.length) break;
+          this.got(u[o] >> 4, u[o] & 15, u.subarray(p, p + n)); o = p + n;
+        }
+        rest = u.slice(o); if (rest.length > 300000) w.close();
+      };
+      w.onerror = () => {};
+      w.onclose = () => { clearTimeout(slow); if (this.ws !== w) return; this.close(); if (this.topics.size) { this.again = setTimeout(() => this.open(), this.wait); this.wait = Math.min(30000, this.wait * 1.8); } };
+    }
+    got(type, flags, b) {
+      if (type == 2) { if (b[1]) return this.ws.close(); this.up = true; this.wait = 1000; for (const t of this.topics.keys()) this.subscribe(t); clearInterval(this.ping); this.ping = setInterval(() => this.raw(packet(0xc0)), 45000); }
+      else if (type == 9) for (const r of rooms) r.greet();
+      else if (type == 3) { const n = b[0] << 8 | b[1], t = dec.decode(b.subarray(2, 2 + n)); this.topics.get(t)?.(b.slice(2 + n + (flags & 6 ? 2 : 0)), this); }
+    }
+  }
+  const servers = SERVERS.map((u, i) => new Server(u, i)), rooms = new Set();
+  addEventListener("online", () => { for (const s of servers) if (s.topics.size && !s.up) { s.close(); s.open(); } });
+
+  async function secrets(app, pass, name) {
+    const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]), all = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(app + "|" + name), iterations: 100000 }, base, 512));
+    return { key: await crypto.subtle.importKey("raw", all.slice(0, 32), "AES-GCM", false, ["encrypt", "decrypt"]), topic: "samsara/" + [...all.slice(32, 48)].map(v => v.toString(16).padStart(2, "0")).join("") };
+  }
+
+  /* ---------- A room with the same functions as the direct library's ---------- */
+  function joinRoom(cfg, name) {
+    let direct = null, me = null, alive = true, S = null, seq = 0, timer = 0, flushT = 0, bye = null, full = false, queue = [], work = Promise.resolve();
+    const born = Date.now(), run = rnd(8), peers = new Map(), heard = new Map(), on = {}, cb = { join() {}, leave() {}, error() {}, stream() {}, direct() {} };
+    try { direct = NET.joinRoom(cfg, name); } catch (e) { console.warn("direct", e); if (!servers.length) throw e; }
+    const acts = new Map();
+    const peer = id => { let p = peers.get(id); if (!p) { p = { id, direct: false, at: [], last: 0, span: GONE }; peers.set(id, p); cb.join({ peerId: id }); } return p; };
+    const check = p => { if (!p.direct && performance.now() - p.last > p.span && peers.delete(p.id)) cb.leave({ peerId: p.id }); };
+    const self = direct ? direct.getSelf().catch(() => ({ peerId: rnd(20) })) : Promise.resolve({ peerId: rnd(20) });
+
+    if (direct) {
+      direct.onPeerJoin(({ peerId }) => { if (!alive) return; const p = peers.get(peerId); if (p) { p.direct = true; cb.direct({ peerId }); } else { peers.set(peerId, { id: peerId, direct: true, at: [], last: 0, span: GONE }); cb.join({ peerId }); cb.direct({ peerId }); } });
+      direct.onPeerLeave(({ peerId }) => { const p = peers.get(peerId); if (p) { p.direct = false; check(p); } });
+      direct.onPeerStream?.((s, m) => cb.stream(s, m));
+      direct.onError(e => { if (e.code == "peer-connect-failed" && servers.some(s => s.up)) return; cb.error(e); });
+    }
+
+    const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, S.key, enc.encode(JSON.stringify(o)))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); return u; };
+    // To the servers where the friends were heard lately; to all of them for greetings and when in doubt.
+    const route = all => {
+      const up = servers.filter(s => s.up); if (all || up.length < 2) return up;
+      const now = performance.now(), far = [...peers.values()].filter(p => !p.direct), one = up.find(s => far.every(p => now - (p.at[s.i] || -1e9) < 8000)); return one ? [one] : up;
+    };
+    const post = (o, all) => { if (!S || !me) return; const msg = { f: me, r: run, q: ++seq, ...o }; work = work.then(async () => { const u = await seal(msg); if (alive || o.x) for (const s of route(all)) s.publish(S.topic, u); }).catch(() => {}); return work; };
+    const greet = () => { if (alive && S && me) post({ h: [Date.now() - born, document.hidden ? 1 : 0] }, true); };
+    const flush = () => { flushT = 0; if (!queue.length) return; const m = queue; queue = []; for (let i = 0; i < m.length; i += 40) post({ m: m.slice(i, i + 40) }); };
+    const put = (n, d, to) => {
+      const far = [...peers.values()].filter(p => !p.direct && (!to || p.id == to)); if (!far.length) return;
+      const t = to || (far.length == peers.size ? 0 : far.map(p => p.id)), m = [n, d, t];
+      if (n == "s") queue = queue.filter(q => q[0] != "s");   // only the newest position matters
+      if (queue.length < 400) queue.push(m);
+      flushT ||= setTimeout(flush, BATCH);
+    };
+    async function take(u, s) {
+      if (!alive || !S || u.length < 29 || u.length > 200000) return;
+      let o; try { o = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, S.key, u.subarray(12)))); } catch { return; }
+      if (!alive || !o || typeof o.f != "string" || !o.f || o.f.length > 64 || o.f === me || typeof o.r != "string" || !Number.isInteger(o.q)) return;
+      const now = performance.now(), key = o.f + o.r, H = heard.get(key) || { ended: false, seen: new Set() }; heard.set(key, H); if (heard.size > 400) heard.delete(heard.keys().next().value);
+      if (H.ended) return;
+      const known = peers.get(o.f); if (known) { known.at[s.i] = now; known.last = now; }
+      if (H.seen.has(o.q)) return; H.seen.add(o.q); if (H.seen.size > 600) H.seen.delete(H.seen.values().next().value);
+      if (o.x) { H.ended = true; if (known && (!known.run || known.run == o.r)) { known.last = -1e9; check(known); } return; }
+      const p = peer(o.f); p.run = o.r; p.at[s.i] = now; p.last = now;
+      if (!known) greet();   // so that the newcomer sees me at once
+      if (Array.isArray(o.h)) {
+        p.span = o.h[1] ? GONE_HIDDEN : GONE; p.age = Number(o.h[0]) || 0;
+        if (!full && cfg.maxUsers && Date.now() - born < 9000 && [...peers.values()].filter(q => q.age > Date.now() - born + 500).length >= cfg.maxUsers) { full = true; cb.error({ code: "room-full", message: "the group is full", sure: true }); }
+      }
+      if (Array.isArray(o.m)) for (const m of o.m) { if (!Array.isArray(m) || typeof m[0] != "string") continue; const t = m[2]; if (t && t !== me && !(Array.isArray(t) && t.includes(me))) continue; if (on[m[0]]) try { on[m[0]](m[1], { peerId: o.f }); } catch (e) { console.warn(e); } }
+    }
+
+    const room = {
+      greet, getSelf: async () => { const s = await self; return s; },
+      getPeers: () => direct ? direct.getPeers() : {},
+      via: id => { const p = peers.get(id); return !p ? "" : p.direct ? "direct" : "server"; },
+      makeAction(n) {
+        const a = direct?.makeAction(n); acts.set(n, a);
+        return {
+          onMessage(f) { on[n] = f; a?.onMessage(f); },
+          send(d, o) {
+            const to = o?.target; put(n, d, to);
+            const near = [...peers.values()].filter(p => p.direct && (!to || p.id == to));
+            return a && near.length ? (to ? a.send(d, o) : a.send(d)) : Promise.resolve();
+          }
+        };
+      },
+      onPeerJoin: f => { cb.join = f; }, onPeerLeave: f => { cb.leave = f; }, onError: f => { cb.error = f; }, onPeerStream: f => { cb.stream = f; }, onDirect: f => { cb.direct = f; },
+      addStream: (s, o) => direct && [...peers.values()].some(p => p.direct && (!o?.target || p.id == o.target)) ? Promise.resolve(direct.addStream(s, o)) : Promise.resolve(),
+      removeStream: s => direct?.removeStream(s),
+      async leave() {
+        if (!alive) return; alive = false; clearInterval(timer); clearTimeout(flushT); rooms.delete(room);
+        if (S && bye) for (const s of servers) s.publish(S.topic, bye);   // prepared beforehand, because a closing page has no time to encrypt
+        if (S) for (const s of servers) s.drop(S.topic);
+        await direct?.leave();
+      }
+    };
+    rooms.add(room);
+    if (servers.length) Promise.all([self, secrets(cfg.appId, cfg.password, name)]).then(async ([s, k]) => {
+      if (!alive) return; me = s.peerId; S = k; bye = await seal({ f: me, r: run, q: 0, x: 1 }); if (!alive) return;
+      for (const v of servers) v.use(S.topic, take);
+      let beat = performance.now(); greet(); timer = setInterval(() => { const now = performance.now(), late = now - beat - HELLO; beat = now; if (late > 1500) for (const p of peers.values()) p.last += late;   // this browser was asleep, not the friends
+        greet(); for (const p of [...peers.values()]) check(p); }, HELLO);
+    }).catch(e => console.warn("bridge", e));
+    return room;
+  }
+  /* ---------- An open notice board: everybody on this page's address can read and write it ---------- */
+  async function board(app, name, hear) {
+    const k = await secrets(app, "open to everybody", name), f = rnd(20), seen = new Set; let q = 0, last = null, alive = true;
+    const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k.key, enc.encode(JSON.stringify({ f, q: ++q, ...o })))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); return u; };
+    const take = async u => {
+      if (!alive || u.length < 29 || u.length > 4000) return; let o; try { o = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, k.key, u.subarray(12)))); } catch { return; }
+      if (!o || typeof o.f != "string" || o.f.length > 30 || o.f === f || !Number.isInteger(o.q)) return; const key = o.f + o.q; if (seen.has(key)) return; seen.add(key); if (seen.size > 2000) seen.delete(seen.values().next().value);
+      hear(o);
+    };
+    for (const s of servers) s.use(k.topic, take);
+    return {
+      async post(o) { const u = await seal(o); for (const s of servers) s.publish(k.topic, u); },
+      async farewell(o) { last = o ? await seal(o) : null; }, bye() { if (last) for (const s of servers) s.publish(k.topic, last); last = null; }, close() { alive = false; for (const s of servers) s.drop(k.topic); }
+    };
+  }
+  const mark = async (app, pass) => (await secrets(app, pass, "mark")).topic.slice(8);
+  document.addEventListener("visibilitychange", () => { for (const r of rooms) r.greet(); });
+  return { joinRoom, board, mark, get up() { return servers.filter(s => s.up).length; }, servers };
+})();
+
+/* Playing together. Browsers connect directly to each other (WebRTC), at most 8 in a group; where that is blocked, bridge.js carries the game through public message servers.
    Public relays are used only so that players of one group can find each other; what they carry is encrypted with the group's code.
    The group is permanent: its code sits in the link and is remembered by every browser that opened it, so nobody has to type it.
    Everything received from others is treated as plain data: numbers are checked, text is only ever shown as text. */
 (() => {
-  const APP = "samsara-1", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
+  const APP = "samsara-2", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, W = sim.W;
   const el = { box: $("#group"), out: $("#gout"), in: $("#gin"), name: $("#gname"), look: $("#glook"), code: $("#gcode"), say: $("#gsay"), state: $("#gstate"), list: $("#glist"), chat: $("#chat"), line: $("#chat input"), mic: $("#bmic"), tags: $("#pals") };
   const awake = () => [...(resting() || !G.id ? [] : [G.id]), ...[...friends.values()].filter(f => f.name && !f.away).map(f => f.id)].sort();
@@ -711,7 +934,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   // Direct, or through the relay? Asked of the browser for every friend.
   async function route(f) {
     try {
-      const pc = room?.getPeers()[f.id]?.connection; if (!pc) return;
+      f.server = room?.via(f.id) == "server"; const pc = room?.getPeers()[f.id]?.connection; if (!pc || f.server) return;
       const all = await pc.getStats(); let pair = null;
       all.forEach(s => { if (s.type == "candidate-pair" && s.state == "succeeded" && (s.nominated || s.selected)) pair = s; });
       if (pair) f.relayed = all.get(pair.localCandidateId)?.candidateType == "relay" || all.get(pair.remoteCandidateId)?.candidateType == "relay";
@@ -727,7 +950,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   /* The friends group of this browser, and this game's own guns: the player who has been there longest decides where they lie. */
   const saved = () => { const c = tidy(store("kqGroup") || ""); return c.length == 8 ? c : ""; };
   const keep = c => { store("kqGroup", c); label(); };
-  const label = () => { const b = $("#gopals"); if (b) b.textContent = saved() ? "Play with my friends" : "Play with friends"; };
+  const label = () => { const b = $("#gopals"); if (b) b.textContent = "Play with friends only"; };
   let game = [0, 0];
   const mix32 = () => crypto.getRandomValues(new Uint32Array(1))[0];
   const tellGame = id => { if (room) send.r.send([...game, KQ.changes(), sim.hourIndex], { target: id }).catch(() => {}); };
@@ -742,7 +965,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   /* ---------- "Ravi is playing now" ----------
      A second, tiny meeting point of the same group. Browsers on the start page (or playing alone) only listen there;
      of the players in the game, the one with the lowest id tells who is playing. Outsiders cannot read it: it uses the group's code. */
-  let porch = null, porchBusy = false, porchOff = 0, told = "", seenGame = false;
+  let porch = null, porchBusy = false, porchOff = 0, told = "";
   const games = new Map();
   const teller = () => room && G.id && performance.now() - joinedAt > 4000 && [...friends.keys()].every(id => id > G.id);
   const roll = () => [1 + [...friends.values()].filter(f => f.name).length, [myName(), ...[...friends.values()].map(f => f.name).filter(Boolean)].slice(0, 3)];
@@ -752,7 +975,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     try {
       let relays = []; try { relays = host && ice ? ice : await ownRelay(store("sulambiTurn") || ""); if (!relays.length) relays = await sharedRelay(); } catch { try { relays = await sharedRelay(); } catch {} }
       if (host ? !room || code != c : room || entering || saved() != c) return;
-      const R = NET.joinRoom(meeting(c, relays, 40), "porch-" + c), act = R.makeAction("n"), me = porch = { R, c, host, act };
+      const R = BRIDGE.joinRoom(meeting(c, relays, 40), "porch-" + c), act = R.makeAction("n"), me = porch = { R, c, host, act };
       act.onMessage((d, { peerId }) => {
         if (porch !== me || host || !Array.isArray(d) || !Array.isArray(d[1]) || !Number.isInteger(d[0])) return;
         const names = d[1].slice(0, 3).map(n => text(n, 16)).filter(Boolean); if (!names.length) return;
@@ -773,22 +996,114 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     else if (porch?.host) { const d = roll(), t = JSON.stringify(d); if (t != told) { told = t; porch.act.send(d).catch(() => {}); } }
     showGames();
   }
-  const playing = g => { const a = g.names, more = g.n - 2; return g.n == 1 ? a[0] + " is playing now" : g.n == 2 || a.length < 2 ? a.join(" and ") + " are playing now" : `${a[0]}, ${a[1]} and ${more} more are playing now`; };
-  const plain = document.title;
+  const playing = g => { const a = g.names, more = g.n - 2; return g.n == 1 ? a[0] + " is playing now" : g.n == 2 || a.length < 2 ? a.slice(0, 2).join(" and ") + " are playing now" : `${a[0]}, ${a[1]} and ${more} more are playing now`; };
+  const plain = document.title, rows = new Map();
   function showGames() {
-    const g = room || entering ? null : [...games.values()].sort((a, b) => b.n - a.n)[0], box = $("#now"), say = $("#nowsay"); if (!box) return;
-    box.hidden = !g; say.hidden = !!g || !saved() || !!room;
-    const title = g ? "● " + playing(g) : plain; if (document.title != title) document.title = title;
-    if (g) { const t = `${playing(g)} (${g.n} of ${MAX})`; if (box.querySelector("b").textContent != t) box.querySelector("b").textContent = t; const b = $("#nowgo"); b.disabled = g.n >= MAX; b.textContent = g.n >= MAX ? "Full" : "Join"; }
-    else { const t = "None of your friends is playing right now. When somebody starts, you see it here."; if (say.textContent != t) say.textContent = t; }
-    if (g && !seenGame && sim.mode != "menu") sim.toast(playing(g), "Press O to join");
-    seenGame = !!g;
+    const box = $("#now"), say = $("#nowsay"); if (!box) return; const now = performance.now(), list = [];
+    if (!room && !entering) {
+      const mine = [...games.values()].sort((a, b) => b.n - a.n)[0]; if (mine) list.push({ ...mine, g: "mine", code: saved() });
+      for (const [g, a] of open_) if (now - a.at > a.span) open_.delete(g); else { const c = codes.get(g); if (!(mine && c && c === saved())) list.push({ ...a, g, code: c }); }
+      list.sort((a, b) => !!b.code - !!a.code || b.n - a.n || (a.g < b.g ? -1 : 1)); list.length = Math.min(list.length, 5);
+    }
+    for (const [g, r] of rows) if (!list.some(q => q.g == g)) { r.remove(); rows.delete(g); }
+    for (const q of list) {
+      let r = rows.get(q.g); if (!r) { r = document.createElement("div"); r.className = "gm"; const s = document.createElement("span"), b = document.createElement("button"); s.append(document.createElement("i"), document.createElement("b"), document.createElement("small")); b.type = "button"; b.onclick = () => press(q.g); r.append(s, b); rows.set(q.g, r); }
+      const a = asks.get(q.g), t = `${playing(q)} (${q.n} of ${MAX})`, full = q.n >= MAX, w = full ? "Full" : q.code ? "Join" : a?.state == "wait" ? "Asked" : a?.state == "no" ? "Not now" : "Ask to join", m = full || q.code ? "" : a?.state == "wait" ? "Waiting for a yes…" : a?.state == "no" ? "They said no this time." : a?.state == "late" ? "No answer. You can ask again." : "";
+      const B = r.querySelector("b"), S = r.querySelector("small"), K = r.querySelector("button"); if (B.textContent != t) B.textContent = t; if (S.textContent != m) S.textContent = m; if (K.textContent != w) K.textContent = w; K.disabled = full || !q.code && (a?.state == "wait" || a?.state == "no"); r.dataset.code = q.code || "";
+      if (box.children[list.indexOf(q)] !== r) box.insertBefore(r, box.children[list.indexOf(q)] || null);
+    }
+    box.hidden = !list.length; say.hidden = !!list.length || !!room || entering;
+    const title = list.length ? "● " + playing(list[0]) : plain; if (document.title != title) document.title = title;
+    const t = hint && now < hintEnd ? hint : BRIDGE.up || now < 20000 ? "Nobody is playing right now. When somebody starts, you see it here." : "Cannot check who is playing. Please check your internet."; if (say.textContent != t) say.textContent = t;
   }
-  setInterval(porchTick, 1500);
+  let hint = "", hintEnd = 0;
+  function press(g) {
+    const c = rows.get(g)?.dataset.code; if (entering || room) return;
+    if (c) { entry = true; pub = [...open_.keys()].some(k => codes.get(k) === c); enter(c, { guest: c != saved() }); } else ask(g);   // a game that only my group sees stays hidden
+  }
 
+  /* ---------- The open list: everybody who opens the game sees who is playing, and can ask to join ----------
+     A player's Yes sends the group's code to that one person, locked with their own key, and their browser keeps it for next time. */
+  const open_ = new Map(), codes = new Map(), asks = new Map(), wants = new Map(), yes = new Set(), no = new Map();
+  const LIST = APP + "|" + location.host + location.pathname.replace(/[^/]*$/, "") + "|" + (window.PLACE.key || ""), now_ = () => performance.now();
+  const un64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), to64 = u => btoa(String.fromCharCode(...u));
+  let pub = true, wall = null, wallBusy = false, adAt = -1e9, adText = "", adGone = "", gid = "", keys = null, autoStart = true;
+  const known = () => { try { const a = JSON.parse(store("kqKnown") || "[]"); return Array.isArray(a) ? a.filter(c => typeof c == "string" && tidy(c) == c && c.length == 8).slice(-30) : []; } catch { return []; } };
+  const marks = new Map();
+  async function markOf(c) { if (!marks.has(c)) marks.set(c, await BRIDGE.mark(LIST, c)); return marks.get(c); }
+  async function learn() { for (const c of new Set([saved(), ...known()])) if (c && ![...codes.values()].includes(c)) codes.set(await markOf(c), c); if (saved()) codes.set(await markOf(saved()), saved()); showGames(); }
+  const meId = (() => { let i = store("kqId"); if (!/^[a-z0-9]{16}$/.test(i || "")) { i = [...crypto.getRandomValues(new Uint8Array(16))].map(v => (v % 36).toString(36)).join(""); store("kqId", i); } return i; })();
+  const listed = () => room && pub && ![...friends.values()].some(f => f.hush);
+  const mayAnswer = () => room && (saved() == code || ![...friends.values()].some(f => f.own));
+  async function wallOpen() {
+    if (wall || wallBusy || !window.crypto?.subtle) return; wallBusy = true;
+    try { keys = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]); keys.raw = to64(new Uint8Array(await crypto.subtle.exportKey("raw", keys.publicKey))); wall = await BRIDGE.board(LIST, "list", hearWall); learn(); } catch (e) { console.warn("list", e); } finally { wallBusy = false; }
+  }
+  const secret = async k => { const pk = await crypto.subtle.importKey("raw", un64(k), { name: "ECDH", namedCurve: "P-256" }, false, []), b = await crypto.subtle.deriveBits({ name: "ECDH", public: pk }, keys.privateKey, 256); return crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", b), "AES-GCM", false, ["encrypt", "decrypt"]); };
+  async function hearWall(o) {
+    const g = typeof o.g == "string" && /^[0-9a-f]{32}$/.test(o.g) ? o.g : ""; if (!g) return;
+    if (o.t == "ad" && Array.isArray(o.a) && Number.isInteger(o.n)) {
+      const names = o.a.slice(0, 3).map(n => text(n, 16)).filter(Boolean); if (!names.length) return; if (open_.size > 60 && !open_.has(g)) return;
+      open_.set(g, { n: num(o.n, 1, MAX), names, at: now_(), span: o.h ? 130000 : 14000 }); showGames();
+    } else if (o.t == "end") { if (open_.delete(g)) showGames(); }
+    else if (o.t == "ask" && room && g === gid && typeof o.k == "string" && o.k.length < 120 && typeof o.i == "string" && o.i.length == 16) {
+      const n = text(o.n, 16); if (!n) return;
+      if (yes.has(o.k)) return void answer(o.k, o.i, true);
+      if (now_() < (no.get(o.i) || 0)) return void answer(o.k, o.i, false);
+      if (!listed() || !mayAnswer() || friends.size >= MAX - 1) return;
+      const w = wants.get(o.i); if (w) { w.at = now_(); w.k = o.k; } else if (wants.size < 6) { wants.set(o.i, { i: o.i, n, k: o.k, at: now_(), from: now_() }); sim.audio.tone?.(620, .12, .1, "sine", 820); }
+      showWants();
+    } else if (o.t == "ans" && o.to === keys?.raw && asks.has(g)) {
+      const a = asks.get(g); if (a.state != "wait" && a.state != "late") return;
+      if (!o.y) { a.state = "no"; a.end = now_() + 60000; return showGames(); }
+      try {
+        const u = un64(o.c), c = tidy(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u.subarray(0, 12) }, await secret(o.k), u.subarray(12)))); if (c.length != 8 || await markOf(c) !== g || a.state == "done") return;
+        a.state = "done"; asks.delete(g); store("kqKnown", JSON.stringify([...known().filter(x => x != c), c].slice(-30))); codes.set(g, c);
+        if (!room && !entering && sim.mode == "menu") { entry = true; pub = true; enter(c, { guest: true }); } else showGames();
+      } catch (e) { console.warn("list", e); }
+    }
+  }
+  async function answer(k, i, ok) {
+    try { const o = { t: "ans", g: gid, to: k, y: ok ? 1 : 0 }; if (ok) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await secret(k), new TextEncoder().encode(code))); o.k = keys.raw; o.c = to64(new Uint8Array([...iv, ...c])); } wall?.post(o); } catch (e) { console.warn("list", e); }
+  }
+  function decide(i, ok) {
+    const w = wants.get(i); if (!w) return; wants.delete(i); if (ok) yes.add(w.k); else no.set(i, now_() + 600000);
+    answer(w.k, i, ok); if (room && friends.size) send.q.send([i, w.k, ok ? 1 : 0]).catch(() => {}); if (ok) sim.toast(w.n + " can join now", "Next time they join with one click"); showWants();
+  }
+  function showWants() {
+    const el = $("#ask"); if (!el) return; for (const [i, w] of wants) if (now_() - w.at > 16000 || !room) wants.delete(i);
+    const w = wants.values().next().value; el.hidden = !w; if (!w) return; const t = w.n + " wants to join"; if (el.querySelector("b").textContent != t) el.querySelector("b").textContent = t;
+    el.dataset.i = w.i; el.querySelector("small").textContent = wants.size > 1 ? `and ${wants.size - 1} more` : "";
+  }
+  async function ask(g) {
+    if (!wall) return; if (!text($("#hname").value, 16)) { hint = ""; $("#hname").focus(); $("#hname").placeholder = "Write your name first"; return; }
+    asks.set(g, { state: "wait", from: now_(), sent: -1e9 }); tickAsks(); showGames();
+  }
+  function tickAsks() {
+    for (const [g, a] of asks) {
+      if (a.state == "no" && now_() > a.end) asks.delete(g);
+      if (a.state != "wait") continue;
+      if (now_() - a.from > 90000 || !open_.has(g)) { a.state = "late"; continue; }
+      if (now_() - a.sent > 4500 && !room && !entering) { a.sent = now_(); wall?.post({ t: "ask", g, i: meId, k: keys.raw, n: text($("#hname").value, 16) || "Player" }); }
+    }
+  }
+  // Every player in a game keeps the list open for questions; the one with the lowest id writes the game's line in it.
+  async function tickWall() {
+    if ($("#go").disabled) return; if (!wall) return void wallOpen();
+    tickAsks(); showWants();
+    const show = !!teller() && listed() && gid, d = show ? { t: "ad", g: gid, n: roll()[0], a: roll()[1], h: document.hidden ? 1 : 0 } : null, t = JSON.stringify(d);
+    if (d && (t != adText || now_() - adAt > 4000)) { adText = t; adAt = now_(); wall.post(d); }
+    const gone = d && d.n == 1 ? gid : ""; if (gone != adGone) { adGone = gone; wall.farewell(gone ? { t: "end", g: gone } : null); }
+    if (!d && adText) { const was = adText; adText = ""; if (was != "null" && room && !listed()) wall.post({ t: "end", g: JSON.parse(was).g }); }
+  }
+  /* Start game: the player's own game, which the others can see and ask to join. */
+  function tickStart() { if (sim.mode != "menu" && autoStart && !room && !entering) { enter(saved() || fresh(), { quiet: true }); } }
+  setInterval(() => { tickStart(); porchTick(); tickWall(); }, 1500);
+
+  let quiet = false, guest = false;
   let entering = false, entry = false;
-  async function enter(c) {
-    if (room || entering) return;
+  async function enter(c, o = {}) {
+    if (room || entering) return; guest = !!o.guest; quiet = !!o.quiet; autoStart = false; gid = ""; markOf(c).then(m => { if (!room || code == c) gid = m; }).catch(() => {});
     if (!window.RTCPeerConnection || !window.crypto?.subtle) return void (bad(), el.say.textContent = "This page cannot connect players. Open the game file directly in Chrome, Edge, Firefox or Safari.");
     if (c.length != 8) return void (bad(), el.say.textContent = "That link is not complete. Ask your friend to send it again.");
     store("sulambiName", el.name.value);
@@ -802,14 +1117,16 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     ice = relays; relayState = "checking";
     tryRelay(relays).then(ok => { if (ice === relays) { relayState = ok ? "ready" : "unreachable"; paint(); } });
     try {
-      room = NET.joinRoom(meeting(c, relays, MAX), "group-" + c);
+      room = BRIDGE.joinRoom(meeting(c, relays, MAX), "group-" + c);
     } catch (e) { console.error(e); room = null; return void (bad(), el.say.textContent = "Could not connect here. Open the game file directly in your browser. (" + e.message + ")"); }
-    code = c; keep(c); joinedAt = performance.now(); G.id = null; warned = false; clock = [0, sim.hourIndex]; el.say.textContent = "";
+    code = c; if (!guest) keep(c); joinedAt = performance.now(); G.id = null; warned = false; clock = [0, sim.hourIndex]; el.say.textContent = "";
     const act = n => room.makeAction(n);
-    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d"), p: act("p"), r: act("r") };
+    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d"), p: act("p"), r: act("r"), q: act("q"), w: act("w") };
     game = [Date.now(), mix32()]; KQ.scatter(game[1]);   // new places in every game; the whole group gets those of its first player
     send.r.onMessage((d, { peerId }) => { if (friends.has(peerId)) hearGame(d); });
     send.p.onMessage((d, { peerId }) => { if (friends.has(peerId)) KQ.hearSpots(d); });
+    send.w.onMessage((d, { peerId }) => { if (friends.has(peerId)) { if (Array.isArray(d?.[0])) for (const e of d.slice(0, 80)) KQ.hearThrow(e); else KQ.hearThrow(d); } });
+    send.q.onMessage((d, { peerId }) => { if (!friends.has(peerId) || !Array.isArray(d) || typeof d[0] != "string" || typeof d[1] != "string") return; wants.delete(d[0]); if (d[2]) { if (yes.size < 200) yes.add(d[1]); } else no.set(d[0], performance.now() + 600000); showWants(); });
     send.d.onMessage((d, { peerId }) => { const D = sim.hd.doors; if (!friends.has(peerId) || !Array.isArray(d) || d.length > 1500) return; for (const v of d) if (Number.isInteger(v) && v && D[Math.abs(v) - 1]) sim.hd.setDoor(D[Math.abs(v) - 1], v > 0, true); });
     send.k.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length == 2) f.left = d.map((v, i) => Array.isArray(v) && v.length == (i ? 7 : 6) && v.every(Number.isFinite) ? v : null); });
     room.getSelf().then(s => { G.id = s.peerId; }).catch(() => {});
@@ -820,19 +1137,19 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       hello(peerId); leftSent = "";
       { const o = sim.hd.doors.map((D, i) => D.open ? i + 1 : 0).filter(Boolean); if (o.length) send.d.send(o, { target: peerId }).catch(() => {}); }
       if (clock[0]) send.t.send(clock, { target: peerId }).catch(() => {});
-      tellGame(peerId);
-      if (stream) room.addStream(stream, { target: peerId }).catch(e => console.warn(e));
+      tellGame(peerId); { const w = KQ.allThrown(); if (w.length) send.w.send(w, { target: peerId }).catch(() => {}); }
     });
+    room.onDirect(({ peerId }) => { if (stream && friends.has(peerId)) room.addStream(stream, { target: peerId }).catch(e => console.warn(e)); });
     room.onPeerLeave(({ peerId }) => drop(peerId));
     room.onError(e => {
       console.warn("room", e.code, e.message);
-      if (e.code == "room-full" && !friends.size) { leave(); open(); el.say.textContent = "That group is full. Up to 8 people can play together."; }
+      if (e.code == "room-full" && (!friends.size || e.sure)) { leave(); if (sim.mode == "menu") hint = "That game is full.", hintEnd = performance.now() + 20000; else open(); el.say.textContent = "That group is full. Up to 8 people can play together."; }
       else if (e.code == "peer-connect-failed" && !warned) { warned = true; sim.toast("Still trying to reach a friend", relayState == "ready" ? "The first try failed. The game keeps trying through the relay." : "The direct way is blocked and the relay cannot be reached. Press O to see what to do."); }
     });
     send.s.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length < 14 && typeof d[0] == "string" && "wbcsfp".includes(d[0]) && d.slice(1).every(Number.isFinite)) { f.seen = performance.now(); f.buf.push([f.seen, d]); if (f.buf.length > 40) f.buf.shift(); } });
     send.i.onMessage((d, { peerId }) => {
       const f = friends.get(peerId); if (!f || !d || typeof d != "object") return;
-      const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " sits behind you", ""); note(null, f.name + " got on behind you"); } } }
+      const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; f.own = d.o === true; f.hush = d.v === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " sits behind you", ""); note(null, f.name + " got on behind you"); } } }
       f.look = num(d.l | 0, 0, LOOKS - 1); f.gun = Number.isInteger(d.g) && d.g >= 0 && d.g < KQ.GUNS.length ? d.g : -1;
       if (!known) { hello(peerId); tellGame(peerId); note(null, f.name + " joined"); sim.toast(f.name + " joined", "Press O to go to them"); }
       paint();
@@ -850,12 +1167,12 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     el.chat.hidden = false; el.mic.hidden = false; $("#bchat").hidden = false;
     if (sim.mode == "menu") { sim.start(); W.x += (Math.random() - .5) * 2.6; W.z += (Math.random() - .5) * 2.6; }   // not all on one spot
     document.exitPointerLock?.();
-    if (entry) { entry = false; shut(); sim.toast("You play with your friends", "Press O for the link"); } else open();
+    if (quiet) entry = false; else if (entry) { entry = false; shut(); sim.toast("You are in the game", "Press O for your friends"); } else open();
     paint();
   }
 
   function leave() {
-    if (!room) return;
+    if (!room) return; if (wall && adGone) { wall.bye(); adGone = ""; adText = ""; } wants.clear(); showWants();
     micOff();
     clearInterval(timer); clearInterval(watch);
     for (const id of [...friends.keys()]) drop(id, true);
@@ -873,7 +1190,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (t != leftSent) { leftSent = t; send.k.send(d).catch(() => {}); }
   }
 
-  const hello = target => { if (room) send.i.send({ n: myName(), l: KQ.me.look, g: KQ.me.gun, m: !!stream, a: resting(), p: sim.ride.pillion.id || "" }, target ? { target } : undefined).catch(() => {}); };
+  const hello = target => { if (room) send.i.send({ n: myName(), l: KQ.me.look, g: KQ.me.gun, m: !!stream, a: resting(), p: sim.ride.pillion.id || "", o: saved() == code, v: !pub }, target ? { target } : undefined).catch(() => {}); };
   const resting = () => document.hidden || !!window.rec4k?.busy || !$("#paused").hidden;
   let rested = false;
 
@@ -926,7 +1243,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
 
   // The state a moment ago, between the two messages around it, so that movement is even.
   function where(f, now) {
-    const b = f.buf, t = now - DELAY;
+    const b = f.buf, t = now - (room?.via(f.id) == "server" ? 320 : DELAY);   // the way through a server is less even
     while (b.length > 2 && b[1][0] <= t) b.shift();
     if (!b.length) return null;
     const p = b[0], q = b[1];
@@ -1092,9 +1409,9 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   function open() { el.box.hidden = false; document.exitPointerLock?.(); paint(); if (!room && matchMedia("(pointer:fine)").matches) (el.name.value ? $("#gnew") : el.name).focus(); }
   function shut() { el.box.hidden = true; document.activeElement?.blur?.(); }
   function status() {
-    const up = Object.values(NET.getRelaySockets()).filter(s => s.readyState == 1).length, age = (performance.now() - joinedAt) / 1000;
+    const up = BRIDGE.up + Object.values(NET.getRelaySockets()).filter(s => s.readyState == 1).length, age = (performance.now() - joinedAt) / 1000;
     if (friends.size) return "Connected. Everyone who opens your link can join.";
-    if (up) return age > 60 ? "Waiting for friends. They need to open your link, or press Play with my friends. Everybody needs this same version of the game." : "Ready. Friends who opened your link once only press Play with my friends.";
+    if (up) return age > 60 ? "Nobody else from your group is here. Send the link below to your friends again: everybody must have opened this same link, and must reload the page after an update." : "Ready. Friends who opened your link once only press Play with friends only.";
     return age > 15 ? "Cannot reach the meeting service. Check your internet, or open the game file directly in your browser instead of a preview." : "Connecting…";
   }
   function paint() {
@@ -1102,12 +1419,12 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     $("#bpals").textContent = room ? `Friends: ${friends.size}` : "Friends"; $("#bpals").setAttribute("aria-pressed", !!room);
     el.mic.textContent = stream ? "Mic: on" : "Mic: off"; el.mic.setAttribute("aria-pressed", !!stream);
     $("#gmic").textContent = stream ? "Turn microphone off" : "Turn microphone on";
-    if (!room || el.box.hidden) return;
+    if (!room || el.box.hidden) return; if ($("#gpub").checked != pub) $("#gpub").checked = pub;
     for (const f of friends.values()) route(f);
-    const net = relayState == "checking" ? "Checking the relay…" : relayState == "ready" ? "Relay: ready. Used only if a direct connection is blocked." : warned && !friends.size ? "Relay: cannot be reached, and the direct way is blocked. Leave the group and add your own free relay, or try a phone hotspot." : "Relay: cannot be reached from here. Direct connections can still work.";
+    const far = [...friends.values()].some(f => f.server), net = far ? "Somebody cannot be reached directly, so the game goes through a free public server. Talking by microphone needs the direct way; messages with Y work." : BRIDGE.up ? "If a direct connection is blocked, the game goes through a free public server." : relayState == "ready" ? "Relay: ready. Used only if a direct connection is blocked." : "No way around a blocked connection was found yet. Direct connections can still work.";
     if ($("#gnet").textContent != net) $("#gnet").textContent = net;
     if (web) { const l = linkOf(); if ($("#gshow").textContent != l) $("#gshow").textContent = l; } else $("#gshow").textContent = spaced(code); const st = status(); if (el.state.textContent != st) el.state.textContent = st;
-    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the spaceship", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.relayed ? ", through the relay" : ""), f)));
+    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the spaceship", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.server ? ", through a server" : f.relayed ? ", through the relay" : ""), f)));
   }
   function row(name, what, f) {
     const li = document.createElement("li"), s = document.createElement("small"); s.textContent = what; li.append(name, s);
@@ -1122,7 +1439,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     catch { const a = document.createElement("textarea"); a.value = t; el.box.append(a); a.select(); try { ok = document.execCommand("copy"); } catch {} a.remove(); }
     const b = $("#gcopy"); b.textContent = ok ? "Copied" : "Mark the link above and copy it"; setTimeout(() => b.textContent = word, 2500);
   }
-  const word = web ? "Copy link" : "Copy code"; $("#gcopy").textContent = word; $("#gfile").hidden = web; $("#gonce").textContent = web ? "Send this link to your friends once. After that, each of you only presses Play with my friends." : "This page is opened from a file, so it has no link. Friends can type this code once; the game then remembers it.";
+  const word = web ? "Copy link" : "Copy code"; $("#gcopy").textContent = word; $("#gfile").hidden = web; $("#gonce").textContent = web ? "Send this link to your friends once. After that, each of you presses Start game or Play with friends only." : "This page is opened from a file, so it has no link. Friends can type this code once; the game then remembers it.";
 
   el.name.value = store("sulambiName") || "";
   $("#gturn").value = store("sulambiTurn") || "";
@@ -1134,7 +1451,10 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   $("#gleave").onclick = leave; $("#gcopy").onclick = copy; $("#gmic").onclick = el.mic.onclick = micToggle; $("#bchat").onclick = write;
   $("#bpals").onclick = () => el.box.hidden ? open() : shut(); document.querySelectorAll(".gclose").forEach(b => b.onclick = shut);
   /* one press: straight into my group; the window opens only when there is no name or group yet */
-  $("#gopals").onclick = () => { if (saved()) { entry = true; enter(saved()); } else open(); };
+  $("#gopals").onclick = () => { pub = false; autoStart = false; if (saved()) { entry = true; enter(saved()); } else open(); };
+  $("#askyes").onclick = () => decide($("#ask").dataset.i, true); $("#askno").onclick = () => decide($("#ask").dataset.i, false);
+  addEventListener("keydown", e => { if ($("#ask").hidden || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,select,textarea") || e.code != "KeyY" && e.code != "KeyN") return; e.preventDefault(); e.stopImmediatePropagation(); const w = wants.get($("#ask").dataset.i); if (w && performance.now() - w.from > 900) decide(w.i, e.code == "KeyY"); }, true);
+  const P = $("#gpub"); P.onchange = () => { pub = P.checked; hello(); };
   addEventListener("keydown", e => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,select") || sim.mode == "menu") return;
     if (e.code == "KeyO") el.box.hidden ? open() : shut();
@@ -1142,12 +1462,11 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     else if (e.code == "KeyY" && room) { e.preventDefault(); write(); }
     else if (e.code == "Escape" && !el.box.hidden) shut();
   });
-  addEventListener("pagehide", () => { if (porch) porch.R.leave().catch(() => {}); if (room) room.leave().catch(() => {}); });
+  addEventListener("pagehide", () => { if (wall && adGone) wall.bye(); if (porch) porch.R.leave().catch(() => {}); if (room) room.leave().catch(() => {}); });
   /* opened by a friend's link: that group is mine from now on */
   const asked = /^#join-([a-z0-9]{8})(?:@|$)/i.exec(location.hash);
-  if (asked) { keep(tidy(asked[1])); $("#gtitle").textContent = "Play with your friends"; $("#gnew").textContent = "Play together"; } else if (saved()) $("#gnew").textContent = "Play with my friends";
+  if (asked) { keep(tidy(asked[1])); $("#gtitle").textContent = "Play with your friends"; $("#gnew").textContent = "Play together"; } else if (saved()) $("#gnew").textContent = "Play with friends only";
   const home = $("#hname"); if (home) { home.value = el.name.value; home.oninput = () => { el.name.value = home.value; store("sulambiName", home.value); }; home.onkeydown = e => e.stopPropagation(); el.name.addEventListener("input", () => home.value = el.name.value); }
-  const join = $("#nowgo"); if (join) join.onclick = () => $("#gopals").click();
   label(); paint();
 })();
 </script>
