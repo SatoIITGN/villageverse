@@ -117,7 +117,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
     <label>Flying mode<select id="easy"><option value="1">Easy, stays level</option><option value="0">Real, can loop and stall</option></select></label>
     <label>↑ key raises the nose<input type="checkbox" id="inv"></label></div></details>
   <button type="button" id="gochange" hidden>Choose another place</button>
-  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). Arms: "FPS arms", OpenGameArt (CC0). Muzzle flash after Julius Krischan Makowka (CC BY-SA 3.0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
+  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). Vehicles: Mint free 3D library (CC0). Arms: "FPS arms", OpenGameArt (CC0). Muzzle flash after Julius Krischan Makowka (CC BY-SA 3.0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
 </main>
 
 <style>
@@ -167,9 +167,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <div id="card" hidden><h2></h2><p></p><button></button></div><div id="paused" hidden>Paused</div>
   <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>E</dt><dd>Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend</dd><dt>Click, X</dt><dd>Shoot, on foot and while you ride or fly</dd><dt>C</dt><dd>Crouch or stand up</dd><dt>V T</dt><dd>View, time of day</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>G</dt><dd>Go to a place</dd><dt>Spaceship</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, E land on the ground, a roof or any other surface</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P</dt><dd>Sound, pause</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>Click, X</dt><dd>Fire the guns (hold the right button to look around)</dd><dt>E</dt><dd>Get out and walk, once stopped</dd><dt>V T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
 </div>
-<script src="map.js?v=1.1"></script>
-<script src="models.js?v=1.1"></script>
-<script src="textures.js?v=1.1"></script>
+<script src="map.js?v=1.2"></script>
+<script src="models.js?v=1.2"></script>
+<script src="textures.js?v=1.2"></script>
 <script>window.VILLAGE={};</script>
 <script>(()=>{const a=e=>document.querySelector(e),w=document.body,H=window.VILLAGE,de=[["बोला","बात करें","Talk"],["यानात बसा","यान में बैठें","Fly the spaceship"],["अंतराळयान","अंतरिक्ष यान","Fighter spaceship"],["विमानात बसा","विमान में बैठें","Fly Sato-92"],["उतरा","उतरें","Get off"],["बसा","बैठें",""],["घंटा वाजवा","घंटी बजाएँ","Ring the bell"],["चहा घ्या","चाय लें","Have a tea"],["गरम चहा!","गरम चाय!","Hot tea!"],["गावाची हद्द","गाँव की सीमा","The edge"],["धावपट्टी","हवाई पट्टी","Airstrip"],["चहा · वडापाव","चाय · समोसा","Tea and snacks"],["फिरायला चला · Start walking","घूमने चलें · Start walking","Start walking"],["दूध","दूध","Milk"],["डबा","टिफ़िन","Tiffin"],["फुलांचे हार","फूलों की माला","Garlands"],["टपाल","डाक","Post"],["गूळ","गुड़","Jaggery"],["औषध","दवा","Medicine"],["शाब्बास! Delivered","शाबाश! Delivered","Delivered"],["उड्डाण! Airborne","उड़ान! Airborne","Airborne"]],ue={mr:null,hi:["किराना दुकान","सैलून","कृषि सेवा केंद्र","मोबाइल सेंटर","जनरल स्टोर","दर्ज़ी की दुकान","साइकिल मरम्मत"],en:["General store","Barber","Farm supplies","Mobile centre","Bakery","Tailor","Cycle repairs"]},he={mr:[["राम राम! कसं काय?","Ram Ram! How are you?"],["या, बसा. चहा घेणार का?","Come, sit. Will you have tea?"],["शेतात कामं सुरू झाली बघा.","Work has begun in the fields, look."],["धावपट्टीवर पिवळं विमान उभं आहे!","There is a yellow plane standing on the airstrip!"],["कधी आलात गावाला?","When did you arrive here?"],["जेवायला थांबा, भाकरी आणि पिठलं आहे.","Stay for a meal, there is bhakri and pithla."],["एसटी आत्ता येईलच बघा.","The ST bus will be here any minute."],["यंदा पाऊस चांगला झाला.","The rains were good this year."]],hi:[["राम राम! कैसे हैं आप?","Ram Ram! How are you?"],["आइए, बैठिए. चाय लेंगे?","Come, sit. Will you have tea?"],["खेतों में काम शुरू हो गया है.","Work has begun in the fields."],["हवाई पट्टी पर पीला विमान खड़ा है!","There is a yellow plane standing on the airstrip!"],["आप कब आए?","When did you arrive here?"],["खाना खाकर जाइए, दाल-रोटी बनी है.","Stay for a meal, there is dal and roti."],["बस अभी आती ही होगी.","The bus will be here any minute."],["इस साल बारिश अच्छी हुई.","The rains were good this year."]],en:[["Hello! How are you?",""],["Come, sit. Will you have tea?",""],["There is a yellow plane standing on the airstrip!",""],["When did you arrive here?",""],["The bus will be here any minute.",""],["The rains were good this year.",""]]},me={mr:[["आमच्या शाळेत चला ना!","Come and see our school!"],["दादा, विमानात बसायचं आहे!","I want to sit in the plane!"]],hi:[["हमारे स्कूल चलिए ना!","Come and see our school!"],["भैया, मुझे विमान में बैठना है!","I want to sit in the plane!"]],en:[["Come and see our school!",""],["I want to sit in the plane!",""]]},M=window.PLACE={custom:!1,name:"Sulambi",mid:[40,60],detail:520,tree:[50,66],scrubH:33,rim:5,gate:[29,-186],bell:[33,73],sun:[209,-44],stripSign:`सुळंबी धावपट्टी
 SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचायत सुळंबी",name:"ग्रामपंचायत",en:"Grampanchayat"},ram:{at:[33.7,-73,0],sign:"॥ श्री रामलिंग मंदिर ॥",name:"रामलिंग मंदिर",en:"Ramling Mandir"},han:[{id:"han",at:[56,-54,-1.62],sign:"हनुमान मंदिर",name:"हनुमान मंदिर",en:"Hanuman Mandir"}],school:{at:[61.4,-112,-.09],sign:"विद्या मंदिर, सुळंबी",name:"विद्या मंदिर",en:"Village school"},hall:{at:[594,-162.5,1.79],sign:"जय भवानी मंगल कार्यालय",name:"मंगल कार्यालय",en:"Jay Bhawani hall"},bus:{near:[28,-193],sign:"सुळंबी बस थांबा",name:"बस थांबा · SH116",en:"Bus stop, SH116"},tank:[209,44]},t:e=>e};let $;window.placeReady=new Promise(e=>$=e);const _=["name","local","kind","state","cc"],V=e=>[e.lat.toFixed(4),e.lon.toFixed(4),..._.map(t=>encodeURIComponent(e[t]||""))].join("~");function pe(e){const t=e.split("~"),n=+t[0],i=+t[1];if(!(Math.abs(n)<=80&&Math.abs(i)<=180)||t.length<3)return null;const s={lat:n,lon:i};try{_.forEach((l,u)=>s[l]=decodeURIComponent(t[u+2]||"").slice(0,60))}catch{return null}return s.name||="This place",s}const N=e=>{try{return e&&(localStorage.villageRecent=JSON.stringify(e)),JSON.parse(localStorage.villageRecent||"[]")}catch{return[]}};let q=0;const ge="https://nominatim.openstreetmap.org/";async function D(e){const t=q+1100-Date.now();return q=Math.max(Date.now(),q+1100),t>0&&await new Promise(n=>setTimeout(n,t)),H.get(ge+e+"&format=jsonv2&addressdetails=1&namedetails=1&accept-language=en",{ms:12e3})}const X=/^(city|town|village|hamlet|suburb|neighbourhood|quarter|borough|municipality|city_district|isolated_dwelling)$/;function J(e){const t=e.address||{},n=e.namedetails||{},i=X.test(e.addresstype||""),s=(t.country_code||"").toLowerCase(),l=t.state||t.state_district||"",u=i?e.addresstype:t.village?"village":t.hamlet?"hamlet":t.suburb||t.city?"suburb":t.town?"town":"village",c=i&&e.name||t.village||t.hamlet||t.town||t.suburb||t.city||t.municipality||t.county||e.name||(e.display_name||"This place").split(",")[0],m=i||e.name==c,h=r=>/[\u0900-\u097f]/.test(r||"")?r:"",g=/maharashtra/i.test(l),f=m?g&&n["name:mr"]||n["name:hi"]||h(n.name):"";return{lat:+e.lat,lon:+e.lon,name:c,local:f||"",kind:u,state:l,cc:s,full:e.display_name||c,title:e.name||c}}async function fe(e){const t=/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/.exec(decodeURIComponent(e.replace(/%(?![0-9a-f]{2})/gi,"")));if(t&&Math.abs(t[1])<80&&Math.abs(t[2])<=180)return[await K(+t[1],+t[2])];try{let n=await D("search?limit=6&countrycodes=in&q="+encodeURIComponent(e));return n.length||(n=await D("search?limit=6&q="+encodeURIComponent(e))),n.map(J)}catch{return(await H.get("https://photon.komoot.io/api/?limit=6&lang=en&q="+encodeURIComponent(e),{ms:12e3})).features.map(s=>{const l=s.properties,u=X.test(l.osm_value)?l.osm_value:"village";return{lat:s.geometry.coordinates[1],lon:s.geometry.coordinates[0],name:l.name||l.city||e,local:"",kind:u,state:l.state||"",cc:(l.countrycode||"").toLowerCase(),full:[l.name,l.county,l.state,l.country].filter(Boolean).join(", "),title:l.name||e}})}}async function K(e,t){try{const n=await D(`reverse?zoom=14&lat=${e}&lon=${t}`);if(n.error)throw 0;return{...J(n),lat:e,lon:t}}catch{return{lat:e,lon:t,name:"This place",local:"",kind:"village",state:"",cc:e>6&&e<36&&t>68&&t<98?"in":"",full:`${e.toFixed(4)}, ${t.toFixed(4)}`}}}const o={lat:21.5,lon:79,z:5},S=a("#pickmap"),E=new Map;let x="find",d=null;const z=(e,t,n)=>{const i=256*2**n,s=e*Math.PI/180;return[(t+180)/360*i,(1-Math.asinh(Math.tan(s))/Math.PI)/2*i]},O=(e,t,n)=>{const i=256*2**n;return[Math.atan(Math.sinh(Math.PI*(1-2*t/i)))*180/Math.PI,e/i*360-180]},T=()=>{const e=a("#menu").getBoundingClientRect();return innerWidth>900?[(e.right+innerWidth)/2,innerHeight/2]:[innerWidth/2,Math.max(90,e.top/2)]};function p(){if(!w.matches(".picking,.building"))return;const[e,t]=T(),n=o.z,[i,s]=z(o.lat,o.lon,n),l=2**n,u=new Set;for(let h=Math.floor((i-e)/256);h<=Math.floor((i-e+innerWidth)/256);h++)for(let g=Math.max(0,Math.floor((s-t)/256));g<=Math.min(l-1,Math.floor((s-t+innerHeight)/256));g++){const f=n+"/"+h+"/"+g;u.add(f);let r=E.get(f);r||(r=new Image,r.alt="",r.src=`https://tile.openstreetmap.org/${n}/${(h%l+l)%l}/${g}.png`,r.onerror=()=>r.style.visibility="hidden",E.set(f,r),a("#tiles").append(r)),r.style.transform=`translate(${Math.round(h*256-i+e)}px,${Math.round(g*256-s+t)}px)`}for(const[h,g]of E)u.has(h)||(g.remove(),E.delete(h));const c=x=="check",m=1e3/(156543.034*Math.cos(o.lat*Math.PI/180)/2**n);for(const h of[a("#ring"),a("#pin")])h.hidden=!c,h.style.left=e+"px",h.style.top=t+"px";a("#ring").style.width=a("#ring").style.height=2*m+"px"}function L(e,t=T()){if(e=Math.min(18,Math.max(3,e)),e==o.z)return;const n=x=="check"?T():t,i=T(),[s,l]=z(o.lat,o.lon,o.z),u=2**(e-o.z),c=(s+n[0]-i[0])*u-n[0]+i[0],m=(l+n[1]-i[1])*u-n[1]+i[1];[o.lat,o.lon]=O(c,m,e),o.z=e,p()}const Z=()=>innerWidth>900&&innerHeight>700?15:14,b=new Map;let F=0,C=0,R=0;S.addEventListener("pointerdown",e=>{e.target.closest("button,a")||(S.setPointerCapture(e.pointerId),b.set(e.pointerId,[e.clientX,e.clientY]),F=b.size>1?99:0,C=0)}),S.addEventListener("pointermove",e=>{const t=b.get(e.pointerId);if(!t)return;const n=e.clientX-t[0],i=e.clientY-t[1];if(b.set(e.pointerId,[e.clientX,e.clientY]),b.size>1){const[u,c]=[...b.values()],m=Math.hypot(u[0]-c[0],u[1]-c[1]);C||=m,m/C>1.45?(C=m,L(o.z+1)):m/C<.7&&(C=m,L(o.z-1));return}if(F+=Math.abs(n)+Math.abs(i),F<5)return;const[s,l]=z(o.lat,o.lon,o.z);[o.lat,o.lon]=O(s-n,l-i,o.z),o.lat=Math.max(-78,Math.min(78,o.lat)),p()});let A;const Q=e=>{if(!(!b.delete(e.pointerId)||b.size))if(F<5&&e.type=="pointerup"){const[t,n]=T(),[i,s]=z(o.lat,o.lon,o.z),l=O(i+e.clientX-t,s+e.clientY-n,o.z);x=="find"?o.z<9?([o.lat,o.lon]=l,o.z+=3,p()):P({lat:l[0],lon:l[1]}):([o.lat,o.lon]=l,p(),ee())}else x=="check"&&ee()};S.addEventListener("pointerup",Q),S.addEventListener("pointercancel",Q),S.addEventListener("wheel",e=>{e.preventDefault(),R+=e.deltaY,Math.abs(R)>60&&(L(o.z+(R<0?1:-1),[e.clientX,e.clientY]),R=0)},{passive:!1});const[ye,we]=document.querySelectorAll("#zoom button");ye.onclick=()=>L(o.z+1),we.onclick=()=>L(o.z-1),addEventListener("resize",p);function ee(){clearTimeout(A),d.lat=o.lat,d.lon=o.lon,a("#pgmap").href=G(d),Math.hypot(d.lat-d.named[0],d.lon-d.named[1])>.008&&(A=setTimeout(j,1200))}async function j(){const e=d;a("#pwhere").textContent="Looking up the name…";const t=await K(e.lat,e.lon);d==e&&(Object.assign(e,t,{lat:e.lat,lon:e.lon,named:[t.lat,t.lon]}),te())}const G=e=>`https://www.google.com/maps/@?api=1&map_action=map&center=${e.lat.toFixed(5)}%2C${e.lon.toFixed(5)}&zoom=17&basemap=satellite`,te=()=>{a("#pgmap").href=G(d),a("#pname").textContent=d.name,a("#pwhere").textContent=d.full||""};function P(e){d={...e,named:[e.lat,e.lon]},x=a("#pick").dataset.step="check",k(""),o.lat=e.lat,o.lon=e.lon,o.z=Z(),e.name?te():(a("#pname").textContent="Your place",d.kind="village",d.name="",j()),p(),requestAnimationFrame(p)}const k=e=>a("#pmsg").textContent=e,be=(e,t)=>{const n=document.createElement("button"),i=document.createElement("small");return n.type="button",n.className="row",n.textContent=e.title||e.name,i.textContent=e.full||[e.state,(e.cc||"").toUpperCase()].filter(Boolean).join(", "),n.append(i),n.onclick=()=>t(e),n};a("#pform").onsubmit=async e=>{e.preventDefault();const t=a("#pq").value.trim();if(!t){a("#pq").focus();return}a("#found").replaceChildren(),k("Searching…");try{const n=await fe(t);k(n.length?"":"No place found. Try the taluka or district too, for example “Sulambi, Kolhapur”, or tap the map."),n.length==1?P(n[0]):a("#found").replaceChildren(...n.map(i=>be(i,P)))}catch{k("The search did not answer. Check your internet connection, or find the place on the map and tap it.")}p()},a("#pgps").onclick=()=>{if(!navigator.geolocation)return k("This browser cannot share your location. Please type the place instead.");k("Waiting for your location…"),a("#pgps").disabled=!0,navigator.geolocation.getCurrentPosition(e=>{a("#pgps").disabled=!1,P({lat:+e.coords.latitude.toFixed(3),lon:+e.coords.longitude.toFixed(3)})},e=>{a("#pgps").disabled=!1,k(e.code==1?"Location is blocked for this page. Allow it in the browser's site settings, or type the place instead.":"Your location could not be found. Please type the place instead.")},{enableHighAccuracy:!1,timeout:15e3,maximumAge:3e5})},a("#pback").onclick=()=>{x=a("#pick").dataset.step="find",d=null,clearTimeout(A),k(""),p()},a("#pgo").onclick=async()=>{clearTimeout(A),a("#pgo").disabled=!0;const e=d;(!e.name||Math.hypot(e.lat-e.named[0],e.lon-e.named[1])>.008)&&await j(),a("#pgo").disabled=!1,d==e&&Me({...e,lat:+e.lat.toFixed(4),lon:+e.lon.toFixed(4)})},a("#psul").onclick=()=>se(!0);const ne=()=>{history.replaceState(null,"",location.pathname+location.search),location.reload()};a("#gochange").onclick=a("#failback").onclick=ne,a("#failtry").onclick=()=>location.reload();const ke=document.querySelectorAll(".sheet"),Y=()=>{ke.forEach(e=>e.hidden=!0),B&&(B=!1,a("#bpause").click())};let B=!1;function ve(e){const t=a(e),n=!t.hidden;Y(),!n&&(document.exitPointerLock?.(),a("#places").hidden=!0,a("#paused").hidden&&(B=!0,a("#bpause").click(),a("#paused").hidden=!0),t.hidden=!1,t.querySelector("button").focus({preventScroll:!0}))}const Te=e=>{const t=window.sim,n=t.mode=="walk"?t.W:t.P.pos,i=Math.hypot(e.x-n.x,e.z-n.z);return i<6?"right here":Math.round(i/5)*5+" m away"};a("#bleave").onclick=()=>ve("#leave"),document.querySelectorAll(".sheet .shut").forEach(e=>e.onclick=Y),a("#leaveyes").onclick=()=>ne(),addEventListener("keydown",e=>{e.code=="Escape"&&Y()});const v=a("#full"),U=document.documentElement,ae=U.requestFullscreen||U.webkitRequestFullscreen,oe=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);v.hidden=!ae||document.fullscreenEnabled===!1&&!document.webkitFullscreenEnabled,v.onclick=async()=>{try{oe()?await(document.exitFullscreen||document.webkitExitFullscreen).call(document):await ae.call(U,{navigationUI:"hide"})}catch{window.sim?.toast("Full screen is blocked here","Open the game file directly in your browser, then try again.")}v.blur()};for(const e of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(e,()=>{const t=oe();w.classList.toggle("full",t),v.querySelector("span").textContent=t?"Exit full screen":"Full screen",v.setAttribute("aria-label",v.querySelector("span").textContent),v.title=v.querySelector("span").textContent});const W=a("#bar2"),I=e=>{W.classList.toggle("open",e),a("#bmore").setAttribute("aria-expanded",e),e&&document.exitPointerLock?.()};a("#bmore").onclick=()=>I(!W.classList.contains("open")),W.addEventListener("click",e=>{const t=e.target.closest("button");t&&!/^(bmore|bview|btime|bsnd|bmic)$/.test(t.id)&&I(!1)}),a("#view").addEventListener("pointerdown",()=>I(!1)),addEventListener("keydown",e=>{e.code=="Escape"&&I(!1),e.code=="Tab"&&window.sim&&sim.mode!="menu"&&!document.querySelector("#group:not([hidden])")&&!e.target.closest?.("input,select,textarea")&&(e.preventDefault(),I(!W.classList.contains("open")))});for(const[e,t]of[["#updo","jump"],["#dndo","down"]]){const n=a(e);n.onpointerdown=i=>{i.preventDefault(),window.sim.wkeys.add(t)},n.onpointerup=n.onpointercancel=n.onpointerleave=()=>window.sim.wkeys.delete(t)}setInterval(()=>{const e=window.sim;e?.ready&&(w.classList.toggle("saucer",e.mode=="walk"&&e.ride.ufo.on),w.classList.toggle("plane",e.mode=="fly"))},200);const xe=async(e,t)=>{a("#load").textContent=e,a("#bar i").style.width=t*100+"%",await new Promise(n=>setTimeout(n,16))},ie=e=>{try{history.replaceState(null,"",e)}catch{}},le=e=>{w.classList.remove("picking"),w.classList.toggle("building",e)};function re(e){w.classList.add("building"),a("#loading").hidden=!0,a("#fail").hidden=!1,a("#failsay").textContent=e}M.onready=()=>w.classList.remove("building"),M.fail=re;function se(e){e&&ie("#sulambi"),le(!1),$()}async function Me(e){e.lang=e.cc=="in"?/maharashtra|^goa$/i.test(e.state)?"mr":"hi":"en";const t={mr:0,hi:1,en:2}[e.lang],n=e.local||e.name,i=a("#menu>h1");location.hash.startsWith("#join-")||ie("#at-"+V(e)),document.title="Kshetra-Quest: "+e.name,i.textContent=n,i.lang=e.local?e.lang:"en",i.classList.toggle("long",n.length>8);const s=document.createElement("small");s.lang="en",s.textContent="Walk through "+e.name,i.append(s),a("#view").setAttribute("aria-label","3D view of "+e.name),x="check",o.lat=e.lat,o.lon=e.lon,o.z=Z(),le(!0),p(),requestAnimationFrame(p);let l;try{l=await H.build(e,xe)}catch(r){return console.error(r),re(r.message||"This place could not be built.")}const u=new Map(de.filter(r=>r[t]).map(r=>[r[0],r[t]])),c=(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l.lm),m=r=>[r.at[0],-r.at[1]],h=c.ram||c.han[0];u.set("सुळंबीत स्वागत!",e.lang=="mr"?n+" मध्ये स्वागत!":e.lang=="hi"?n+" में आपका स्वागत है!":"Welcome to "+n+"!").set("शाब्बास! Landed at Sulambi",["शाब्बास! ","शाबाश! ",""][t]+"Landed at "+e.name).set("This is the edge of the 1 km circle around the Grampanchayat.","This is the edge of the 1 km circle around the centre.").set("Hot tea in hand. Sit on the bench and watch SH116 go by.","Hot tea in hand. Sit on the bench and watch the road go by.").set("Villagers carried you to the Grampanchayat. You are well again.","Villagers carried you back to the centre. You are well again."),Object.assign(M,(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l),{name:e.name,link:V(e),face:Object.fromEntries([...["gp","ram","school","hall"].filter(r=>c[r]).map(r=>[r,c[r].at[2]]),...[...c.han,...c.shrine,...c.spots].map(r=>[r.id,r.at[2]])]),mid:[0,0],bell:h?m(h):[9e4,9e4],sun:c.tank?[c.tank[0],-c.tank[1]]:l.ridge[1],stripSign:e.lang=="en"?`AIRSTRIP
@@ -177,7 +177,7 @@ SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचा�
 AIRSTRIP`,t:r=>u.get(r)??r,lines:he[e.lang],kids:me[e.lang],shops:ue[e.lang]}),e.lang=="mr"&&(M.stripSign=n+` धावपट्टी
 AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.textContent=`Search the houses for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship. Everything within 1 km of the point you chose is open.`,a("#about").textContent=l.notes.join(" ")+" ";const f=document.createElement("a");f.href=G(e),f.target="_blank",f.rel="noopener",f.textContent="Compare in Google Maps",a("#about").append(f),a("#menu>footer").textContent="Roads, water, places and mapped houses: © OpenStreetMap contributors"+(l.source=="tiles"?", OpenMapTiles, OpenFreeMap":"")+(l.real?". House outlines: Google Open Buildings (CC BY 4.0) and Microsoft, joined by VIDA (ODbL). Some place names: Overture Maps Foundation":"")+". Terrain: Mapzen terrain tiles (SRTM and others). House heights and fronts, fields, trees, people, the airstrip and anything marked “estimated” are made up.",N([{...e,full:e.full},...N().filter(r=>r.name!=e.name||Math.hypot(r.lat-e.lat,r.lon-e.lon)>.02)].slice(0,4)),$()}const Se=location.hash,ce=/^#(?:at-|join-[a-z0-9]{8}@)(.+)$/i.exec(Se),Le=ce&&pe(ce[1]);se();const y=a("#gsel");try{y.value=localStorage.sulambiGraphics||""}catch{}y.onchange=()=>{try{localStorage.sulambiGraphics=y.value}catch{}const e=window.sim;e&&(e.hd.fixed=y.value===""?void 0:+y.value,e.setQuality(y.value===""?2:+y.value))};const Ce=M.onready;M.onready=()=>{Ce(),y.value!==""&&setTimeout(y.onchange,50)}})();
 </script>
-<script src="game.js?v=1.1"></script>
+<script src="game.js?v=1.2"></script>
 <style>
 #brec::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#ff4b3a;vertical-align:-1px}
 #bar2 #brec[aria-pressed=true]{background:#b3261e;color:#fff;font-variant-numeric:tabular-nums}
@@ -368,8 +368,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     const cam = sim.cam.position;
     if (a.hide || Math.hypot(a.x - cam.x, a.z - cam.z) > 420) { a.rig?.hide(); a.px = undefined; return; }
     if (!a.rig) { a.rig = new Rig(a.look); a.rig.look = a.look; }
-    const R = a.rig, r = R.r, b = r.b, ride = a.mode == "ride", sit = a.mode == "sit", armed = a.gun >= 0 && !a.dead, G = armed ? GUNS[a.gun] : null;
-    R.mesh.visible = true; R.setGun(armed ? a.gun : -1);
+    const R = a.rig, r = R.r, b = r.b, ride = a.mode == "ride", sit = a.mode == "sit", has = a.gun >= 0 && !a.dead, slung = has && ride && a.kind != "pillion" && !(a.hot > t), armed = has && !slung, G = armed ? GUNS[a.gun] : null;
+    R.mesh.visible = true; R.setGun(has && !(slung && GUNS[a.gun].hand) ? a.gun : -1);
     /* speed from the distance covered */
     if (dt > 0) { const v = a.px === undefined ? 0 : Math.min(9, Math.hypot(a.x - a.px, a.z - a.pz) / dt); R.v += (v - R.v) * Math.min(1, dt * 9); if (v > .4) a.going = Math.atan2(a.x - a.px, a.z - a.pz); a.px = a.x; a.pz = a.z; }
     const v = ride || sit ? 0 : R.v;
@@ -403,7 +403,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
         const x = s == "L" ? 1 : -1, F = b["Foot" + s];
         if (ride) {
           const c = (a.gait || 0) + (x > 0 ? 0 : Math.PI);
-          if (a.kind == "cycle") tgt.set(x * .13, .26 + Math.sin(c) * .15, .15 + Math.cos(c) * .15); else if (a.kind == "pillion") tgt.set(x * .25, .27, .12); else tgt.set(x * .23, .25, .2);
+          if (a.kind == "cycle") tgt.set(x * .14, .225 + Math.sin(c) * .15, .2 + Math.cos(c) * .15); else if (a.kind == "pillion") tgt.set(x * .25, .27, .12); else tgt.set(x * .21, .27, .2);
           pole.set(x * .3, 1, .9);
         } else if (sit) { tgt.set(x * .15, .2, .62); pole.set(x * .1, 1, .35); }
         else { tgt.copy(R.wp[F]); pole.set(x * .25, 0, 1); }
@@ -434,6 +434,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       } else if (ride) { bar(a, R, "L"); bar(a, R, "R"); }
       else if (sit) for (const s of ["L", "R"]) { const x = s == "L" ? 1 : -1; R.hand(s, v4.set(x * (a.pilot ? .05 : .16), .6, a.pilot ? .36 : .34).clone(), new V(-x * .2, -.1, 1), new V(-x, .6, 0), new V(x * .7, -1, 0)); }
     }
+    if (slung && R.gun) { const g = GUNS[a.gun], k = a.dead ? 0 : 1; gp.copy(R.wp[b.Chest]).add(v1.set(.1, g.long ? -.12 : -.3, -.2 - .04 * k)); gq.setFromRotationMatrix(M1.makeBasis(fw.set(-.5, .86, -.06).normalize(), upv.set(-.86, -.5, 0), v3.crossVectors(fw, upv))); R.gun.visible = true; R.gun.position.copy(gp).applyQuaternion(root).add(m.position); R.gun.quaternion.copy(root).multiply(gq); }
     R.write();
   }
   const restQ = {};
@@ -441,8 +442,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function bar(a, R, s) {   // a hand on the handlebar, or on the driver's sides
     const x = s == "L" ? 1 : -1;
     if (a.kind == "pillion") R.hand(s, new V(x * .2, 1.02, .42), new V(-x * .3, 0, 1), new V(-x * .2, 1, 0), new V(x, -.7, 0));
-    else if (a.kind == "cycle") R.hand(s, new V(x * .3, .88, .42), new V(-x * .35, -.45, 1), new V(-x, .1, 0), new V(x, -.5, -.3));
-    else R.hand(s, new V(x * .33, 1.01, .52), new V(-x * .3, -.45, 1), new V(-x, .1, 0), new V(x, -.5, -.3));
+    else if (a.kind == "cycle") R.hand(s, new V(x * .28, .88, .46), new V(-x * .35, -.45, 1), new V(-x, .1, 0), new V(x, -.5, -.3));
+    else R.hand(s, new V(x * .4, 1.05, .56), new V(-x * .3, -.45, 1), new V(-x, .1, 0), new V(x, -.5, -.3));
   }
 
   /* ---------- Me ---------- */
@@ -506,13 +507,14 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function hands(c, dir, side, up, kick, cam) {
     const g = me.gun, G = GUNS[g], n = performance.now() / 1000, dt = clamp(KQ.fixed ?? n - handT, 0, .1); handT = n;
     if (shown && shown.gi != g) { shown.visible = false; shown = null; gunUp = 0; }
-    const fast = clamp((Math.hypot(X.vx, X.vz) - 3) / 1.6, 0, 1) * (X.gnd ? 1 : .6), s = Math.sin(X.gait), sw = X.sw || 0, k = G?.long ? .68 : .8, want = [];
+    const fast = clamp((Math.hypot(X.vx, X.vz) - 3) / 1.6, 0, 1) * (X.gnd ? 1 : .6), s = Math.sin(X.gait), sw = X.sw || 0, cur = sim.ride.cur, k = cur ? 1 : G?.long ? .68 : .8, want = [], out = !cur || me.hot > clock;
     const B = M2.makeBasis(side, up, v1.copy(dir).negate()); gq.setFromRotationMatrix(B);
-    if (G) {
+    if (G && !out) { if (shown) shown.visible = false; gunUp = 0; }
+    else if (G) {
       shown ||= view[g] ||= Object.assign(gunMesh(g), { gi: g, castShadow: false, frustumCulled: false, fp: true }); if (!shown.parent) sim.scene.add(shown);
       gunUp += (1 - gunUp) * Math.min(1, dt * 9); const thrown = G.hand ? clock - (me.shot ?? -9) : 9, sway = mix(.007, .03, fast);
       /* where the grip is, and how the gun is turned: along the view, lower and slanted while running */
-      const p = G.hand ? O(.2, -.25, -.5) : G.long ? O(.235, -.335, -.56) : O(.14, -.235, -.56); p.x += s * sway * sw; p.y -= Math.abs(Math.cos(X.gait)) * sway * sw + fast * .03 + (1 - gunUp) * .4; p.z += kick * .07;
+      const p = G.hand ? O(.2, -.25, -.5) : G.long ? O(.235, -.335, -.56) : O(.14, -.235, -.56); p.x += s * sway * sw; p.y -= Math.abs(Math.cos(X.gait)) * sway * sw + fast * .03 + (1 - gunUp) * .4; p.z += kick * .07; if (cur) { p.y += .09; p.x -= .05; }
       const q = new Q().setFromAxisAngle(UP, Math.PI / 2 + fast * (G.hand ? 0 : .22)); q.multiply(q2.setFromAxisAngle(v3.set(0, 0, 1), kick * .07 + s * .03 * fast * sw - fast * .1));
       if (G.hand && thrown < .45) { const a = Math.sin(Math.min(1, thrown / .3) * Math.PI); p.z -= a * .22; p.y += a * .12; }
       shown.visible = !(G.hand && thrown < .7); shown.scale.setScalar(k); shown.position.copy(p).multiplyScalar(k).applyQuaternion(gq).add(c); shown.quaternion.copy(gq).multiply(q);
@@ -524,13 +526,18 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       else want[1] = DOWN(-1);
     } else gunUp = 0;
     if (!arms) return;
+    /* riding: both hands on the handlebar, and only the right one leaves it for the gun */
+    if (cur?.g?.inner) {
+      const g = cur.g, back = gq.clone().invert(), to = (x, y, z) => O(x, y, z).applyQuaternion(g.inner.getWorldQuaternion(new Q)).applyQuaternion(back);
+      for (let i = 0; i < 2; i++) { if (!i && G && out) continue; const x = i ? 1 : -1, at = g.inner.localToWorld(O(x * g.grip[0], g.grip[1], g.grip[2])).sub(c).applyQuaternion(back); if (at.z > -.1 || at.length() > .85) { want[i] = DOWN(-x); continue; } want[i] = { bar: 1, at, f: to(-x * .1, -.12, 1), t: to(-x, .1, .05), c: [1.15, 1.2, 1.25, 1.3, .8], pole: O(x * .55, -1, .25) }; }
+    }
     for (let i = 0; i < 2; i++) {
       const A = arms.arm[i], x = A.x; let o = want[i];
-      if (!o || G?.hand && i) {
+      if (!o || G?.hand && i && !cur) {
         if (fast > .05) { const a = (x * s + 1) / 2, e = a * a * (3 - 2 * a); o = { at: O(x * mix(.3, .15, e), mix(-.46, -.15, e) - (1 - fast) * .5, mix(-.16, -.47, e)), f: O(-x * mix(.05, .35, e), mix(-.1, .75, e), -1), t: O(-x * .45, 1, mix(.1, .6, e)), c: FIST, pole: O(x, -1, .6) }; }
         else o = DOWN(x);
       }
-      const r = A.now, e = 1 - Math.exp(-dt * (G ? 16 : 11)), stiff = G && gunUp > .97 && !(G.hand && i); r.at.lerp(o.at, stiff ? 1 : e); r.f.lerp(o.f, stiff ? 1 : e); r.t.lerp(o.t, stiff ? 1 : e); r.pole.lerp(o.pole, e); for (let j = 0; j < 5; j++) r.c[j] += (o.c[j] - r.c[j]) * e;
+      A.grab = o.bar ? Math.min(1, (A.grab || 0) + dt * 4.5) : 0; const r = A.now, e = Math.max(A.grab ** 2, 1 - Math.exp(-dt * (G ? 16 : 11))), stiff = A.grab == 1 || G && out && gunUp > .97 && !o.bar && !(G.hand && i); r.at.lerp(o.at, stiff ? 1 : e); r.f.lerp(o.f, stiff ? 1 : e); r.t.lerp(o.t, stiff ? 1 : e); r.pole.lerp(o.pole, e); for (let j = 0; j < 5; j++) r.c[j] += (o.c[j] - r.c[j]) * e;
       arms.put(A, r);
     }
     const see = arms.arm.some(A => A.now.at.y > -.8); arms.mesh.visible = see; if (!see) return;
@@ -616,7 +623,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function draw() { if (!KQ.on) return; const n = performance.now() / 1000, dt = clamp(KQ.fixed ?? n - lastT, 0, .1); lastT = n; for (const a of all) pose(a, dt, clock); }
 
   const KQ = window.KQ = { on: false, ready, GUNS, looks: D.chars.map(c => ({ sex: c.x, name: c.name, label: `${c.name} (${names[c.x]})` })), actor, drop, pose, me, setLook, crouch, hands, unhand, muzzle, near, take, scatter, hearSpots, tick, draw, seatPilot, all,
-    gun: i => GUNS[i], give(i) { me.gun = i; window.pals?.hello?.(); }, get flash() { return AD.flash; }, load, get arms() { return arms; }, shot(a = me) { a.hot = clock + 2.5; a.shot = clock; }, get spots() { return spots; }, get clock() { return clock; }, changes: () => [...changed], get seed() { return seed; }, fixed: undefined,
+    gun: i => GUNS[i], give(i) { me.gun = i; window.pals?.hello?.(); }, get flash() { return AD.flash; }, load, get arms() { return arms; }, shot(a = me) { a.hot = clock + 2.5; a.shot = clock; }, raise() { me.hot = Math.max(me.hot || 0, clock + 1.2); }, get spots() { return spots; }, get clock() { return clock; }, changes: () => [...changed], get seed() { return seed; }, fixed: undefined,
     hash: s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; } };
   const g = $("#glook"); if (g) { g.replaceChildren(...KQ.looks.map((l, i) => { const o = document.createElement("option"); o.value = i; o.textContent = l.label; return o; })); g.onchange = () => setLook(+g.value); }
   const row = $("#looks"); if (row) row.replaceChildren(...KQ.looks.map((l, i) => { const b = document.createElement("button"); b.type = "button"; b.title = l.label; b.setAttribute("aria-label", l.label); b.style.backgroundPosition = -i * 56 + "px 0"; b.onclick = () => setLook(i); return b; }));
@@ -630,7 +637,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
    The group is permanent: its code sits in the link and is remembered by every browser that opened it, so nobody has to type it.
    Everything received from others is treated as plain data: numbers are checked, text is only ever shown as text. */
 (() => {
-  const APP = "kshetra-quest-2", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
+  const APP = "kshetra-quest-3", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, W = sim.W;
   const el = { box: $("#group"), out: $("#gout"), in: $("#gin"), name: $("#gname"), look: $("#glook"), code: $("#gcode"), say: $("#gsay"), state: $("#gstate"), list: $("#glist"), chat: $("#chat"), line: $("#chat input"), mic: $("#bmic"), tags: $("#pals") };
   const awake = () => [...(resting() || !G.id ? [] : [G.id]), ...[...friends.values()].filter(f => f.name && !f.away).map(f => f.id)].sort();
@@ -808,7 +815,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     else if (m != "walk") return;
     else if (sim.ride.pillion.on) d = ["p", W.x, W.eye, W.z, W.yaw, W.pitch];
     else if (sim.ride.ufo.on) d = ["s", W.x, W.y, W.z, W.yaw];
-    else if (c) d = [c.kind == "cycle" ? "c" : "b", c.x, W.eye, c.z, c.h, c.lean || 0, c.v, W.gait, c.st || 0, wrap(W.yaw + Math.PI), W.pitch];
+    else if (c) d = [c.kind == "cycle" ? "c" : "b", c.x, W.y, c.z, c.h, c.lean || 0, c.v, W.gait, c.st || 0, wrap(W.yaw + Math.PI), W.pitch];
     else {
       const still = !(W.speed > .3), aim = wrap(W.yaw + Math.PI);
       d = ["w", W.x, W.eye, W.z, still && !W.third ? aim : sim.me.yaw, W.sw, W.gait, aim, W.pitch, W.crouch ? 1 : 0];
@@ -885,10 +892,10 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       if (m == "w") { b.mode = "me"; b.yaw = d[4]; b.aim = d[7] ?? d[4]; b.pitch = num(d[8], -1.4, 1.4); b.cr = num(d[9], 0, 1); b.sw = num(d[5], 0, 1); b.gait = d[6]; b.gest = f.level > .02 && b.sw < .3; }
       else if (m == "b" || m == "c") {
         const kind = m == "b" ? "bike" : "cycle", g = model(f, kind), h = d[4], lean = num(d[5], -.6, .6), v = num(d[6], -40, 40);
-        g.root.visible = true; g.root.position.set(f.x, f.y + .025, f.z); g.root.rotation.set(0, h, 0);
+        g.root.visible = true; const ry = sim.rec.wild.seat(g.root, kind, f.x, f.y, f.z, h);
         g.tilt.rotation.z = -lean; g.steer.rotation.y = num(d[8], -.6, .6);
-        const turn = v * dt / (m == "b" ? .32 : .34); g.front.rotation.x += turn; g.rear.rotation.x += turn;
-        b.mode = "ride"; b.kind = kind; b.x = f.x - Math.sin(h) * .2; b.z = f.z - Math.cos(h) * .2; b.y = f.y + (m == "b" ? .1 : .19); b.yaw = h; b.aim = d[9] ?? h; b.pitch = num(d[10], -1.4, 1.4); b.lean = .2; b.roll = -lean; b.gait = d[7]; b.sw = 0;
+        const turn = v * dt / (m == "b" ? .3 : .354), sb = m == "b" ? .34 : .24; g.front.rotation.x += turn; g.rear.rotation.x += turn;
+        b.mode = "ride"; b.kind = kind; b.x = f.x - Math.sin(h) * sb; b.z = f.z - Math.cos(h) * sb; b.y = ry + (m == "b" ? .17 : .19); b.yaw = h; b.aim = d[9] ?? h; b.pitch = num(d[10], -1.4, 1.4); b.lean = .2; b.roll = -lean; b.gait = d[7]; b.sw = 0;
         f.top = 2.3;
       } else if (m == "s") { const u = model(f, "ufo"); u.visible = true; u.position.set(f.x, f.y + .95, f.z); u.rotation.set(0, d[4], 0); f.top = 2.2; }
       else {
@@ -1097,7 +1104,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   const balls = f => { const m = f.cur[0]; return m == "s" ? [[.95, 2.5, 1]] : m == "f" ? [[.4, 2.7, 1]] : m == "w" ? f.cur[9] > .5 ? LOW : BODY : RIDER; };
   const target = f => { const b = f.body; return f.cur[0] == "p" && b ? b : f; };
   const foes = () => group().filter(f => f.cur && !f.away && !f.dead && !f.falling && f.id !== PL().id && (f.cur[0] == "p" ? f.body && !f.body.hide : "wbcsf".includes(f.cur[0])));
-  const G = window.wild = { tick, bump, aim, map() {}, hear, fall, crash: (x, y, z) => { puff("spark", x, y, z, 18, 11, 1.3, .7); puff("smoke", x, y + .5, z, 10, 4, 2.6, 1.9); puff("dust", x, y, z, 12, 7, 2.2, 1.1); }, get falling() { return !!downed; }, broken, hitMe, shotsNow: () => bolts.filter(b => b.on), state: () => ({ health, hull, score: { ...score }, downed: !!downed, dead: !!W.dead, clock, shots, bolts: bolts.filter(b => b.on).length }) };
+  const G = window.wild = { wade: () => (W.wet || 0) > .03, splash, tick, bump, aim, map() {}, hear, fall, crash: (x, y, z) => { puff("spark", x, y, z, 18, 11, 1.3, .7); puff("smoke", x, y + .5, z, 10, 4, 2.6, 1.9); puff("dust", x, y, z, 12, 7, 2.2, 1.1); splash(x, z, 8); }, get falling() { return !!downed; }, broken, hitMe, shotsNow: () => bolts.filter(b => b.on), state: () => ({ health, hull, score: { ...score }, downed: !!downed, dead: !!W.dead, clock, shots, bolts: bolts.filter(b => b.on).length }) };
 
   /* ---------- Things to draw: bullets, arrows, grenades, sparks, smoke ---------- */
 
@@ -1119,6 +1126,73 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       b.d.set(rnd(-1, 1), rnd(-.2, 1), rnd(-1, 1)).normalize().multiplyScalar(speed * rnd(.4, 1)); b.m.visible = true;
     }
   }
+  /* ---------- Water: drops, a white column, rings that spread, and the sound of it ---------- */
+  const wet = (x, z) => K.water(x, z);
+  const drops = (() => { const k = document.createElement("canvas"); k.width = k.height = 64; const g = k.getContext("2d"); for (let i = 0; i < 34; i++) { const a = rnd(0, 6.28), d = Math.pow(Math.random(), .7) * 25, q = rnd(1.2, 4.6) * (1.25 - d / 32), x = 32 + Math.cos(a) * d, y = 32 + Math.sin(a) * d, h = g.createRadialGradient(x, y, 0, x, y, q); h.addColorStop(0, "rgba(236,246,250,.95)"); h.addColorStop(1, "rgba(205,228,238,0)"); g.fillStyle = h; g.fillRect(x - q, y - q, q * 2, q * 2); } const t = new kit.kq.Img(k); t.colorSpace = "srgb"; t.needsUpdate = true; return new kit.kq.Basic({ map: t, transparent: true, opacity: .9, depthWrite: false }); })();
+  const foam = cloud("226,238,243", .7), lit = [drops, foam];
+  const bead = [...pool(90, sheet, drops), ...pool(40, sheet, foam)].map((m, i) => ({ m, soft: i >= 90, age: 9, life: 1, d: new V, size: 1, w: 0 }));
+  const rings = (() => {
+    const k = document.createElement("canvas"); k.width = k.height = 128; const g = k.getContext("2d"), px = g.createImageData(128, 128), wob = Array.from({ length: 9 }, () => [rnd(-1, 1), rnd(0, 6.28)]); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const dx = x - 63.5, dy = y - 63.5, t = Math.atan2(dy, dx); let r = Math.hypot(dx, dy), n = 0; wob.forEach(([a, p], i) => n += a * Math.sin(t * (i + 2) + p)); r += n * .9; let v = 0; for (const [q, w, a] of [[51, 4, 1], [38, 4, .42], [25, 4, .22]]) v += a * Math.exp(-(((r - q) / w) ** 2)); v *= .74 + .2 * Math.sin(t * 3 + n * 1.5) + .1 * Math.sin(t * 8 + n * 2 + r * .2); const o = (y * 128 + x) * 4; px.data[o] = 226; px.data[o + 1] = 239; px.data[o + 2] = 245; px.data[o + 3] = clamp(v, 0, 1) * 255; } g.putImageData(px, 0, 0);
+    const t = new kit.kq.Img(k); t.colorSpace = "srgb"; t.needsUpdate = true; const geo = new kit.kq.Geo; geo.setAttribute("position", new kit.kq.Attr([-.5, 0, .5, .5, 0, .5, .5, 0, -.5, -.5, 0, -.5], 3)); geo.setAttribute("uv", new kit.kq.Attr([0, 0, 1, 0, 1, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3]);
+    return Array.from({ length: 26 }, () => { const mat = new kit.kq.Basic({ map: t, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), m = new Mesh(geo, mat); m.visible = false; m.renderOrder = 3; sim.scene.add(m); return { m, age: 9, life: 1, size: 1 }; });
+  })();
+  function ring(x, w, z, size, life = 1.3) { const q = rings.reduce((a, b) => b.age / b.life > a.age / a.life ? b : a); q.age = 0; q.life = life; q.size = size; q.m.position.set(x, w + .03, z); q.m.rotation.y = rnd(0, 6.28); q.m.visible = true; }
+  function spray(x, y, z, n, up, out, size, life, soft = false, dx = 0, dz = 0) { const w = wet(x, z) ?? y; for (const b of bead) { if (n <= 0) break; if (b.age < b.life || b.soft != soft) continue; n--; b.age = 0; b.life = life * rnd(.7, 1.25); b.size = size * rnd(.6, 1.35); b.w = w; const a = rnd(0, 6.28), o = out * Math.sqrt(Math.random()); b.d.set(Math.cos(a) * o + dx, up * rnd(.45, 1), Math.sin(a) * o + dz); b.m.position.set(x + Math.cos(a) * size * .2, y, z + Math.sin(a) * size * .2); b.m.visible = true; } }
+  /* k: how big. .3 a footstep, .5 a pistol bullet, 1 a rifle bullet, 3 a body or a grenade, 6 a plane */
+  function splash(x, z, k, loud = 1) {
+    const w = wet(x, z); if (w === null) return; const d = Math.hypot(x - sim.cam.position.x, w - sim.cam.position.y, z - sim.cam.position.z);
+    if (d < 420) { const s = Math.sqrt(k); ring(x, w, z, 1.1 + 2.2 * s, .9 + .5 * s); if (k > 2) ring(x, w, z, 3.2 * s + 2, 2.2); spray(x, w + .05, z, Math.round(3 + 4 * s), 2 + 2.3 * s, .5 + .85 * s, .32 + .42 * s, .35 + .24 * s); if (k >= .5) spray(x, w + .1 * s, z, Math.round(1 + 2.2 * s), 1.2 + 1.9 * s, .15 + .4 * s, .3 + .55 * s, .4 + .22 * s, true); }
+    splashSound(k, loud / (1 + d / (14 + 10 * k)), d);
+  }
+  let plopAt = 0;
+  function splashSound(k, v, d = 0) {
+    const c = audio.c; if (!c || v < .015 || c.state != "running") return; const now = c.currentTime; if (k < 1.5 && now < plopAt) return; if (k < 1.5) plopAt = now + .045;
+    const t = now + Math.min(.6, d / 340), L = .14 + .2 * Math.sqrt(k), noise = (f0, f1, q, a, len, late = 0) => { const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = audio.nb; n.loop = true; f.type = "bandpass"; f.Q.value = q; f.frequency.setValueAtTime(f0, t + late); f.frequency.exponentialRampToValueAtTime(f1, t + late + len); g.gain.setValueAtTime(0, t); g.gain.setValueAtTime(.0001, t + late); g.gain.linearRampToValueAtTime(a, t + late + .012); g.gain.exponentialRampToValueAtTime(.0001, t + late + len); n.connect(f).connect(g).connect(audio.m); n.start(t, Math.random()); n.stop(t + late + len + .03); };
+    const a = Math.min(1, .2 + .2 * Math.sqrt(k)) * v; noise(2600, 700, .7, a, L); noise(900, 260, .9, a * (k > 1 ? 1.1 : .6), L * 1.5); if (k > 1.6) noise(3400, 1500, .5, a * .5, L * 2.2, .16 + .06 * Math.sqrt(k));
+    /* bubbles: short tones that rise */
+    for (let i = 0; i < 2 + Math.min(5, k); i++) { const o = c.createOscillator(), g = c.createGain(), b = t + .03 + Math.random() * L * 1.3, f = rnd(260, 620) / (1 + k * .08); o.frequency.setValueAtTime(f, b); o.frequency.exponentialRampToValueAtTime(f * rnd(1.5, 2.3), b + .07); g.gain.setValueAtTime(0, b); g.gain.linearRampToValueAtTime(a * .3, b + .008); g.gain.exponentialRampToValueAtTime(.0001, b + .085); o.connect(g).connect(audio.m); o.start(b); o.stop(b + .1); }
+    if (k > 3) audio.tone(70, .5, Math.min(.5, .1 * k) * v, "sine", 32);
+  }
+  /* the steady rush of water under a hull, wheels or a low flying machine */
+  let rush = null, rushTo = 0;
+  function rushing(dt) { const c = audio.c; if (!c || !rush && rushTo < .01) return; if (!rush) { const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); n.buffer = audio.nb; n.loop = true; f.type = "bandpass"; f.frequency.value = 1300; f.Q.value = .45; g.gain.value = 0; n.connect(f).connect(g).connect(audio.m); n.start(); rush = { g, f }; } rush.g.gain.setTargetAtTime(Math.min(.42, rushTo), c.currentTime, .09); rush.f.frequency.setTargetAtTime(800 + 1500 * Math.min(1, rushTo * 2), c.currentTime, .1); }
+  function moveWater(dt) {
+    const sun = clamp(1 - (kit.K?.night?.value ?? 0) * .82, .16, 1); for (const m of lit) m.color.setScalar(sun);
+    for (const b of bead) { if (b.age >= b.life) continue; b.age += dt; const k = b.age / b.life; if (k >= 1 || b.m.position.y < b.w - .15 && b.d.y < 0) { b.age = 9; b.m.visible = false; continue; } b.d.y -= (b.soft ? 5 : 9.8) * dt; b.d.multiplyScalar(Math.exp(-dt * (b.soft ? 1.8 : .5))); b.m.position.addScaledVector(b.d, dt); b.m.quaternion.copy(sim.cam.quaternion); b.m.scale.setScalar(b.size * (.55 + 1.1 * k) * (k > .7 ? (1 - k) / .3 : 1)); }
+    for (const q of rings) { if (q.age >= q.life) continue; q.age += dt; const k = q.age / q.life; if (k >= 1) { q.m.visible = false; continue; } q.m.scale.setScalar(q.size * (.18 + .82 * Math.sqrt(k))); q.m.material.opacity = .5 * (1 - k) * Math.min(1, k * 12); q.m.material.color.setScalar(sun); }
+  }
+  /* one thing that is in the water or low above it: kind w on foot, b bike, c cycle, s spaceship, f plane. Returns how loud it rushes */
+  const trace = new Map;
+  function stir(id, kind, x, y, z, dt, gait) {
+    let o = trace.get(id); if (!o) trace.set(id, o = { x, y, z, foot: 0, t: 0, v: 0, vy: 0, kind, in: false }); const vx = (x - o.x) / Math.max(dt, .001), vz = (z - o.z) / Math.max(dt, .001), vy = (y - o.y) / Math.max(dt, .001), sp = Math.min(90, Math.hypot(vx, vz)), same = o.kind == kind && Math.hypot(x - o.x, z - o.z) < 8; o.x = x; o.y = y; o.z = z; o.kind = kind; o.v += (sp - o.v) * Math.min(1, dt * 8); o.vy = Math.min(vy, o.vy + dt * 30); o.t -= dt;
+    const w = wet(x, z); if (!same) { o.in = w !== null && y < w; return 0; } if (w === null) { o.in = false; return 0; }
+    const d = Math.hypot(x - sim.cam.position.x, z - sim.cam.position.z); if (d > 400) return 0; const far = 1 / (1 + d / 22);
+    if (kind == "w") {
+      const deep = w - y; if (deep < .03) { o.in = false; return 0; }
+      if (!o.in) { o.in = true; splash(x, z, clamp(.35 + (-o.vy - 1) * .3 + sp * .06, .35, 1.5)); }
+      const f = Math.floor((gait || 0) / Math.PI); if (f != o.foot && sp > .35) { o.foot = f; const k = clamp(.16 + sp * .07 + deep * .25, .2, .85); splash(x + clamp(vx, -6, 6) * .07, z + clamp(vz, -6, 6) * .07, k); }
+      if (deep > .35 && sp > .4 && o.t <= 0) { o.t = .22; ring(x, w, z, 1.6 + deep, 1.5); }
+      return deep > .3 ? clamp(sp * .03, 0, .12) * far : 0;
+    }
+    if (kind == "b" || kind == "c") { const deep = w - y; if (deep < .03) { o.in = false; return 0; } if (!o.in) { o.in = true; splash(x, z, clamp(.5 + sp * .16, .5, 3)); } if (sp > 1 && o.t <= 0) { o.t = .05; const ux = vx / sp, uz = vz / sp; for (const s of [-1, 1]) spray(x - ux * .5, w + .03, z - uz * .5, 1, 1 + sp * .28, .3, .3 + sp * .05, .5, false, -uz * s * sp * .22 + vx * .2, ux * s * sp * .22 + vz * .2); if (Math.random() < .25) ring(x, w, z, 1.8, 1.2); } return clamp(sp * .035, 0, .3) * far; }
+    /* plane wheels hang 1.2 below its middle, the ship's belly just below its own */
+    const low = y - w - (kind == "f" ? 1.28 : 0), R = kind == "f" ? 2.2 : 3.2; if (low > R) { o.in = false; return 0; }
+    const near1 = 1 - clamp(low / R, 0, 1), touch = low < .22;
+    if (touch && !o.in) { o.in = true; splash(x, z, clamp(2 + -o.vy * .5 + sp * .05, 2, 7)); } if (low > .6) o.in = false;
+    if (o.t <= 0) {
+      o.t = touch ? .035 : .07; const ux = sp > 1 ? vx / sp : 0, uz = sp > 1 ? vz / sp : 0, q = clamp(sp / 28, 0, 1);
+      if (touch && sp > 1.5) { for (const s of [-1, 1]) { const px = x - ux * 1.2 - uz * s * .9, pz = z - uz * 1.2 + ux * s * .9; spray(px, w + .05, pz, 2, 1.6 + 5 * q, .6, .6 + 1.1 * q, .75, false, -uz * s * (1 + 4.5 * q) + vx * .25, ux * s * (1 + 4.5 * q) + vz * .25); spray(px, w + .05, pz, 1, 1 + 2.4 * q, .5, .8 + 1.1 * q, .8, true, vx * .2, vz * .2); } if (Math.random() < .4) ring(x - ux * 2, w, z - uz * 2, 4, 1.8); }
+      else if (kind == "s" || sp > 8) { const a = rnd(0, 6.28), e = kind == "s" ? 2.1 : .8; if (Math.random() < .3 + near1 * .5) ring(x + Math.cos(a) * .4, w, z + Math.sin(a) * .4, 4.5 + 3 * near1, 1.1); if (near1 > .35) spray(x + Math.cos(a) * e, w + .04, z + Math.sin(a) * e, 2, 1.3 * near1 + 1.2 * q, .6, .55, .6, Math.random() < .4, Math.cos(a) * 3 * near1 + vx * .15, Math.sin(a) * 3 * near1 + vz * .15); }
+    }
+    return clamp(touch ? .08 + sp * .02 : near1 * (.05 + sp * .007), 0, .42) * far;
+  }
+  function waters(dt) {
+    if (dt <= 0) return; moveWater(dt); rushTo = 0; const fly = sim.mode == "fly" || sim.mode == "crash", p = sim.P.pos;
+    if (fly) rushTo = stir("me", "f", p.x, p.y, p.z, dt); else if (sim.mode == "walk" && !PL().on) { const cur = sim.ride.cur; rushTo = stir("me", ufo().on ? "s" : cur ? cur.kind == "cycle" ? "c" : "b" : "w", W.x, W.y, W.z, dt, W.gait); const w = wet(W.x, W.z); W.wet = w !== null && !ufo().on && !cur ? Math.max(0, w - W.y) : 0; }
+    for (const f of group()) if (f.cur && !f.away && f.cur[0] != "p") rushTo = Math.max(rushTo, stir(f.id, f.cur[0], f.x, f.y, f.z, dt, f.cur[6]));
+    if (trace.size > 40) trace.clear(); rushing(dt);
+  }
+
   /* Muzzle flash: picture and shape after "Muzzle Flash" by Julius Krischan Makowka, CC BY-SA 3.0. It points along -z and is about 1 long */
   const flashes = []; let burn = null;
   (() => {
@@ -1148,7 +1222,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
 
   function bolt(g, x, y, z, dx, dy, dz, own, src) {
     const S = kind(g), k = S.ship ? "ufo" : S.arrow ? "arrow" : S.boom ? "shell" : "foot", b = bolts.find(b => !b.on && b.kind == k); if (!b) return;
-    b.on = true; b.S = S; b.own = own; b.age = 0; b.p.set(x, y, z); b.d.set(dx, dy, dz).normalize(); b.vy = b.d.y * S.v; b.vx = b.d.x * S.v; b.vz = b.d.z * S.v; b.m.position.copy(b.p); b.m.visible = true;
+    b.on = true; b.sunk = false; b.S = S; b.own = own; b.age = 0; b.p.set(x, y, z); b.d.set(dx, dy, dz).normalize(); b.vy = b.d.y * S.v; b.vx = b.d.x * S.v; b.vz = b.d.z * S.v; b.m.position.copy(b.p); b.m.visible = true;
     b.m.lookAt(x + b.d.x, y + b.d.y, z + b.d.z); b.m.scale.setScalar(k == "ufo" ? 2.6 : k == "foot" ? S.dmg > 50 ? 1.1 : .7 : S.hand ? 1.6 : 1.2);
     if (k == "foot" || k == "ufo") b.m.position.addScaledVector(b.d, .31 * b.m.scale.x);   // the streak begins at the tip of the barrel
     if (!S.hand && !S.arrow) flare(x, y, z, b.d, (S.ship ? 1.5 : S.boom ? .62 : S.dmg > 50 ? .8 : S.gap < .1 ? .42 : S.dmg > 20 ? .36 : .52) * (own && !S.ship && !W.third ? .62 : 1), src);
@@ -1157,7 +1231,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
 
   /* ---------- Aiming and firing ---------- */
 
-  let barrel2 = 1;   // the spaceship fires from its two wing cannons in turn
+  let lift = [0, 0], barrel2 = 1;   // the spaceship fires from its two wing cannons in turn
   const c = new V, dir = new V, side = new V, up = new V, tmp = new V, q = new V;
   const solidAt = (x, y, z) => K.block(x, y, z);
   /* Distance along the view to the first thing worth hitting, so that shots land on the white dot. */
@@ -1175,13 +1249,15 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (sim.mode == "fly") { KQ.unhand(); return plane(t); }
     if (el.cross.style.left) el.cross.style.left = el.cross.style.top = "";
     const g = KQ.me.gun, armed = ship || g >= 0;
-    if (!walk || W.dead || !armed && (W.third || pil || sim.ride.cur)) { KQ.unhand(); el.cross.hidden = true; return; }
+    if (!walk || W.dead || !armed && (W.third || pil)) { KQ.unhand(); el.cross.hidden = true; return; }
     cam.updateMatrixWorld(); const m = cam.matrixWorld.elements;
     c.set(m[12], m[13], m[14]); side.set(m[0], m[1], m[2]); up.set(m[4], m[5], m[6]); dir.set(-m[8], -m[9], -m[10]).normalize();
     if (!armed) { KQ.hands(c, dir, side, up, 0); el.cross.hidden = true; return; }
     const S = ship ? SHIP : kind(g), kick = clamp((nextShot - t) / S.gap, 0, 1);
     if (!ship && !W.third) KQ.hands(c, dir, side, up, S.hand ? 0 : kick); else KQ.unhand();
-    if ((firing || padFire()) && t >= nextShot && !downed) {
+    /* on a bike the gun comes up first, and then it fires */
+    const pull = firing || padFire(), bike = walk && !!sim.ride.cur && !ship; if (bike && pull) KQ.raise(); lift = bike && !pull && clock > lift[1] ? [0, 0] : pull && bike ? [lift[0] || clock + .24, clock + 1.6] : lift;
+    if (pull && t >= nextShot && !downed && (!bike || t >= lift[0])) {
       nextShot = (t - nextShot < .05 ? nextShot : t) + S.gap; const D = reach(ship ? 14 : W.third ? 3 : pil ? 2 : .8);
       const wing = (barrel2 = -barrel2) * 2.74, s = ship && ufo().mesh ? ufo().mesh.localToWorld(new V(wing, -.04, -1.75)) : KQ.muzzle(!W.third, new V) || c.clone().addScaledVector(dir, .5);
       // never from behind a wall: if the barrel is through it, the shot starts at the shoulder
@@ -1213,7 +1289,9 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   function clear(x0, y0, z0, x1, y1, z1) { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0, z1 - z0) / .25); for (let i = 1; i < n; i++) { const k = i / n; if (solidAt(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, z0 + (z1 - z0) * k)) return false; } return true; }
   function explode(b) {
     const { x, y, z } = b.p, R = b.S.boom, k = near(x, z), d = Math.hypot(x - sim.cam.position.x, z - sim.cam.position.z);
-    puff("spark", x, y + .2, z, 16, 11, 1.3, .55); puff("smoke", x, y + .4, z, 9, 4, 2.8, 1.5); puff("dust", x, y + .1, z, 9, 6, 1.9, .9);
+    const l = wet(x, z), under = l !== null && y < l + .6;
+    if (under) { splash(x, z, 9); const c2 = l + .1; spray(x, c2, z, 26, 15, 2.2, 1.5, 1.5); spray(x, c2, z, 14, 11, 1.3, 2.6, 1.3, true); ring(x, l, z, 15, 2.8); ring(x, l, z, 9, 1.8); puff("smoke", x, l + 1.5, z, 3, 3, 2, 1.1); if (y > l - .1) puff("spark", x, l + .3, z, 8, 9, 1, .35); }
+    else { puff("spark", x, y + .2, z, 16, 11, 1.3, .55); puff("smoke", x, y + .4, z, 9, 4, 2.8, 1.5); puff("dust", x, y + .1, z, 9, 6, 1.9, .9); }
     audio.hiss(1, .75 * Math.max(k, .1) / (1 + d / 60), 1200); audio.tone(85, .7, .6 * Math.max(k, .1) / (1 + d / 60), "sine", 30);
     if (!b.own) return;
     for (const f of foes()) { const o = target(f), m = f.cur[0], h = m == "s" || m == "f" ? .8 : .9, e = Math.max(0, Math.hypot(o.x - x, o.y + h - y, o.z - z) - (m == "s" || m == "f" ? 2 : .3)); if (e < R && clear(x, y + .25, z, o.x, o.y + h, o.z)) strike(f, b.S.dmg * (1 - e / R * .75)); }
@@ -1225,11 +1303,15 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       if (!b.on) continue;
       const S = b.S; b.age += dt; if (S.drop) b.vy -= S.drop * dt; a.copy(b.p); ab.set(b.vx, b.vy, b.vz).multiplyScalar(dt); const step = Math.max(1e-6, ab.length());
       // the first wall, roof or ground on the way
-      let stop = 1, n = Math.ceil(step / .2), into = false;
-      for (let i = 1; i <= n; i++) { const k = i / n; q.copy(a).addScaledVector(ab, k); const g = K.height(q.x, q.z); let w = q.y < g || solidAt(q.x, q.y, q.z); if (!w) { const top = K.roof(q.x, q.z, a.y); w = top !== null && q.y < top && top > g + 1; } if (w) { into = true; stop = (i - 1) / n; break; } }
+      let stop = 1, n = Math.ceil(step / .2), into = false, dive = null;
+      for (let i = 1; i <= n; i++) { const k = i / n; q.copy(a).addScaledVector(ab, k); const g = K.height(q.x, q.z);
+        if (!b.sunk) { const l = wet(q.x, q.z); if (l !== null && q.y < l && a.y >= l - .02) { dive = [q.x, q.z]; if (!S.hand) { into = true; stop = k; break; } } }
+        let w = q.y < g || solidAt(q.x, q.y, q.z); if (!w) { const top = K.roof(q.x, q.z, a.y); w = top !== null && q.y < top && top > g + 1; } if (w) { into = true; stop = (i - 1) / n; break; } }
       let who = null, worth = 1;
       if (b.own) for (const f of foes()) { const o = target(f); for (const [h, r, m] of balls(f)) { q.set(o.x, o.y + h, o.z).sub(a); const t = clamp(q.dot(ab) / (step * step), 0, 1); if (t > stop + .3 / step) continue; if (q.addScaledVector(ab, -t).length() < r && (!who || m > worth)) { who = f; worth = m; stop = Math.min(stop, t); into = true; } } }
       b.p.addScaledVector(ab, stop); b.m.position.copy(b.p);
+      if (dive && !who) { if (S.hand) { b.sunk = true; b.vx *= .3; b.vz *= .3; b.vy *= .25; splash(...dive, 1.6); } else if (!S.boom) { splash(...dive, S.arrow ? .5 : S.ship ? 1.9 : S.dmg > 50 ? 2 : S.dmg > 20 ? 1.1 : .75, .8); b.on = false; b.m.visible = false; continue; } }
+      if (b.sunk) { b.vy = Math.max(b.vy, -1.6); b.vx *= Math.exp(-dt * 3); b.vz *= Math.exp(-dt * 3); }
       let end = b.age > (S.hand ? 2.2 : S.drop ? 6 : (S.range || 380) / S.v);
       if (who && !S.boom) { strike(who, S.dmg * (S.ship ? 1 : worth)); puff("spark", b.p.x, b.p.y, b.p.z, 5, 4, .4, .25); end = true; }
       else if (into && S.hand && !who) { // a thrown grenade bounces and rolls until its time is up
@@ -1349,7 +1431,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (W.dead && (clock - died > 4 || sim.mode != "walk")) comeBack();
     if (dt > 0) { vel = [(W.x - last.x) / dt, (W.y - last.y) / dt, (W.z - last.z) / dt].map(v => clamp(v, -70, 70)); last = { x: W.x, y: W.y, z: W.z }; }
     if (clock - hurtAt > 6 && !W.dead) { if (on) hull = Math.min(100, hull + dt * 5); else health = Math.min(100, health + dt * 6); }
-    moveBolts(dt); moveFlashes(dt);
+    moveBolts(dt); moveFlashes(dt); waters(dt);
     { const w = sim.wreck; if (w?.on) { smoke -= dt; if (smoke < 0 && Math.hypot(w.x - W.x, w.z - W.z) < 260) { smoke = sim.mode == "crash" ? .05 : .16; puff("smoke", w.x + rnd(-.4, .4), w.y + .5, w.z + rnd(-.4, .4), 1, 1.6, 1.5, 1.7); if (sim.mode == "crash" && !w.down) puff("spark", w.x, w.y, w.z, 1, 3, .7, .4); } } }
     if (downed) { const m = ufo().mesh; if (m) m.rotation.set(Math.sin(clock * 5) * .35, W.yaw, Math.cos(clock * 4) * .4); }
     for (const f of group()) {
