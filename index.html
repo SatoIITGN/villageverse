@@ -117,7 +117,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
     <label>Flying mode<select id="easy"><option value="1">Easy, stays level</option><option value="0">Real, can loop and stall</option></select></label>
     <label>↑ key raises the nose<input type="checkbox" id="inv"></label></div></details>
   <button type="button" id="gochange" hidden>Choose another place</button>
-  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
+  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). Arms: "FPS arms", OpenGameArt (CC0). Muzzle flash after Julius Krischan Makowka (CC BY-SA 3.0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
 </main>
 
 <style>
@@ -156,7 +156,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <div id="spdo" hidden><b>0</b><small>km/h</small><span>On foot</span><div><i></i></div></div>
   <div id="errand" hidden><i>↑</i><div><span></span><small></small></div></div>
   <div id="labels"></div>
-  <div id="bar2"><button id="bmore" aria-expanded="false" title="Tab"><i aria-hidden="true"></i>Menu</button><button id="bplace" title="G">Places</button><button id="bout" title="G">Get out and walk</button><button id="bleave">Leave</button><button id="bview" title="V">View</button><button id="btime" title="T">Time: Golden hour</button><button id="bsnd" title="M">Sound: on</button><button id="bpals" aria-pressed="false" title="O">Friends</button><button id="bmic" aria-pressed="false" title="N" hidden>Mic: off</button><button id="bchat" title="Y" hidden>Message</button><button id="bpause" title="P">Pause</button><button id="breset" title="R">Restart</button><button id="bhelp" title="H">Keys</button></div>
+  <div id="bar2"><button id="bmore" aria-expanded="false" title="Tab"><i aria-hidden="true"></i>Menu</button><button id="bplace" title="G">Places</button><button id="bout" title="G">Get out and walk</button><button id="bleave">Leave</button><button id="bview" title="V">View</button><button id="btime" title="T">Time: Golden hour</button><button id="bsnd" title="M">Sound: on</button><button id="bpals" aria-pressed="false" title="O">Friends</button><button id="bmic" aria-pressed="false" title="N" hidden>Mic: off</button><button id="bchat" title="Y" hidden>Message</button><button id="bpause" title="P">Pause</button><button id="bhelp" title="H">Keys</button></div>
   <div id="mapbox"><canvas id="map" width="392" height="392"></canvas><div><span class="far"><span id="dist"></span> from centre</span><span id="seen" hidden></span></div></div>
   <div id="dials"><div><b id="spd">0</b>km/h</div><div><b id="alt">0</b>m above ground</div><div class="opt"><b id="hd">0</b>heading</div><div><b id="thr">0%</b>throttle</div></div>
   <div id="warn" role="status" hidden></div><div id="toast" role="status"><b></b><span></span></div>
@@ -165,11 +165,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
   <div id="leave" class="sheet" hidden role="dialog" aria-labelledby="leaveh"><h2 id="leaveh">Leave this game?</h2><p>You go back to the start page.</p><div class="pair two"><button id="leaveyes">Go to home page</button><button class="shut">Keep playing</button></div></div>
   <div id="touch"><button id="updo">Up</button><button id="dndo">Down</button><button id="run" aria-pressed="false">Run</button><button id="jump">Jump</button><button id="duck">Crouch</button><button id="fire">Shoot</button><div id="pad"><div id="nub"></div></div><button id="brake">Brake</button><div id="lever"><div id="lv"></div><span>Power</span></div></div>
   <div id="card" hidden><h2></h2><p></p><button></button></div><div id="paused" hidden>Paused</div>
-  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>E</dt><dd>Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend</dd><dt>Click, X</dt><dd>Shoot, on foot and while you ride or fly</dd><dt>C</dt><dd>Crouch or stand up</dd><dt>V T</dt><dd>View, time of day</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>G</dt><dd>Go to a place</dd><dt>Spaceship</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, E land on the ground, a roof or any other surface</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P R</dt><dd>Sound, pause, back to the start</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>Click, X</dt><dd>Fire the guns (hold the right button to look around)</dd><dt>E</dt><dd>Get out and walk, once stopped</dd><dt>V T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
+  <div id="help" hidden><div class="hw"><h2>Walking and riding</h2><dl><dt>E</dt><dd>Open or close a door, pick up a gun, get on or off any vehicle, sit behind a friend</dd><dt>Click, X</dt><dd>Shoot, on foot and while you ride or fly</dd><dt>C</dt><dd>Crouch or stand up</dd><dt>V T</dt><dd>View, time of day</dd><dt>Riding</dt><dd>W go, S brake or reverse, A D steer, Shift faster, Space brake, Q horn or bell</dd><dt>W A S D</dt><dd>Walk (or ↑ ↓, with ← → to turn)</dd><dt>Mouse</dt><dd>Look around. Esc frees the pointer</dd><dt>Shift, Space</dt><dd>Run, jump</dd><dt>G</dt><dd>Go to a place</dd><dt>Spaceship</dt><dd>W S go, A D turn, Space up, Ctrl down, Shift faster, E land on the ground, a roof or any other surface</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd><dt>Tab</dt><dd>Open or close the menu</dd><dt>M P</dt><dd>Sound, pause</dd></dl></div><div class="hf"><h2>Flying</h2><dl><dt>W / S</dt><dd>Throttle up / down</dd><dt>← →</dt><dd>Bank and turn</dd><dt>↓ ↑</dt><dd>Nose up / down</dd><dt>A D</dt><dd>Rudder, steer on the ground</dd><dt>Space</dt><dd>Wheel brakes</dd><dt>Click, X</dt><dd>Fire the guns (hold the right button to look around)</dd><dt>E</dt><dd>Get out and walk, once stopped</dd><dt>V T</dt><dd>View, time of day</dd><dt>O N Y</dt><dd>Friends, microphone, write a message</dd></dl></div></div>
 </div>
-<script src="map.js"></script>
-<script src="models.js"></script>
-<script src="textures.js"></script>
+<script src="map.js?v=1.1"></script>
+<script src="models.js?v=1.1"></script>
+<script src="textures.js?v=1.1"></script>
 <script>window.VILLAGE={};</script>
 <script>(()=>{const a=e=>document.querySelector(e),w=document.body,H=window.VILLAGE,de=[["बोला","बात करें","Talk"],["यानात बसा","यान में बैठें","Fly the spaceship"],["अंतराळयान","अंतरिक्ष यान","Fighter spaceship"],["विमानात बसा","विमान में बैठें","Fly Sato-92"],["उतरा","उतरें","Get off"],["बसा","बैठें",""],["घंटा वाजवा","घंटी बजाएँ","Ring the bell"],["चहा घ्या","चाय लें","Have a tea"],["गरम चहा!","गरम चाय!","Hot tea!"],["गावाची हद्द","गाँव की सीमा","The edge"],["धावपट्टी","हवाई पट्टी","Airstrip"],["चहा · वडापाव","चाय · समोसा","Tea and snacks"],["फिरायला चला · Start walking","घूमने चलें · Start walking","Start walking"],["दूध","दूध","Milk"],["डबा","टिफ़िन","Tiffin"],["फुलांचे हार","फूलों की माला","Garlands"],["टपाल","डाक","Post"],["गूळ","गुड़","Jaggery"],["औषध","दवा","Medicine"],["शाब्बास! Delivered","शाबाश! Delivered","Delivered"],["उड्डाण! Airborne","उड़ान! Airborne","Airborne"]],ue={mr:null,hi:["किराना दुकान","सैलून","कृषि सेवा केंद्र","मोबाइल सेंटर","जनरल स्टोर","दर्ज़ी की दुकान","साइकिल मरम्मत"],en:["General store","Barber","Farm supplies","Mobile centre","Bakery","Tailor","Cycle repairs"]},he={mr:[["राम राम! कसं काय?","Ram Ram! How are you?"],["या, बसा. चहा घेणार का?","Come, sit. Will you have tea?"],["शेतात कामं सुरू झाली बघा.","Work has begun in the fields, look."],["धावपट्टीवर पिवळं विमान उभं आहे!","There is a yellow plane standing on the airstrip!"],["कधी आलात गावाला?","When did you arrive here?"],["जेवायला थांबा, भाकरी आणि पिठलं आहे.","Stay for a meal, there is bhakri and pithla."],["एसटी आत्ता येईलच बघा.","The ST bus will be here any minute."],["यंदा पाऊस चांगला झाला.","The rains were good this year."]],hi:[["राम राम! कैसे हैं आप?","Ram Ram! How are you?"],["आइए, बैठिए. चाय लेंगे?","Come, sit. Will you have tea?"],["खेतों में काम शुरू हो गया है.","Work has begun in the fields."],["हवाई पट्टी पर पीला विमान खड़ा है!","There is a yellow plane standing on the airstrip!"],["आप कब आए?","When did you arrive here?"],["खाना खाकर जाइए, दाल-रोटी बनी है.","Stay for a meal, there is dal and roti."],["बस अभी आती ही होगी.","The bus will be here any minute."],["इस साल बारिश अच्छी हुई.","The rains were good this year."]],en:[["Hello! How are you?",""],["Come, sit. Will you have tea?",""],["There is a yellow plane standing on the airstrip!",""],["When did you arrive here?",""],["The bus will be here any minute.",""],["The rains were good this year.",""]]},me={mr:[["आमच्या शाळेत चला ना!","Come and see our school!"],["दादा, विमानात बसायचं आहे!","I want to sit in the plane!"]],hi:[["हमारे स्कूल चलिए ना!","Come and see our school!"],["भैया, मुझे विमान में बैठना है!","I want to sit in the plane!"]],en:[["Come and see our school!",""],["I want to sit in the plane!",""]]},M=window.PLACE={custom:!1,name:"Sulambi",mid:[40,60],detail:520,tree:[50,66],scrubH:33,rim:5,gate:[29,-186],bell:[33,73],sun:[209,-44],stripSign:`सुळंबी धावपट्टी
 SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचायत सुळंबी",name:"ग्रामपंचायत",en:"Grampanchayat"},ram:{at:[33.7,-73,0],sign:"॥ श्री रामलिंग मंदिर ॥",name:"रामलिंग मंदिर",en:"Ramling Mandir"},han:[{id:"han",at:[56,-54,-1.62],sign:"हनुमान मंदिर",name:"हनुमान मंदिर",en:"Hanuman Mandir"}],school:{at:[61.4,-112,-.09],sign:"विद्या मंदिर, सुळंबी",name:"विद्या मंदिर",en:"Village school"},hall:{at:[594,-162.5,1.79],sign:"जय भवानी मंगल कार्यालय",name:"मंगल कार्यालय",en:"Jay Bhawani hall"},bus:{near:[28,-193],sign:"सुळंबी बस थांबा",name:"बस थांबा · SH116",en:"Bus stop, SH116"},tank:[209,44]},t:e=>e};let $;window.placeReady=new Promise(e=>$=e);const _=["name","local","kind","state","cc"],V=e=>[e.lat.toFixed(4),e.lon.toFixed(4),..._.map(t=>encodeURIComponent(e[t]||""))].join("~");function pe(e){const t=e.split("~"),n=+t[0],i=+t[1];if(!(Math.abs(n)<=80&&Math.abs(i)<=180)||t.length<3)return null;const s={lat:n,lon:i};try{_.forEach((l,u)=>s[l]=decodeURIComponent(t[u+2]||"").slice(0,60))}catch{return null}return s.name||="This place",s}const N=e=>{try{return e&&(localStorage.villageRecent=JSON.stringify(e)),JSON.parse(localStorage.villageRecent||"[]")}catch{return[]}};let q=0;const ge="https://nominatim.openstreetmap.org/";async function D(e){const t=q+1100-Date.now();return q=Math.max(Date.now(),q+1100),t>0&&await new Promise(n=>setTimeout(n,t)),H.get(ge+e+"&format=jsonv2&addressdetails=1&namedetails=1&accept-language=en",{ms:12e3})}const X=/^(city|town|village|hamlet|suburb|neighbourhood|quarter|borough|municipality|city_district|isolated_dwelling)$/;function J(e){const t=e.address||{},n=e.namedetails||{},i=X.test(e.addresstype||""),s=(t.country_code||"").toLowerCase(),l=t.state||t.state_district||"",u=i?e.addresstype:t.village?"village":t.hamlet?"hamlet":t.suburb||t.city?"suburb":t.town?"town":"village",c=i&&e.name||t.village||t.hamlet||t.town||t.suburb||t.city||t.municipality||t.county||e.name||(e.display_name||"This place").split(",")[0],m=i||e.name==c,h=r=>/[\u0900-\u097f]/.test(r||"")?r:"",g=/maharashtra/i.test(l),f=m?g&&n["name:mr"]||n["name:hi"]||h(n.name):"";return{lat:+e.lat,lon:+e.lon,name:c,local:f||"",kind:u,state:l,cc:s,full:e.display_name||c,title:e.name||c}}async function fe(e){const t=/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/.exec(decodeURIComponent(e.replace(/%(?![0-9a-f]{2})/gi,"")));if(t&&Math.abs(t[1])<80&&Math.abs(t[2])<=180)return[await K(+t[1],+t[2])];try{let n=await D("search?limit=6&countrycodes=in&q="+encodeURIComponent(e));return n.length||(n=await D("search?limit=6&q="+encodeURIComponent(e))),n.map(J)}catch{return(await H.get("https://photon.komoot.io/api/?limit=6&lang=en&q="+encodeURIComponent(e),{ms:12e3})).features.map(s=>{const l=s.properties,u=X.test(l.osm_value)?l.osm_value:"village";return{lat:s.geometry.coordinates[1],lon:s.geometry.coordinates[0],name:l.name||l.city||e,local:"",kind:u,state:l.state||"",cc:(l.countrycode||"").toLowerCase(),full:[l.name,l.county,l.state,l.country].filter(Boolean).join(", "),title:l.name||e}})}}async function K(e,t){try{const n=await D(`reverse?zoom=14&lat=${e}&lon=${t}`);if(n.error)throw 0;return{...J(n),lat:e,lon:t}}catch{return{lat:e,lon:t,name:"This place",local:"",kind:"village",state:"",cc:e>6&&e<36&&t>68&&t<98?"in":"",full:`${e.toFixed(4)}, ${t.toFixed(4)}`}}}const o={lat:21.5,lon:79,z:5},S=a("#pickmap"),E=new Map;let x="find",d=null;const z=(e,t,n)=>{const i=256*2**n,s=e*Math.PI/180;return[(t+180)/360*i,(1-Math.asinh(Math.tan(s))/Math.PI)/2*i]},O=(e,t,n)=>{const i=256*2**n;return[Math.atan(Math.sinh(Math.PI*(1-2*t/i)))*180/Math.PI,e/i*360-180]},T=()=>{const e=a("#menu").getBoundingClientRect();return innerWidth>900?[(e.right+innerWidth)/2,innerHeight/2]:[innerWidth/2,Math.max(90,e.top/2)]};function p(){if(!w.matches(".picking,.building"))return;const[e,t]=T(),n=o.z,[i,s]=z(o.lat,o.lon,n),l=2**n,u=new Set;for(let h=Math.floor((i-e)/256);h<=Math.floor((i-e+innerWidth)/256);h++)for(let g=Math.max(0,Math.floor((s-t)/256));g<=Math.min(l-1,Math.floor((s-t+innerHeight)/256));g++){const f=n+"/"+h+"/"+g;u.add(f);let r=E.get(f);r||(r=new Image,r.alt="",r.src=`https://tile.openstreetmap.org/${n}/${(h%l+l)%l}/${g}.png`,r.onerror=()=>r.style.visibility="hidden",E.set(f,r),a("#tiles").append(r)),r.style.transform=`translate(${Math.round(h*256-i+e)}px,${Math.round(g*256-s+t)}px)`}for(const[h,g]of E)u.has(h)||(g.remove(),E.delete(h));const c=x=="check",m=1e3/(156543.034*Math.cos(o.lat*Math.PI/180)/2**n);for(const h of[a("#ring"),a("#pin")])h.hidden=!c,h.style.left=e+"px",h.style.top=t+"px";a("#ring").style.width=a("#ring").style.height=2*m+"px"}function L(e,t=T()){if(e=Math.min(18,Math.max(3,e)),e==o.z)return;const n=x=="check"?T():t,i=T(),[s,l]=z(o.lat,o.lon,o.z),u=2**(e-o.z),c=(s+n[0]-i[0])*u-n[0]+i[0],m=(l+n[1]-i[1])*u-n[1]+i[1];[o.lat,o.lon]=O(c,m,e),o.z=e,p()}const Z=()=>innerWidth>900&&innerHeight>700?15:14,b=new Map;let F=0,C=0,R=0;S.addEventListener("pointerdown",e=>{e.target.closest("button,a")||(S.setPointerCapture(e.pointerId),b.set(e.pointerId,[e.clientX,e.clientY]),F=b.size>1?99:0,C=0)}),S.addEventListener("pointermove",e=>{const t=b.get(e.pointerId);if(!t)return;const n=e.clientX-t[0],i=e.clientY-t[1];if(b.set(e.pointerId,[e.clientX,e.clientY]),b.size>1){const[u,c]=[...b.values()],m=Math.hypot(u[0]-c[0],u[1]-c[1]);C||=m,m/C>1.45?(C=m,L(o.z+1)):m/C<.7&&(C=m,L(o.z-1));return}if(F+=Math.abs(n)+Math.abs(i),F<5)return;const[s,l]=z(o.lat,o.lon,o.z);[o.lat,o.lon]=O(s-n,l-i,o.z),o.lat=Math.max(-78,Math.min(78,o.lat)),p()});let A;const Q=e=>{if(!(!b.delete(e.pointerId)||b.size))if(F<5&&e.type=="pointerup"){const[t,n]=T(),[i,s]=z(o.lat,o.lon,o.z),l=O(i+e.clientX-t,s+e.clientY-n,o.z);x=="find"?o.z<9?([o.lat,o.lon]=l,o.z+=3,p()):P({lat:l[0],lon:l[1]}):([o.lat,o.lon]=l,p(),ee())}else x=="check"&&ee()};S.addEventListener("pointerup",Q),S.addEventListener("pointercancel",Q),S.addEventListener("wheel",e=>{e.preventDefault(),R+=e.deltaY,Math.abs(R)>60&&(L(o.z+(R<0?1:-1),[e.clientX,e.clientY]),R=0)},{passive:!1});const[ye,we]=document.querySelectorAll("#zoom button");ye.onclick=()=>L(o.z+1),we.onclick=()=>L(o.z-1),addEventListener("resize",p);function ee(){clearTimeout(A),d.lat=o.lat,d.lon=o.lon,a("#pgmap").href=G(d),Math.hypot(d.lat-d.named[0],d.lon-d.named[1])>.008&&(A=setTimeout(j,1200))}async function j(){const e=d;a("#pwhere").textContent="Looking up the name…";const t=await K(e.lat,e.lon);d==e&&(Object.assign(e,t,{lat:e.lat,lon:e.lon,named:[t.lat,t.lon]}),te())}const G=e=>`https://www.google.com/maps/@?api=1&map_action=map&center=${e.lat.toFixed(5)}%2C${e.lon.toFixed(5)}&zoom=17&basemap=satellite`,te=()=>{a("#pgmap").href=G(d),a("#pname").textContent=d.name,a("#pwhere").textContent=d.full||""};function P(e){d={...e,named:[e.lat,e.lon]},x=a("#pick").dataset.step="check",k(""),o.lat=e.lat,o.lon=e.lon,o.z=Z(),e.name?te():(a("#pname").textContent="Your place",d.kind="village",d.name="",j()),p(),requestAnimationFrame(p)}const k=e=>a("#pmsg").textContent=e,be=(e,t)=>{const n=document.createElement("button"),i=document.createElement("small");return n.type="button",n.className="row",n.textContent=e.title||e.name,i.textContent=e.full||[e.state,(e.cc||"").toUpperCase()].filter(Boolean).join(", "),n.append(i),n.onclick=()=>t(e),n};a("#pform").onsubmit=async e=>{e.preventDefault();const t=a("#pq").value.trim();if(!t){a("#pq").focus();return}a("#found").replaceChildren(),k("Searching…");try{const n=await fe(t);k(n.length?"":"No place found. Try the taluka or district too, for example “Sulambi, Kolhapur”, or tap the map."),n.length==1?P(n[0]):a("#found").replaceChildren(...n.map(i=>be(i,P)))}catch{k("The search did not answer. Check your internet connection, or find the place on the map and tap it.")}p()},a("#pgps").onclick=()=>{if(!navigator.geolocation)return k("This browser cannot share your location. Please type the place instead.");k("Waiting for your location…"),a("#pgps").disabled=!0,navigator.geolocation.getCurrentPosition(e=>{a("#pgps").disabled=!1,P({lat:+e.coords.latitude.toFixed(3),lon:+e.coords.longitude.toFixed(3)})},e=>{a("#pgps").disabled=!1,k(e.code==1?"Location is blocked for this page. Allow it in the browser's site settings, or type the place instead.":"Your location could not be found. Please type the place instead.")},{enableHighAccuracy:!1,timeout:15e3,maximumAge:3e5})},a("#pback").onclick=()=>{x=a("#pick").dataset.step="find",d=null,clearTimeout(A),k(""),p()},a("#pgo").onclick=async()=>{clearTimeout(A),a("#pgo").disabled=!0;const e=d;(!e.name||Math.hypot(e.lat-e.named[0],e.lon-e.named[1])>.008)&&await j(),a("#pgo").disabled=!1,d==e&&Me({...e,lat:+e.lat.toFixed(4),lon:+e.lon.toFixed(4)})},a("#psul").onclick=()=>se(!0);const ne=()=>{history.replaceState(null,"",location.pathname+location.search),location.reload()};a("#gochange").onclick=a("#failback").onclick=ne,a("#failtry").onclick=()=>location.reload();const ke=document.querySelectorAll(".sheet"),Y=()=>{ke.forEach(e=>e.hidden=!0),B&&(B=!1,a("#bpause").click())};let B=!1;function ve(e){const t=a(e),n=!t.hidden;Y(),!n&&(document.exitPointerLock?.(),a("#places").hidden=!0,a("#paused").hidden&&(B=!0,a("#bpause").click(),a("#paused").hidden=!0),t.hidden=!1,t.querySelector("button").focus({preventScroll:!0}))}const Te=e=>{const t=window.sim,n=t.mode=="walk"?t.W:t.P.pos,i=Math.hypot(e.x-n.x,e.z-n.z);return i<6?"right here":Math.round(i/5)*5+" m away"};a("#bleave").onclick=()=>ve("#leave"),document.querySelectorAll(".sheet .shut").forEach(e=>e.onclick=Y),a("#leaveyes").onclick=()=>ne(),addEventListener("keydown",e=>{e.code=="Escape"&&Y()});const v=a("#full"),U=document.documentElement,ae=U.requestFullscreen||U.webkitRequestFullscreen,oe=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);v.hidden=!ae||document.fullscreenEnabled===!1&&!document.webkitFullscreenEnabled,v.onclick=async()=>{try{oe()?await(document.exitFullscreen||document.webkitExitFullscreen).call(document):await ae.call(U,{navigationUI:"hide"})}catch{window.sim?.toast("Full screen is blocked here","Open the game file directly in your browser, then try again.")}v.blur()};for(const e of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(e,()=>{const t=oe();w.classList.toggle("full",t),v.querySelector("span").textContent=t?"Exit full screen":"Full screen",v.setAttribute("aria-label",v.querySelector("span").textContent),v.title=v.querySelector("span").textContent});const W=a("#bar2"),I=e=>{W.classList.toggle("open",e),a("#bmore").setAttribute("aria-expanded",e),e&&document.exitPointerLock?.()};a("#bmore").onclick=()=>I(!W.classList.contains("open")),W.addEventListener("click",e=>{const t=e.target.closest("button");t&&!/^(bmore|bview|btime|bsnd|bmic)$/.test(t.id)&&I(!1)}),a("#view").addEventListener("pointerdown",()=>I(!1)),addEventListener("keydown",e=>{e.code=="Escape"&&I(!1),e.code=="Tab"&&window.sim&&sim.mode!="menu"&&!document.querySelector("#group:not([hidden])")&&!e.target.closest?.("input,select,textarea")&&(e.preventDefault(),I(!W.classList.contains("open")))});for(const[e,t]of[["#updo","jump"],["#dndo","down"]]){const n=a(e);n.onpointerdown=i=>{i.preventDefault(),window.sim.wkeys.add(t)},n.onpointerup=n.onpointercancel=n.onpointerleave=()=>window.sim.wkeys.delete(t)}setInterval(()=>{const e=window.sim;e?.ready&&(w.classList.toggle("saucer",e.mode=="walk"&&e.ride.ufo.on),w.classList.toggle("plane",e.mode=="fly"))},200);const xe=async(e,t)=>{a("#load").textContent=e,a("#bar i").style.width=t*100+"%",await new Promise(n=>setTimeout(n,16))},ie=e=>{try{history.replaceState(null,"",e)}catch{}},le=e=>{w.classList.remove("picking"),w.classList.toggle("building",e)};function re(e){w.classList.add("building"),a("#loading").hidden=!0,a("#fail").hidden=!1,a("#failsay").textContent=e}M.onready=()=>w.classList.remove("building"),M.fail=re;function se(e){e&&ie("#sulambi"),le(!1),$()}async function Me(e){e.lang=e.cc=="in"?/maharashtra|^goa$/i.test(e.state)?"mr":"hi":"en";const t={mr:0,hi:1,en:2}[e.lang],n=e.local||e.name,i=a("#menu>h1");location.hash.startsWith("#join-")||ie("#at-"+V(e)),document.title="Kshetra-Quest: "+e.name,i.textContent=n,i.lang=e.local?e.lang:"en",i.classList.toggle("long",n.length>8);const s=document.createElement("small");s.lang="en",s.textContent="Walk through "+e.name,i.append(s),a("#view").setAttribute("aria-label","3D view of "+e.name),x="check",o.lat=e.lat,o.lon=e.lon,o.z=Z(),le(!0),p(),requestAnimationFrame(p);let l;try{l=await H.build(e,xe)}catch(r){return console.error(r),re(r.message||"This place could not be built.")}const u=new Map(de.filter(r=>r[t]).map(r=>[r[0],r[t]])),c=(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l.lm),m=r=>[r.at[0],-r.at[1]],h=c.ram||c.han[0];u.set("सुळंबीत स्वागत!",e.lang=="mr"?n+" मध्ये स्वागत!":e.lang=="hi"?n+" में आपका स्वागत है!":"Welcome to "+n+"!").set("शाब्बास! Landed at Sulambi",["शाब्बास! ","शाबाश! ",""][t]+"Landed at "+e.name).set("This is the edge of the 1 km circle around the Grampanchayat.","This is the edge of the 1 km circle around the centre.").set("Hot tea in hand. Sit on the bench and watch SH116 go by.","Hot tea in hand. Sit on the bench and watch the road go by.").set("Villagers carried you to the Grampanchayat. You are well again.","Villagers carried you back to the centre. You are well again."),Object.assign(M,(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l),{name:e.name,link:V(e),face:Object.fromEntries([...["gp","ram","school","hall"].filter(r=>c[r]).map(r=>[r,c[r].at[2]]),...[...c.han,...c.shrine,...c.spots].map(r=>[r.id,r.at[2]])]),mid:[0,0],bell:h?m(h):[9e4,9e4],sun:c.tank?[c.tank[0],-c.tank[1]]:l.ridge[1],stripSign:e.lang=="en"?`AIRSTRIP
@@ -177,7 +177,7 @@ SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचा�
 AIRSTRIP`,t:r=>u.get(r)??r,lines:he[e.lang],kids:me[e.lang],shops:ue[e.lang]}),e.lang=="mr"&&(M.stripSign=n+` धावपट्टी
 AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.textContent=`Search the houses for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship. Everything within 1 km of the point you chose is open.`,a("#about").textContent=l.notes.join(" ")+" ";const f=document.createElement("a");f.href=G(e),f.target="_blank",f.rel="noopener",f.textContent="Compare in Google Maps",a("#about").append(f),a("#menu>footer").textContent="Roads, water, places and mapped houses: © OpenStreetMap contributors"+(l.source=="tiles"?", OpenMapTiles, OpenFreeMap":"")+(l.real?". House outlines: Google Open Buildings (CC BY 4.0) and Microsoft, joined by VIDA (ODbL). Some place names: Overture Maps Foundation":"")+". Terrain: Mapzen terrain tiles (SRTM and others). House heights and fronts, fields, trees, people, the airstrip and anything marked “estimated” are made up.",N([{...e,full:e.full},...N().filter(r=>r.name!=e.name||Math.hypot(r.lat-e.lat,r.lon-e.lon)>.02)].slice(0,4)),$()}const Se=location.hash,ce=/^#(?:at-|join-[a-z0-9]{8}@)(.+)$/i.exec(Se),Le=ce&&pe(ce[1]);se();const y=a("#gsel");try{y.value=localStorage.sulambiGraphics||""}catch{}y.onchange=()=>{try{localStorage.sulambiGraphics=y.value}catch{}const e=window.sim;e&&(e.hd.fixed=y.value===""?void 0:+y.value,e.setQuality(y.value===""?2:+y.value))};const Ce=M.onready;M.onready=()=>{Ce(),y.value!==""&&setTimeout(y.onchange,50)}})();
 </script>
-<script src="game.js"></script>
+<script src="game.js?v=1.1"></script>
 <style>
 #brec::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#ff4b3a;vertical-align:-1px}
 #bar2 #brec[aria-pressed=true]{background:#b3261e;color:#fff;font-variant-numeric:tabular-nums}
@@ -209,7 +209,7 @@ AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.t
 #group .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#group .row button{flex:1 1 auto}#group .main{background:var(--ink);color:var(--sun)}
 #grelay{margin:10px 0 0;font-weight:600}#grelay p{font-weight:500;font-size:14px;margin:4px 0 8px}#group textarea{width:100%;border:0;border-radius:10px;padding:8px 12px;font:500 13px/1.35 ui-monospace,monospace;background:#fff3c4;color:var(--ink);-webkit-user-select:text;user-select:text}
 #gnet{font-size:14px;margin-top:-6px!important}
-#gcode{text-transform:uppercase;letter-spacing:.08em}#gshow{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:.08em;margin:2px 0 6px;-webkit-user-select:text;user-select:text}
+#gcode{text-transform:uppercase;letter-spacing:.08em}#gfile{margin-bottom:8px}#gfile button{width:100%}#gshow{font-size:17px;line-height:1.3;font-weight:700;overflow-wrap:anywhere;background:#fff3c4;border-radius:10px;padding:8px 12px;margin:2px 0 10px;-webkit-user-select:text;user-select:text}
 #glist{list-style:none;margin:0;padding:0}#glist li{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}#glist li small{font-weight:500;font-size:14px;margin-right:auto}#glist button{padding:4px 12px;font-size:14px}
 #gsay{min-height:22px;font-weight:600;color:#7c2510}
 .making #group,.making #chat,.making #pals{display:none}
@@ -219,24 +219,25 @@ AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.t
 <div id="chat" hidden><input maxlength="200" aria-label="Message to your friends" placeholder="Write a message, then Enter" autocomplete="off" hidden></div>
 <div id="group" role="dialog" aria-label="Play with friends" hidden>
   <div id="gout">
-    <h2>Play with friends</h2>
-    <p>Up to 8 people can walk the village together and talk. Start a group and send your friends the code, or type the code you were given.</p>
+    <h2 id="gtitle">Play with friends</h2>
+    <p>Up to 8 people can play together and talk. You send one link, once. After that everybody only presses Play with my friends.</p>
     <label>Your name<input id="gname" maxlength="16" autocomplete="off"></label>
     <label>Your look<select id="glook"><option value="0">Farmer in a pheta</option><option value="1">Blue shirt</option><option value="2">Yellow shirt</option><option value="3">Red shirt and topi</option><option value="4">Pink sari</option><option value="5">Green sari</option></select></label>
-    <label>Friend's code<input id="gcode" maxlength="9" autocomplete="off" spellcheck="false"></label>
+    <div id="gfile"><label>Friend's code<input id="gcode" maxlength="9" autocomplete="off" spellcheck="false"></label><button id="gjoin">Join with a code</button></div>
     <details id="grelay"><summary>Friends cannot connect? Add your own relay</summary>
       <p>A relay carries the game when a network blocks direct connections. A shared free one is built in. If it is busy, make a free account at dashboard.metered.ca, add a credential, press "Show ICE Servers Array", and paste that here. One of you having it is usually enough.</p>
       <textarea id="gturn" rows="3" spellcheck="false" aria-label="Your relay settings"></textarea></details>
     <div id="gsay" role="status"></div>
-    <div class="row"><button id="gjoin" hidden class="main">Join with this code</button><button id="gnew" class="main">Start a new group</button><button class="gclose">Close</button></div>
+    <div class="row"><button id="gnew" class="main">Make our link</button><button class="gclose">Close</button></div>
   </div>
   <div id="gin" hidden>
-    <h2>Your group</h2>
+    <h2>Your friends group</h2>
+    <p id="gonce"></p>
     <div id="gshow"></div>
     <p id="gstate" role="status"></p>
     <p id="gnet" role="status"></p>
     <ul id="glist"></ul>
-    <div class="row"><button id="gcopy" class="main">Copy invite</button><button id="gmic">Turn microphone on</button><button id="gleave">Leave group</button><button class="gclose">Back to the game</button></div>
+    <div class="row"><button id="gcopy" class="main">Copy link</button><button id="gmic">Turn microphone on</button><button id="gleave">Play alone</button><button id="gfresh">New group</button><button class="gclose">Back to the game</button></div>
   </div>
 </div>
 <!-- trystero 0.27.0, MIT, github.com/dmotz/trystero -->
@@ -306,8 +307,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   /* ---------- One skeleton, posed by hand ---------- */
   const v1 = new V, v2 = new V, v3 = new V, v4 = new V, q1 = new Q, q2 = new Q, q3 = new Q, UP = new V(0, 1, 0), XA = new V(1, 0, 0), M1 = new Mat4, M2 = new Mat4;
   class Skin extends K.Mesh {
-    constructor(g, n) {
-      super(g, mat); this.isSkinnedMesh = true; this.type = "SkinnedMesh"; this.bindMode = "attached"; this.bindMatrix = new Mat4; this.bindMatrixInverse = new Mat4;
+    constructor(g, n, m = mat) {
+      super(g, m); this.isSkinnedMesh = true; this.type = "SkinnedMesh"; this.bindMode = "attached"; this.bindMatrix = new Mat4; this.bindMatrixInverse = new Mat4;
       const t = new Float32Array(16 * 16 * 4); this.skeleton = { boneMatrices: t, boneTexture: new Tex(t, 16, 16, 1023, 1015), update() { this.boneTexture.needsUpdate = true; }, computeBoneTexture() {}, dispose() {} };
       this.frustumCulled = false; this.castShadow = this.receiveShadow = true; this.visible = false;
     }
@@ -451,17 +452,93 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function setLook(i) { i = clamp(i | 0, 0, D.chars.length - 1); me.look = i; store("kqLook", i); const g = $("#glook"); if (g && +g.value != i) g.value = i; document.querySelectorAll("#looks button").forEach((b, k) => b.setAttribute("aria-pressed", k == i)); { const r = $("#looks"), b = r?.children[i]; if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - r.clientWidth / 2 + 31; } if ($("#whon")) $("#whon").textContent = KQ.looks[i].label; window.pals?.hello?.(); }
   function crouch(on = !X.crouch) { if (sim.mode != "walk" || X.dead || sim.ride.cur || sim.ride.ufo.on || sim.ride.pillion.on) on = false; X.crouch = on; }
 
-  /* the gun seen through my own eyes */
-  function hands(c, dir, side, up, kick) {
-    const g = me.gun, G = GUNS[g]; if (shown && shown.gi != g) { shown.visible = false; shown = null; }
-    if (!G) return; shown ||= view[g] ||= Object.assign(gunMesh(g), { gi: g, castShadow: false, frustumCulled: false }); shown.scale.setScalar(G.long ? .68 : .8); if (!shown.parent) sim.scene.add(shown);
-    const bob = Math.sin(X.gait) * .006 * X.sw; shown.visible = true;
-    shown.position.copy(c).addScaledVector(dir, (G.hand ? .42 : G.long ? .4 : .46) - kick * .07).addScaledVector(side, (G.long ? .17 : .15) + bob).addScaledVector(up, (G.long ? -.24 : -.19) - Math.abs(bob));
-    shown.quaternion.setFromRotationMatrix(M1.makeBasis(v1.copy(dir), v2.copy(up), v3.copy(side))); if (kick) shown.rotateZ(kick * .07);
+  /* ---------- My own two arms, and the gun in them, seen through my eyes ----------
+     Everything here is worked out in the eye's own space (x right, y up, -z forward). Arms and gun are then drawn smaller and nearer
+     by the same factor, which looks exactly the same and keeps them out of walls. */
+  const AD = window.KQ_ARMS, { Img } = kit.kq; let arms = null, gunUp = 0;
+  const load = src => new Promise(ok => { const i = new Image; i.onload = () => { const t = new Img(i); t.colorSpace = "srgb"; t.needsUpdate = true; ok(t); }; i.onerror = () => ok(null); i.src = "data:image/jpeg;base64," + src; });
+  const spin = (x, y) => { const z = new V().crossVectors(x, y); return new Q().setFromRotationMatrix(new Mat4().makeBasis(x, y, z)); };
+  class Arms {
+    constructor(bin, skin) {
+      const n = AD.v, at = k => AD.n.indexOf(k), P = new Uint16Array(bin, 0, n * 3), U = new Uint16Array(bin, n * 6, n * 2), I = new Uint16Array(bin, n * 10, AD.i); let o = n * 10 + AD.i * 2;
+      const N = new Int8Array(bin, o, n * 3), J = new Uint8Array(bin, o += n * 3, n * 4), W = new Uint8Array(bin, o + n * 4, n * 4), g = new Geo;
+      g.setAttribute("position", new Attr(Float32Array.from(P, (v, i) => AD.lo[i % 3] + v / 65535 * AD.s[i % 3]), 3)); g.setAttribute("normal", new Attr(Float32Array.from(N, v => v / 127), 3)); g.setAttribute("uv", new Attr(Float32Array.from(U, v => v / 65535), 2));
+      g.setAttribute("skinIndex", new Attr(new Uint8Array(J), 4)); g.setAttribute("skinWeight", new Attr(new Uint8Array(W), 4, true)); g.setIndex(new Attr(new Uint16Array(I), 1));
+      this.mat = new K.Mat({ map: skin, roughness: .62, envMapIntensity: .7 }); this.mesh = new Skin(g, AD.n.length, this.mat); this.mesh.castShadow = false; this.mesh.fp = true; sim.scene.add(this.mesh);
+      this.h = AD.h.map(v => new V(...v)); this.t = AD.t.map(v => new V(...v)); this.wq = this.h.map(() => new Q); this.wp = this.h.map(v => v.clone());
+      const h = this.h, dir = (a, b) => b.clone().sub(a).normalize();
+      this.arm = ["R", "L"].map(s => {
+        const up = at("upper_arm." + s), lo = at("forearm." + s), w = at("hand." + s), F = dir(h[w], h[at("f_middle.01." + s)]), T = dir(h[at("f_pinky.01." + s)], h[at("f_index.01." + s)]); T.addScaledVector(F, -T.dot(F)).normalize();
+        const bend = dir(h[at("f_middle.03." + s)], this.t[at("f_middle.03." + s)]), x = s == "R" ? 1 : -1, d1 = dir(h[up], h[lo]), d2 = dir(h[lo], h[w]), nn = new V().crossVectors(d1, d2).normalize();
+        const fingers = ["index", "middle", "ring", "pinky"].map(f => { const p = at("palm_" + f + "." + s), b = [1, 2, 3].map(i => at(`f_${f}.0${i}.${s}`)); return { p, b, ax: new V().crossVectors(dir(h[p], h[b[0]]), dir(h[b[2]], this.t[b[2]])).normalize() }; });
+        const tb = [1, 2, 3].map(i => at(`thumb.0${i}.${s}`)), side = Math.sign(new V().crossVectors(F, T).dot(bend));
+        return { s, x, up, lo, w, l1: h[up].distanceTo(h[lo]), l2: h[lo].distanceTo(h[w]), b1: spin(d1, new V().crossVectors(nn, d1)).invert(), b2: spin(d2, new V().crossVectors(nn, d2)).invert(), bh: spin(F, T).invert(), side, N: new V().crossVectors(F, T).multiplyScalar(side), F, T, fingers, tb,
+          more: [at("clavicle." + s), at("deltoid." + s)], root: at(`hand.${s}.control`), now: { at: new V(x * .3, -.95, -.1), f: new V(0, 0, -1), t: new V(0, 1, 0), c: [.5, .5, .5, .5, .3], pole: new V(x, -1, .2) } };
+      });
+    }
+    /* one arm: the palm comes to o.at, with fingers and thumb side in the directions o.f and o.t */
+    put(A, o) {
+      const { wq, wp, h } = this, f = o.f.clone().normalize(), t = o.t.clone().addScaledVector(f, -o.t.dot(f)).normalize(), hq = spin(f, t).multiply(A.bh), N = new V().crossVectors(f, t).multiplyScalar(A.side);
+      const W = o.at.clone().addScaledVector(f, -.085).addScaledVector(N, -.032), S = new V(A.x * .2, -.34, .04), d = W.clone().sub(S); let l = d.length(); const reach = (A.l1 + A.l2) * .96;
+      if (l > reach) { S.addScaledVector(d, 1 - reach / l); S.y -= .04; d.copy(W).sub(S); l = Math.min(d.length(), A.l1 + A.l2 - .003); } d.normalize();
+      const co = clamp((A.l1 * A.l1 + l * l - A.l2 * A.l2) / (2 * A.l1 * l), -1, 1), sd = o.pole.clone().addScaledVector(d, -o.pole.dot(d)).normalize(), E = S.clone().addScaledVector(d, A.l1 * co).addScaledVector(sd, A.l1 * Math.sqrt(1 - co * co));
+      const d1 = E.clone().sub(S).normalize(), d2 = W.clone().sub(E).normalize(), nn = new V().crossVectors(d1, d2).normalize(), set = (i, q, p) => { wq[i].copy(q); wp[i].copy(p); };
+      set(A.up, spin(d1, new V().crossVectors(nn, d1)).multiply(A.b1), S);
+      const fq = spin(d2, new V().crossVectors(nn, d2)).multiply(A.b2), r = hq.clone().multiply(fq.clone().invert()), k = r.x * d2.x + r.y * d2.y + r.z * d2.z, tw = new Q(d2.x * k, d2.y * k, d2.z * k, r.w).normalize(); if (tw.w < 0) tw.set(-tw.x, -tw.y, -tw.z, -tw.w);
+      set(A.lo, new Q().slerp(tw, .55).multiply(fq), E); set(A.w, hq, W); set(A.root, hq, W);
+      for (const i of A.more) { wq[i].copy(wq[A.up]); wp[i].copy(h[i]).sub(h[A.up]).applyQuaternion(wq[i]).add(S); }
+      const hang = (i, p, ax, a) => { wp[i].copy(h[i]).sub(h[p]).applyQuaternion(wq[p]).add(wp[p]); wq[i].copy(wq[p]); if (a) wq[i].multiply(q1.setFromAxisAngle(ax, a)); };
+      A.fingers.forEach((F, j) => { hang(F.p, A.w); let p = F.p; F.b.forEach((b, n) => { hang(b, p, F.ax, o.c[j] * [1, 1.15, .75][n]); p = b; }); });
+      { let p = A.w; A.tb.forEach((b, n) => { hang(b, p, n ? v1.copy(A.T).multiplyScalar(-A.side) : A.F, n ? o.c[4] * .8 : -A.side * o.c[4] * .5); p = b; }); }
+    }
+    write() { const t = this.mesh.skeleton.boneMatrices; for (let i = 0; i < this.h.length; i++) { v1.copy(this.h[i]).applyQuaternion(this.wq[i]); M1.makeRotationFromQuaternion(this.wq[i]).setPosition(v2.copy(this.wp[i]).sub(v1)).toArray(t, i * 16); } }
   }
-  const unhand = () => { if (shown) shown.visible = false; };
+  ready.then(async () => {
+    try {
+      const b = Uint8Array.from(atob(AD.bin), c => c.charCodeAt(0)); AD.bin = ""; const [bin, skin] = await Promise.all([new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(), load(AD.skin)]); AD.skin = ""; arms = new Arms(bin, skin);
+    } catch (e) { console.warn("arms", e); }
+  });
+  const O = (x, y, z) => new V(x, y, z), FIST = [1.15, 1.2, 1.2, 1.2, .9];
+  const DOWN = s => ({ at: O(s * .34, -.98, -.06), f: O(0, -.4, -1), t: O(-s * .3, 1, 0), c: [.5, .5, .5, .5, .3], pole: O(s, -.6, .6) });
+  const tone = () => (window.KQ_TONE || {})[looks[me.look]] || "#a06b3f";
+  let handT = 0;
+  /* g < 0: empty hands. They show only while running. */
+  function hands(c, dir, side, up, kick, cam) {
+    const g = me.gun, G = GUNS[g], n = performance.now() / 1000, dt = clamp(KQ.fixed ?? n - handT, 0, .1); handT = n;
+    if (shown && shown.gi != g) { shown.visible = false; shown = null; gunUp = 0; }
+    const fast = clamp((Math.hypot(X.vx, X.vz) - 3) / 1.6, 0, 1) * (X.gnd ? 1 : .6), s = Math.sin(X.gait), sw = X.sw || 0, k = G?.long ? .68 : .8, want = [];
+    const B = M2.makeBasis(side, up, v1.copy(dir).negate()); gq.setFromRotationMatrix(B);
+    if (G) {
+      shown ||= view[g] ||= Object.assign(gunMesh(g), { gi: g, castShadow: false, frustumCulled: false, fp: true }); if (!shown.parent) sim.scene.add(shown);
+      gunUp += (1 - gunUp) * Math.min(1, dt * 9); const thrown = G.hand ? clock - (me.shot ?? -9) : 9, sway = mix(.007, .03, fast);
+      /* where the grip is, and how the gun is turned: along the view, lower and slanted while running */
+      const p = G.hand ? O(.2, -.25, -.5) : G.long ? O(.235, -.335, -.56) : O(.14, -.235, -.56); p.x += s * sway * sw; p.y -= Math.abs(Math.cos(X.gait)) * sway * sw + fast * .03 + (1 - gunUp) * .4; p.z += kick * .07;
+      const q = new Q().setFromAxisAngle(UP, Math.PI / 2 + fast * (G.hand ? 0 : .22)); q.multiply(q2.setFromAxisAngle(v3.set(0, 0, 1), kick * .07 + s * .03 * fast * sw - fast * .1));
+      if (G.hand && thrown < .45) { const a = Math.sin(Math.min(1, thrown / .3) * Math.PI); p.z -= a * .22; p.y += a * .12; }
+      shown.visible = !(G.hand && thrown < .7); shown.scale.setScalar(k); shown.position.copy(p).multiplyScalar(k).applyQuaternion(gq).add(c); shown.quaternion.copy(gq).multiply(q);
+      const X1 = O(1, 0, 0).applyQuaternion(q), Y1 = O(0, 1, 0).applyQuaternion(q), Z1 = O(0, 0, 1).applyQuaternion(q), on = (x, y, z) => p.clone().addScaledVector(X1, x).addScaledVector(Y1, y).addScaledVector(Z1, z), to = (x, y, z) => O(0, 0, 0).addScaledVector(X1, x).addScaledVector(Y1, y).addScaledVector(Z1, z);   // along the barrel, up, and to the right
+      if (G.hand) want[0] = { at: on(0, -.01, .0), f: to(.75, .55, -.25), t: to(-.55, .8, -.1), c: [.75, .8, .8, .8, .5], pole: O(1, -1, .3) };
+      else want[0] = { at: on(-.005, -.035, .0), f: to(.93, -.16, -.16), t: to(.2, 1, 0), c: [.55, 1.15, 1.2, 1.2, .55], pole: O(1, -1, .3) };
+      if (G.long) want[1] = { at: on((G.f[0] - G.g[0]) * G.s, (G.f[1] - G.g[1]) * G.s - .035, 0), f: to(.62, .28, .72), t: to(.85, .1, -.55), c: [.85, .9, .95, 1, .5], pole: O(-1, -1, .2) };
+      else if (!G.hand) want[1] = { at: on(.01, -.06, -.02), f: to(.85, -.2, .45), t: to(.3, 1, .1), c: [1, 1.05, 1.1, 1.1, .5], pole: O(-1, -1, .2) };
+      else want[1] = DOWN(-1);
+    } else gunUp = 0;
+    if (!arms) return;
+    for (let i = 0; i < 2; i++) {
+      const A = arms.arm[i], x = A.x; let o = want[i];
+      if (!o || G?.hand && i) {
+        if (fast > .05) { const a = (x * s + 1) / 2, e = a * a * (3 - 2 * a); o = { at: O(x * mix(.3, .15, e), mix(-.46, -.15, e) - (1 - fast) * .5, mix(-.16, -.47, e)), f: O(-x * mix(.05, .35, e), mix(-.1, .75, e), -1), t: O(-x * .45, 1, mix(.1, .6, e)), c: FIST, pole: O(x, -1, .6) }; }
+        else o = DOWN(x);
+      }
+      const r = A.now, e = 1 - Math.exp(-dt * (G ? 16 : 11)), stiff = G && gunUp > .97 && !(G.hand && i); r.at.lerp(o.at, stiff ? 1 : e); r.f.lerp(o.f, stiff ? 1 : e); r.t.lerp(o.t, stiff ? 1 : e); r.pole.lerp(o.pole, e); for (let j = 0; j < 5; j++) r.c[j] += (o.c[j] - r.c[j]) * e;
+      arms.put(A, r);
+    }
+    const see = arms.arm.some(A => A.now.at.y > -.8); arms.mesh.visible = see; if (!see) return;
+    arms.write(); arms.mat.color.set(tone()).multiplyScalar(1.3); arms.mesh.position.copy(c); arms.mesh.quaternion.copy(gq); arms.mesh.scale.setScalar(k);
+  }
+  const unhand = () => { if (shown) shown.visible = false; if (arms) { arms.mesh.visible = false; for (const A of arms.arm) A.now.at.set(A.x * .34, -.98, -.06); } gunUp = 0; };
   /* the end of the barrel, seen or held */
-  function muzzle(own, out) { const G = GUNS[me.gun], o = own && shown?.visible ? shown : me.rig?.gun; if (!G || !o) return null; return out.set((G.m[0] - G.g[0]) * G.s, (G.m[1] - G.g[1]) * G.s, 0).multiplyScalar(o.scale.x).applyQuaternion(o.quaternion).add(o.position); }
+  function muzzle(own, out, a = me) { const G = GUNS[a.gun], o = own && shown?.visible ? shown : a.rig?.gun; if (!G || !o) return null; return out.set((G.m[0] - G.g[0]) * G.s, (G.m[1] - G.g[1]) * G.s, 0).multiplyScalar(o.scale.x).applyQuaternion(o.quaternion).add(o.position); }
 
   /* ---------- Guns lying in the houses. Everyone in a group gets the same places from the group's code ---------- */
   let spots = [], seed = 0; const changed = new Map, crates = []; let boxGeo = null, boxMat = null;
@@ -539,7 +616,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   function draw() { if (!KQ.on) return; const n = performance.now() / 1000, dt = clamp(KQ.fixed ?? n - lastT, 0, .1); lastT = n; for (const a of all) pose(a, dt, clock); }
 
   const KQ = window.KQ = { on: false, ready, GUNS, looks: D.chars.map(c => ({ sex: c.x, name: c.name, label: `${c.name} (${names[c.x]})` })), actor, drop, pose, me, setLook, crouch, hands, unhand, muzzle, near, take, scatter, hearSpots, tick, draw, seatPilot, all,
-    gun: i => GUNS[i], give(i) { me.gun = i; window.pals?.hello?.(); }, shot(a = me) { a.hot = clock + 2.5; a.shot = clock; }, get spots() { return spots; }, get clock() { return clock; }, changes: () => [...changed], get seed() { return seed; }, fixed: undefined,
+    gun: i => GUNS[i], give(i) { me.gun = i; window.pals?.hello?.(); }, get flash() { return AD.flash; }, load, get arms() { return arms; }, shot(a = me) { a.hot = clock + 2.5; a.shot = clock; }, get spots() { return spots; }, get clock() { return clock; }, changes: () => [...changed], get seed() { return seed; }, fixed: undefined,
     hash: s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; } };
   const g = $("#glook"); if (g) { g.replaceChildren(...KQ.looks.map((l, i) => { const o = document.createElement("option"); o.value = i; o.textContent = l.label; return o; })); g.onchange = () => setLook(+g.value); }
   const row = $("#looks"); if (row) row.replaceChildren(...KQ.looks.map((l, i) => { const b = document.createElement("button"); b.type = "button"; b.title = l.label; b.setAttribute("aria-label", l.label); b.style.backgroundPosition = -i * 56 + "px 0"; b.onclick = () => setLook(i); return b; }));
@@ -549,10 +626,11 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
 })();
 </script>
 <script>/* Playing together. Browsers connect directly to each other (WebRTC), at most 8 in a group.
-   Public relays are used only so that players with the same code can find each other; what they carry is encrypted with the code.
+   Public relays are used only so that players of one group can find each other; what they carry is encrypted with the group's code.
+   The group is permanent: its code sits in the link and is remembered by every browser that opened it, so nobody has to type it.
    Everything received from others is treated as plain data: numbers are checked, text is only ever shown as text. */
 (() => {
-  const APP = "kshetra-quest-1", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
+  const APP = "kshetra-quest-2", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, W = sim.W;
   const el = { box: $("#group"), out: $("#gout"), in: $("#gin"), name: $("#gname"), look: $("#glook"), code: $("#gcode"), say: $("#gsay"), state: $("#gstate"), list: $("#glist"), chat: $("#chat"), line: $("#chat input"), mic: $("#bmic"), tags: $("#pals") };
   const awake = () => [...(resting() || !G.id ? [] : [G.id]), ...[...friends.values()].filter(f => f.name && !f.away).map(f => f.id)].sort();
@@ -568,6 +646,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k;
   const store = (k, v) => { try { if (v === undefined) return localStorage[k]; localStorage[k] = v; } catch {} };
   const myName = () => text(el.name.value, 16) || "Player";
+  const bad = () => { if (typeof entry != "undefined" && entry) { entry = false; open(); } };
   const tidy = s => s.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
 
   /* ---------- Relay, for networks that block direct connections ---------- */
@@ -615,28 +694,42 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
   const fresh = () => [...crypto.getRandomValues(new Uint32Array(8))].map(n => LETTERS[n % LETTERS.length]).join("");
   const spaced = c => c.slice(0, 4) + " " + c.slice(4);
 
-  let entering = false;
-  async function enter(c, mine) {
+  /* The friends group of this browser, and this game's own guns: the player who has been there longest decides where they lie. */
+  const saved = () => { const c = tidy(store("kqGroup") || ""); return c.length == 8 ? c : ""; };
+  const keep = c => { store("kqGroup", c); label(); };
+  const label = () => { const b = $("#gopals"); if (b) b.textContent = saved() ? "Play with my friends" : "Play with friends"; };
+  let game = [0, 0];
+  const mix32 = () => crypto.getRandomValues(new Uint32Array(1))[0];
+  const tellGame = id => { if (room) send.r.send([...game, KQ.changes(), sim.hourIndex], { target: id }).catch(() => {}); };
+  function hearGame(d) {
+    if (!Array.isArray(d) || d.length != 4 || !Number.isFinite(d[0]) || d[0] <= 0 || d[0] > Date.now() + 864e5 || !Number.isInteger(d[1]) || d[1] < 0 || d[1] > 4294967295) return;
+    if (d[1] !== game[1]) { if (d[0] > game[0] || d[0] == game[0] && d[1] > game[1]) return; game = [d[0], d[1]]; KQ.scatter(d[1]); if (!clock[0] && [0, 1, 2, 3, 4].includes(d[3])) sim.setHourIndex(d[3]); }
+    KQ.hearSpots(d[2]);
+  }
+
+  let entering = false, entry = false;
+  async function enter(c) {
     if (room || entering) return;
-    if (!window.RTCPeerConnection || !window.crypto?.subtle) return void (el.say.textContent = "This page cannot connect players. Open the game file directly in Chrome, Edge, Firefox or Safari.");
-    if (c.length != 8) return void (el.say.textContent = "A code has 8 letters and numbers. Please check it.");
+    if (!window.RTCPeerConnection || !window.crypto?.subtle) return void (bad(), el.say.textContent = "This page cannot connect players. Open the game file directly in Chrome, Edge, Firefox or Safari.");
+    if (c.length != 8) return void (bad(), el.say.textContent = "That link is not complete. Ask your friend to send it again.");
     store("sulambiName", el.name.value);
     store("sulambiTurn", $("#gturn").value);
-    entering = true; el.say.textContent = "Connecting…";
+    entering = true; el.say.textContent = "Connecting…"; if (entry) sim.toast("Connecting to your friends…", "");
     let own = [], relays = [];
     try { own = await ownRelay($("#gturn").value); }
-    catch (e) { entering = false; $("#grelay").open = true; return void (el.say.textContent = "Your relay settings do not work: " + e.message + ". Correct them or empty the box."); }
+    catch (e) { entering = false; $("#grelay").open = true; return void (bad(), el.say.textContent = "Your relay settings do not work: " + e.message + ". Correct them or empty the box."); }
     try { relays = own.length ? own : await sharedRelay(); } catch (e) { console.warn(e); }
     entering = false;
     ice = relays; relayState = "checking";
     tryRelay(relays).then(ok => { if (ice === relays) { relayState = ok ? "ready" : "unreachable"; paint(); } });
     try {
       room = NET.joinRoom({ rtcConfig: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun.cloudflare.com:3478" }, ...relays], ...(window.sulambiRelayOnly && { iceTransportPolicy: "relay" }) }, appId: APP + (window.PLACE.custom ? ":" + window.PLACE.key : ""), password: c, maxUsers: MAX, identity: "none", relayConfig: window.sulambiRelays ? { urls: window.sulambiRelays } : { redundancy: 8 } }, "group-" + c);
-    } catch (e) { console.error(e); room = null; return void (el.say.textContent = "Could not connect here. Open the game file directly in your browser. (" + e.message + ")"); }
-    code = c; joinedAt = performance.now(); warned = false; clock = [mine ? 1 : 0, sim.hourIndex]; el.say.textContent = "";
+    } catch (e) { console.error(e); room = null; return void (bad(), el.say.textContent = "Could not connect here. Open the game file directly in your browser. (" + e.message + ")"); }
+    code = c; keep(c); joinedAt = performance.now(); warned = false; clock = [0, sim.hourIndex]; el.say.textContent = "";
     const act = n => room.makeAction(n);
-    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d"), p: act("p") };
-    KQ.scatter(KQ.hash(c));   // the same guns in the same houses for the whole group
+    send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d"), p: act("p"), r: act("r") };
+    game = [Date.now(), mix32()]; KQ.scatter(game[1]);   // new places in every game; the whole group gets those of its first player
+    send.r.onMessage((d, { peerId }) => { if (friends.has(peerId)) hearGame(d); });
     send.p.onMessage((d, { peerId }) => { if (friends.has(peerId)) KQ.hearSpots(d); });
     send.d.onMessage((d, { peerId }) => { const D = sim.hd.doors; if (!friends.has(peerId) || !Array.isArray(d) || d.length > 1500) return; for (const v of d) if (Number.isInteger(v) && v && D[Math.abs(v) - 1]) sim.hd.setDoor(D[Math.abs(v) - 1], v > 0, true); });
     send.k.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length == 2) f.left = d.map((v, i) => Array.isArray(v) && v.length == (i ? 7 : 6) && v.every(Number.isFinite) ? v : null); });
@@ -648,7 +741,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       hello(peerId); leftSent = "";
       { const o = sim.hd.doors.map((D, i) => D.open ? i + 1 : 0).filter(Boolean); if (o.length) send.d.send(o, { target: peerId }).catch(() => {}); }
       if (clock[0]) send.t.send(clock, { target: peerId }).catch(() => {});
-      { const ch = KQ.changes(); if (ch.length) send.p.send(ch, { target: peerId }).catch(() => {}); }
+      tellGame(peerId);
       if (stream) room.addStream(stream, { target: peerId }).catch(e => console.warn(e));
     });
     room.onPeerLeave(({ peerId }) => drop(peerId));
@@ -662,7 +755,7 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
       const f = friends.get(peerId); if (!f || !d || typeof d != "object") return;
       const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " is sitting behind you", "You drive. Both of you can shoot."); note(null, f.name + " got on behind you"); } } }
       f.look = num(d.l | 0, 0, LOOKS - 1); f.gun = Number.isInteger(d.g) && d.g >= 0 && d.g < KQ.GUNS.length ? d.g : -1;
-      if (!known) { note(null, f.name + " joined"); sim.toast(f.name + " is here", "Look for the name above their head, or press O to go to them."); }
+      if (!known) { hello(peerId); tellGame(peerId); note(null, f.name + " joined"); sim.toast(f.name + " is here", "Look for the name above their head, or press O to go to them."); }
       paint();
     });
     send.c.onMessage((d, { peerId }) => {
@@ -678,7 +771,8 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Bu),et(j))},Oe=()=>{p.iceGatheringStat
     el.chat.hidden = false; el.mic.hidden = false; $("#bchat").hidden = false;
     if (sim.mode == "menu") { sim.start(); W.x += (Math.random() - .5) * 2.6; W.z += (Math.random() - .5) * 2.6; }   // not all on one spot
     document.exitPointerLock?.();
-    open(); paint();
+    if (entry) { entry = false; shut(); sim.toast("You are in your friends group", "Friends who press Play with my friends appear here. Press O for the link."); } else open();
+    paint();
   }
 
   function leave() {
@@ -916,12 +1010,12 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
 
   /* ---------- Panel ---------- */
 
-  function open() { el.box.hidden = false; document.exitPointerLock?.(); paint(); if (!room && matchMedia("(pointer:fine)").matches) (el.name.value ? el.code : el.name).focus(); }
+  function open() { el.box.hidden = false; document.exitPointerLock?.(); paint(); if (!room && matchMedia("(pointer:fine)").matches) (el.name.value ? $("#gnew") : el.name).focus(); }
   function shut() { el.box.hidden = true; document.activeElement?.blur?.(); }
   function status() {
     const up = Object.values(NET.getRelaySockets()).filter(s => s.readyState == 1).length, age = (performance.now() - joinedAt) / 1000;
-    if (friends.size) return "Connected. Everyone with this code can join.";
-    if (up) return age > 60 ? "Waiting for friends. They need this same version of the game and this code." : "Ready. Send your friends the code.";
+    if (friends.size) return "Connected. Everyone who opens your link can join.";
+    if (up) return age > 60 ? "Waiting for friends. They need to open your link, or press Play with my friends. Everybody needs this same version of the game." : "Ready. Friends who opened your link once only press Play with my friends.";
     return age > 15 ? "Cannot reach the meeting service. Check your internet, or open the game file directly in your browser instead of a preview." : "Connecting…";
   }
   function paint() {
@@ -933,7 +1027,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     for (const f of friends.values()) route(f);
     const net = relayState == "checking" ? "Checking the relay…" : relayState == "ready" ? "Relay: ready. Used only if a direct connection is blocked." : warned && !friends.size ? "Relay: cannot be reached, and the direct way is blocked. Leave the group and add your own free relay, or try a phone hotspot." : "Relay: cannot be reached from here. Direct connections can still work.";
     if ($("#gnet").textContent != net) $("#gnet").textContent = net;
-    $("#gshow").textContent = spaced(code); const st = status(); if (el.state.textContent != st) el.state.textContent = st;
+    if (web) { const l = linkOf(); if ($("#gshow").textContent != l) $("#gshow").textContent = l; } else $("#gshow").textContent = spaced(code); const st = status(); if (el.state.textContent != st) el.state.textContent = st;
     el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the spaceship", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.relayed ? ", through the relay" : ""), f)));
   }
   function row(name, what, f) {
@@ -942,23 +1036,26 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     return li;
   }
   const web = /^https?:$/.test(location.protocol) && window.top == window;
+  const linkOf = () => location.href.split("#")[0] + "#join-" + code + (window.PLACE.custom ? "@" + window.PLACE.link : "");
   async function copy() {
-    const link = web ? location.href.split("#")[0] + "#join-" + code + (window.PLACE.custom ? "@" + window.PLACE.link : "") : "", t = link ? `Come walk through ${window.PLACE.name} with me: ${link}` : `Come walk through ${window.PLACE.name} with me! Open the game, choose the same place, press "Play with friends" and enter this code: ${spaced(code)}`;
-    let ok = false;
+    const t = web ? linkOf() : spaced(code); let ok = false;
     try { await navigator.clipboard.writeText(t); ok = true; }
     catch { const a = document.createElement("textarea"); a.value = t; el.box.append(a); a.select(); try { ok = document.execCommand("copy"); } catch {} a.remove(); }
-    const b = $("#gcopy"); b.textContent = ok ? "Copied" : "Write down the code"; setTimeout(() => b.textContent = "Copy invite", 2500);
+    const b = $("#gcopy"); b.textContent = ok ? "Copied" : "Mark the link above and copy it"; setTimeout(() => b.textContent = word, 2500);
   }
+  const word = web ? "Copy link" : "Copy code"; $("#gcopy").textContent = word; $("#gfile").hidden = web; $("#gonce").textContent = web ? "Send this link to your friends once. After that, each of you only presses Play with my friends." : "This page is opened from a file, so it has no link. Friends can type this code once; the game then remembers it.";
 
   el.name.value = store("sulambiName") || "";
   $("#gturn").value = store("sulambiTurn") || "";
-  const typed = () => { const has = tidy(el.code.value).length > 0; $("#gjoin").hidden = !has; $("#gnew").hidden = has; el.say.textContent = ""; };
-  el.code.oninput = typed;
-  el.code.onkeydown = e => { if (e.key == "Enter") enter(tidy(el.code.value)); };
-  $("#gjoin").onclick = () => enter(tidy(el.code.value)); $("#gnew").onclick = () => enter(fresh(), true);
+  el.code.onkeydown = e => { if (e.key == "Enter") $("#gjoin").click(); };
+  $("#gjoin").onclick = () => { const c = tidy(el.code.value); if (c.length != 8) return void (bad(), el.say.textContent = "A code has 8 letters and numbers. Please check it."); enter(c); };
+  $("#gnew").onclick = () => enter(saved() || fresh());
+  /* a new link, when the old one reached somebody who should not have it */
+  let sure = 0; $("#gfresh").onclick = async () => { const b = $("#gfresh"); if (performance.now() > sure) { sure = performance.now() + 5000; b.textContent = "Old link stops working. Sure?"; setTimeout(() => b.textContent = "New group", 5000); return; } sure = 0; b.textContent = "New group"; leave(); await new Promise(r => setTimeout(r, 300)); enter(fresh()); };
   $("#gleave").onclick = leave; $("#gcopy").onclick = copy; $("#gmic").onclick = el.mic.onclick = micToggle; $("#bchat").onclick = write;
   $("#bpals").onclick = () => el.box.hidden ? open() : shut(); document.querySelectorAll(".gclose").forEach(b => b.onclick = shut);
-  $("#gopals").onclick = open;
+  /* one press: straight into my group; the window opens only when there is no name or group yet */
+  $("#gopals").onclick = () => { if (saved() && el.name.value.trim()) { entry = true; enter(saved()); } else open(); };
   addEventListener("keydown", e => {
     if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,select") || sim.mode == "menu") return;
     if (e.code == "KeyO") el.box.hidden ? open() : shut();
@@ -967,9 +1064,10 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     else if (e.code == "Escape" && !el.box.hidden) shut();
   });
   addEventListener("pagehide", () => { if (room) room.leave().catch(() => {}); });
+  /* opened by a friend's link: that group is mine from now on */
   const asked = /^#join-([a-z0-9]{8})(?:@|$)/i.exec(location.hash);
-  if (asked) { el.code.value = tidy(asked[1]); typed(); open(); }
-  paint();
+  if (asked) { keep(tidy(asked[1])); $("#gtitle").textContent = "Play with your friends"; $("#gnew").textContent = "Play together"; if (!el.name.value) open(); } else if (saved()) $("#gnew").textContent = "Play with my friends";
+  label(); paint();
 })();
 </script>
 <style>
@@ -990,8 +1088,8 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, K = kit.wild, W = sim.W, audio = sim.audio, V = kit.vec.constructor, KQ = window.KQ;
   const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const el = { life: $("#life"), what: $("#life span"), bar: $("#life i"), score: $("#life b"), cross: $("#cross"), hurt: $("#hurt") };
-  const SHIP = { v: 170, dmg: 20, gap: .17, ship: 1, range: 400 }, kind = i => i < 0 ? SHIP : KQ.GUNS[i];   // -1 = the guns built into plane and spaceship
-  let bumpAt = 0, clock = 0, health = 100, hull = 100, hurtAt = -99, safe = 0, firing = false, nextShot = 0, downed = null, repair = 0, wasUfo = false, shield = 0, last = { x: 0, y: 0, z: 0 }, vel = [0, 0, 0], flash = 0, enemy = null, died = 0, third = false, shots = 0;
+  const SHIP = { v: 190, dmg: 15, gap: .075, ship: 1, range: 400 }, kind = i => i < 0 ? SHIP : KQ.GUNS[i];   // -1 = the guns built into plane and spaceship
+  let smoke = 0, bumpAt = 0, clock = 0, health = 100, hull = 100, hurtAt = -99, safe = 0, firing = false, nextShot = 0, downed = null, repair = 0, wasUfo = false, shield = 0, last = { x: 0, y: 0, z: 0 }, vel = [0, 0, 0], flash = 0, enemy = null, died = 0, third = false, shots = 0;
   const score = { ufos: 0 };
   const P = () => window.pals, ufo = () => sim.ride.ufo, group = () => P()?.list?.() || [], PL = () => sim.ride.pillion;
   /* Where a player can be hit: [height, radius, worth] */
@@ -999,19 +1097,19 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   const balls = f => { const m = f.cur[0]; return m == "s" ? [[.95, 2.5, 1]] : m == "f" ? [[.4, 2.7, 1]] : m == "w" ? f.cur[9] > .5 ? LOW : BODY : RIDER; };
   const target = f => { const b = f.body; return f.cur[0] == "p" && b ? b : f; };
   const foes = () => group().filter(f => f.cur && !f.away && !f.dead && !f.falling && f.id !== PL().id && (f.cur[0] == "p" ? f.body && !f.body.hide : "wbcsf".includes(f.cur[0])));
-  const G = window.wild = { tick, bump, aim, map() {}, hear, fall, get falling() { return !!downed; }, broken, hitMe, shotsNow: () => bolts.filter(b => b.on), state: () => ({ health, hull, score: { ...score }, downed: !!downed, dead: !!W.dead, clock, shots, bolts: bolts.filter(b => b.on).length }) };
+  const G = window.wild = { tick, bump, aim, map() {}, hear, fall, crash: (x, y, z) => { puff("spark", x, y, z, 18, 11, 1.3, .7); puff("smoke", x, y + .5, z, 10, 4, 2.6, 1.9); puff("dust", x, y, z, 12, 7, 2.2, 1.1); }, get falling() { return !!downed; }, broken, hitMe, shotsNow: () => bolts.filter(b => b.on), state: () => ({ health, hull, score: { ...score }, downed: !!downed, dead: !!W.dead, clock, shots, bolts: bolts.filter(b => b.on).length }) };
 
   /* ---------- Things to draw: bullets, arrows, grenades, sparks, smoke ---------- */
 
   const { Mesh, Mat, build, part, ball, tube, cube } = K;
   const glow = c => new Mat({ color: c, emissive: c, emissiveIntensity: 2.6, roughness: 1 });
-  const stick = build(e => part(e, ball, "#ffffff", 0, 0, 0, [.05, .05, .62])), blob = build(e => part(e, ball, "#ffffff", 0, 0, 0, [.2, .2, .2]));
+  const stick = build(e => part(e, ball, "#ffffff", 0, 0, 0, [.034, .034, .62])), blob = build(e => part(e, ball, "#ffffff", 0, 0, 0, [.2, .2, .2]));
   const arrow = build(e => { part(e, tube, "#7a5230", 0, 0, 0, [.008, .7, .008], [Math.PI / 2, 0, 0]); part(e, cube, "#3a3f46", 0, 0, .37, [.03, .006, .07]); for (const s of [0, 1]) part(e, cube, "#d84a34", 0, 0, -.3, s ? [.06, .004, .1] : [.004, .06, .1]); });
   const shell = build(e => { part(e, ball, "#4b5a3a", 0, 0, 0, [.055, .055, .1]); part(e, tube, "#c9a24a", 0, 0, -.06, [.05, .05, .05], [Math.PI / 2, 0, 0]); });
   const pool = (n, geo, mat) => Array.from({ length: n }, () => { const m = new Mesh(geo, mat); m.visible = false; m.frustumCulled = false; sim.scene.add(m); return m; });
-  const colors = { ufo: glow("#6dff7a"), foot: glow("#ffb14a"), spark: glow("#ffd27a") }, soft = new Mat({ color: "#6b6762", roughness: 1 }), dusty = new Mat({ color: "#b79a76", roughness: 1 }), plain = new Mat({ vertexColors: true, roughness: .6 });
-  const bolts = [["ufo", 26, stick, colors.ufo], ["foot", 40, stick, colors.foot], ["arrow", 12, arrow, plain], ["shell", 14, shell, plain]].flatMap(([k, n, g, m]) => pool(n, g, m).map(m => ({ m, kind: k, on: false, p: new V, d: new V, age: 0, own: false })));
-  const bits = [...pool(44, blob, colors.spark).map(m => ({ m, kind: "spark" })), ...pool(34, blob, soft).map(m => ({ m, kind: "smoke" })), ...pool(30, blob, dusty).map(m => ({ m, kind: "dust" }))].map(b => ({ ...b, age: 9, life: 1, d: new V, size: 1 }));
+  const colors = { ufo: glow("#6dff7a"), foot: glow("#ffb14a"), spark: glow("#ffd27a") }, cloud = (c, a) => { const k = document.createElement("canvas"); k.width = k.height = 64; const g = k.getContext("2d"); for (let i = 0; i < 26; i++) { const x = 32 + rnd(-13, 13), y = 32 + rnd(-13, 13), q = g.createRadialGradient(x, y, 0, x, y, 17); q.addColorStop(0, `rgba(${c},.2)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(0, 0, 64, 64); } const t = new kit.kq.Img(k); t.colorSpace = "srgb"; t.needsUpdate = true; return new kit.kq.Basic({ map: t, transparent: true, opacity: a, depthWrite: false }); }, soft = cloud("92,88,84", .8), dusty = cloud("196,168,132", .75), sheet = (() => { const g = new kit.kq.Geo; g.setAttribute("position", new kit.kq.Attr([-.42, -.42, 0, .42, -.42, 0, .42, .42, 0, -.42, .42, 0], 3)); g.setAttribute("uv", new kit.kq.Attr([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; })(), plain = new Mat({ vertexColors: true, roughness: .6 });
+  const bolts = [["ufo", 90, stick, colors.ufo], ["foot", 40, stick, colors.foot], ["arrow", 12, arrow, plain], ["shell", 14, shell, plain]].flatMap(([k, n, g, m]) => pool(n, g, m).map(m => ({ m, kind: k, on: false, p: new V, d: new V, age: 0, own: false })));
+  const bits = [...pool(44, blob, colors.spark).map(m => ({ m, kind: "spark" })), ...pool(44, sheet, soft).map(m => ({ m, kind: "smoke" })), ...pool(30, sheet, dusty).map(m => ({ m, kind: "dust" }))].map(b => ({ ...b, age: 9, life: 1, d: new V, size: 1 }));
 
   function puff(kind, x, y, z, n, speed, size, life) {
     for (const b of bits) {
@@ -1021,6 +1119,24 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       b.d.set(rnd(-1, 1), rnd(-.2, 1), rnd(-1, 1)).normalize().multiplyScalar(speed * rnd(.4, 1)); b.m.visible = true;
     }
   }
+  /* Muzzle flash: picture and shape after "Muzzle Flash" by Julius Krischan Makowka, CC BY-SA 3.0. It points along -z and is about 1 long */
+  const flashes = []; let burn = null;
+  (() => {
+    const p = [], u = [], ix = [], quad = (a, b, c, d, U) => { const n = p.length / 3; p.push(...a, ...b, ...c, ...d); u.push(...U); ix.push(n, n + 1, n + 2, n, n + 2, n + 3); }, w = .3, z0 = .2, z1 = -.78, S = [1, 0, 1, .474, 0, .474, 0, 0];
+    quad([-w, 0, z0], [w, 0, z0], [w, 0, z1], [-w, 0, z1], S); quad([0, -w, z0], [0, w, z0], [0, w, z1], [0, -w, z1], S);
+    const e = .34, y0 = .48, T = [0, y0, 1, y0, 1, 1, 0, 1]; quad([-e, 0, -.06], [e, 0, -.06], [e, e, -.06], [-e, e, -.06], T); quad([-e, 0, -.06], [e, 0, -.06], [e, -e, -.06], [-e, -e, -.06], T);
+    const { Geo, Attr, Basic } = kit.kq, g = new Geo; g.setAttribute("position", new Attr(p, 3)); g.setAttribute("uv", new Attr(u, 2)); g.setIndex(ix);
+    KQ.ready.then(() => KQ.load(KQ.flash)).then(map => {
+      burn = new Basic({ map, transparent: true, blending: 2, depthWrite: false, side: 2, fog: false }); burn.color.setScalar(3.2);
+      for (let i = 0; i < 16; i++) { const m = new Mesh(g, burn); m.visible = false; m.frustumCulled = false; m.fp = true; sim.scene.add(m); flashes.push({ m, t: 0, src: null }); }
+    });
+  })();
+  function flare(x, y, z, d, size, src) {
+    const f = flashes.find(f => f.t <= 0) || flashes[0]; if (!f) return;
+    f.t = .055; f.src = src || null; f.m.position.set(x, y, z); f.m.lookAt(x - d.x, y - d.y, z - d.z); f.m.rotateZ(rnd(0, 6.28)); f.m.scale.setScalar(size * rnd(.8, 1.2)); f.m.visible = true; f.new = true;
+  }
+  function moveFlashes(dt) { for (const f of flashes) if (f.t > 0) { if (f.new) f.new = false; else f.t -= dt; if (f.t <= 0) f.m.visible = false; else if (f.src) { const p = f.src(tmp2); if (p) f.m.position.copy(p); } } }
+  const tmp2 = new V;
   const near = (x, z) => clamp(1.15 - Math.hypot(x - W.x, z - W.z) / 170, 0, 1);
   function shotSound(S, own, x, y, z) {
     const c = sim.cam.position, d = own ? 0 : Math.hypot(x - c.x, y - c.y, z - c.z), k = 1 / (1 + d / 20);
@@ -1030,11 +1146,12 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     else { audio.gun(!!S.ship || S.dmg > 50, d); if (S.dmg > 50 && own) audio.hiss(.05, .12, 3000, .5); }
   }
 
-  function bolt(g, x, y, z, dx, dy, dz, own) {
+  function bolt(g, x, y, z, dx, dy, dz, own, src) {
     const S = kind(g), k = S.ship ? "ufo" : S.arrow ? "arrow" : S.boom ? "shell" : "foot", b = bolts.find(b => !b.on && b.kind == k); if (!b) return;
     b.on = true; b.S = S; b.own = own; b.age = 0; b.p.set(x, y, z); b.d.set(dx, dy, dz).normalize(); b.vy = b.d.y * S.v; b.vx = b.d.x * S.v; b.vz = b.d.z * S.v; b.m.position.copy(b.p); b.m.visible = true;
     b.m.lookAt(x + b.d.x, y + b.d.y, z + b.d.z); b.m.scale.setScalar(k == "ufo" ? 2.6 : k == "foot" ? S.dmg > 50 ? 1.1 : .7 : S.hand ? 1.6 : 1.2);
-    if (k == "foot" || k == "shell" && !S.hand) puff("spark", x + b.d.x * .12, y + b.d.y * .12, z + b.d.z * .12, 2, .8, own && !W.third ? .05 : .2, .07);
+    if (k == "foot" || k == "ufo") b.m.position.addScaledVector(b.d, .31 * b.m.scale.x);   // the streak begins at the tip of the barrel
+    if (!S.hand && !S.arrow) flare(x, y, z, b.d, (S.ship ? 1.5 : S.boom ? .62 : S.dmg > 50 ? .8 : S.gap < .1 ? .42 : S.dmg > 20 ? .36 : .52) * (own && !S.ship && !W.third ? .62 : 1), src);
     shotSound(S, own, x, y, z);
   }
 
@@ -1052,26 +1169,27 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     return best;
   }
   const padFire = () => !![...navigator.getGamepads?.() || []].find(Boolean)?.buttons[7]?.pressed;
-  const say = (g, s, d) => { shots++; bolt(g, s.x, s.y, s.z, d.x, d.y, d.z, true); P()?.tell?.("b", [g, ...[s.x, s.y, s.z, d.x, d.y, d.z].map(v => Math.round(v * 1000) / 1000)]); };
+  const say = (g, s, d, src) => { shots++; bolt(g, s.x, s.y, s.z, d.x, d.y, d.z, true, src); P()?.tell?.("b", [g, ...[s.x, s.y, s.z, d.x, d.y, d.z].map(v => Math.round(v * 1000) / 1000)]); };
   function aim() {
     const walk = sim.mode == "walk", ship = walk && ufo().on, pil = walk && !!PL().on, cam = sim.cam, t = clock;
     if (sim.mode == "fly") { KQ.unhand(); return plane(t); }
     if (el.cross.style.left) el.cross.style.left = el.cross.style.top = "";
     const g = KQ.me.gun, armed = ship || g >= 0;
-    if (!walk || W.dead || !armed) { KQ.unhand(); el.cross.hidden = true; return; }
+    if (!walk || W.dead || !armed && (W.third || pil || sim.ride.cur)) { KQ.unhand(); el.cross.hidden = true; return; }
     cam.updateMatrixWorld(); const m = cam.matrixWorld.elements;
     c.set(m[12], m[13], m[14]); side.set(m[0], m[1], m[2]); up.set(m[4], m[5], m[6]); dir.set(-m[8], -m[9], -m[10]).normalize();
+    if (!armed) { KQ.hands(c, dir, side, up, 0); el.cross.hidden = true; return; }
     const S = ship ? SHIP : kind(g), kick = clamp((nextShot - t) / S.gap, 0, 1);
     if (!ship && !W.third) KQ.hands(c, dir, side, up, S.hand ? 0 : kick); else KQ.unhand();
     if ((firing || padFire()) && t >= nextShot && !downed) {
-      nextShot = t + S.gap; const D = reach(ship ? 14 : W.third ? 3 : pil ? 2 : .8);
-      const s = ship && ufo().mesh ? ufo().mesh.localToWorld(new V((barrel2 = -barrel2) * 2.74, -.04, -1.75)) : KQ.muzzle(!W.third, new V) || c.clone().addScaledVector(dir, .5);
+      nextShot = (t - nextShot < .05 ? nextShot : t) + S.gap; const D = reach(ship ? 14 : W.third ? 3 : pil ? 2 : .8);
+      const wing = (barrel2 = -barrel2) * 2.74, s = ship && ufo().mesh ? ufo().mesh.localToWorld(new V(wing, -.04, -1.75)) : KQ.muzzle(!W.third, new V) || c.clone().addScaledVector(dir, .5);
       // never from behind a wall: if the barrel is through it, the shot starts at the shoulder
-      if (!ship && solidAt(s.x, s.y, s.z)) s.copy(c).addScaledVector(dir, W.third ? 2.6 : .2);
+      let blocked = false; if (!ship && solidAt(s.x, s.y, s.z)) blocked = true, s.copy(c).addScaledVector(dir, W.third ? 2.6 : .2);
       const d = c.clone().addScaledVector(dir, D).sub(s).normalize(); if (D < 2 && !W.third) d.copy(dir);
       if (S.lob) d.y += S.lob; else if (S.drop) d.y += .5 * S.drop * D / (S.v * S.v);
       if (!ship) { const r = S.dmg > 60 ? 0 : (S.gap < .1 ? .012 : .005) * (W.crouch ? .5 : 1); d.x += rnd(-r, r); d.y += rnd(-r, r); d.z += rnd(-r, r); KQ.shot(); W.pitch = clamp(W.pitch + (S.hand ? 0 : Math.min(.012, S.dmg * .0003)), -1.35, 1.35); }
-      say(ship ? -1 : g, s, d.normalize());
+      say(ship ? -1 : g, s, d.normalize(), blocked ? null : ship ? v => ufo().on && ufo().mesh ? ufo().mesh.localToWorld(v.set(wing, -.04, -1.75)) : null : v => KQ.muzzle(!W.third, v));
     }
     el.cross.hidden = !!downed; el.cross.className = flash > t ? "hit" : "";
   }
@@ -1082,10 +1200,10 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     const p = sim.P; dir.set(0, 0, -1).applyQuaternion(p.q); side.set(1, 0, 0).applyQuaternion(p.q); c.copy(p.pos);
     tmp.copy(c).addScaledVector(dir, 160).project(sim.cam); const seen = tmp.z < 1 && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1;
     el.cross.hidden = !seen; el.cross.style.left = 50 + tmp.x * 50 + "%"; el.cross.style.top = 50 - tmp.y * 50 + "%"; el.cross.className = flash > t ? "hit" : "";
-    if (!(firing || padFire()) || t < nextShot) return; nextShot = t + .15; barrel = -barrel;
-    const s = c.clone().addScaledVector(dir, 3.4).addScaledVector(side, barrel * .5); s.y += .9; const g = dir.clone(); let near = .09;
+    if (!(firing || padFire()) || t < nextShot) return; nextShot = (t - nextShot < .05 ? nextShot : t) + .07; const w = barrel = -barrel, spot = v => v.set(w * .5, .55, -3.4).applyQuaternion(p.q).add(p.pos);
+    const s = spot(new V); const g = dir.clone(); let near = .09;
     for (const f of foes()) { const o = target(f), b = balls(f); tmp.set(o.x, o.y + b[b.length >> 1][0], o.z).sub(s); const d = tmp.length(); if (d > 420) continue; tmp.divideScalar(d); const a = tmp.angleTo(dir); if (a < near) { near = a; g.copy(tmp); } }
-    say(-1, s, g);
+    say(-1, s, g, spot);
   }
 
   /* ---------- Shots in the air ---------- */
@@ -1125,7 +1243,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       if (b.age >= b.life) continue;
       b.age += dt; const k = b.age / b.life;
       if (k >= 1) { b.m.visible = false; continue; }
-      b.d.y += (b.kind == "smoke" ? 1.4 : -5) * dt; b.d.multiplyScalar(Math.exp(-dt * 1.5)); b.m.position.addScaledVector(b.d, dt);
+      b.d.y += (b.kind == "smoke" ? 1.4 : -5) * dt; b.d.multiplyScalar(Math.exp(-dt * 1.5)); b.m.position.addScaledVector(b.d, dt); if (b.kind != "spark") b.m.quaternion.copy(sim.cam.quaternion);
       b.m.scale.setScalar(b.size * (b.kind == "spark" ? 1 - k : Math.sin(Math.PI * Math.min(1, k * .85 + .15)) * (1 + k)));
     }
   }
@@ -1198,12 +1316,14 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   function hear(n, d, f) {
     if (n == "b") {
       if (!fin(d) || d.length != 7 || !Number.isInteger(d[0]) || d[0] < -1 || d[0] >= KQ.GUNS.length || Math.abs(d[4]) + Math.abs(d[5]) + Math.abs(d[6]) < .1) return;
-      f.shots = (f.shots || []).filter(t => clock - t < 1); if (f.shots.length > 15) return; f.shots.push(clock);
+      f.shots = (f.shots || []).filter(t => clock - t < 1); if (f.shots.length > 30) return; f.shots.push(clock);
       if (d[0] >= 0 && f.body) KQ.shot(f.body);
-      bolt(d[0], ...d.slice(1).map(v => clamp(v, -5000, 5000)), false);
+      const q7 = d.slice(1).map(v => clamp(v, -5000, 5000)), tip = d[0] >= 0 && f.body && !f.body.hide && f.body.gun == d[0] ? KQ.muzzle(false, new V, f.body) : null;
+      if (tip && Math.hypot(tip.x - q7[0], tip.y - q7[1], tip.z - q7[2]) < 1.6) { q7[0] = tip.x; q7[1] = tip.y; q7[2] = tip.z; }
+      bolt(d[0], ...q7, false, tip ? v => f.body && KQ.muzzle(false, v, f.body) : null);
     } else if (n == "h") {
       if (!Array.isArray(d) || d[0] != "x" || !Number.isFinite(d[1]) || f.dead) return;
-      f.hits = (f.hits || []).filter(t => clock - t < 1); if (f.hits.length > 15) return; f.hits.push(clock);
+      f.hits = (f.hits || []).filter(t => clock - t < 1); if (f.hits.length > 30) return; f.hits.push(clock);
       if (f.cur && f.id !== PL().id && !(f.cur[0] == "p" && f.on === P().id)) hitMe(f, clamp(d[1], 1, 150));
     } else if (n == "g" && d && typeof d == "object") {
       if (d.d === 3) { f.dead = false; return; }
@@ -1229,7 +1349,8 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (W.dead && (clock - died > 4 || sim.mode != "walk")) comeBack();
     if (dt > 0) { vel = [(W.x - last.x) / dt, (W.y - last.y) / dt, (W.z - last.z) / dt].map(v => clamp(v, -70, 70)); last = { x: W.x, y: W.y, z: W.z }; }
     if (clock - hurtAt > 6 && !W.dead) { if (on) hull = Math.min(100, hull + dt * 5); else health = Math.min(100, health + dt * 6); }
-    moveBolts(dt);
+    moveBolts(dt); moveFlashes(dt);
+    { const w = sim.wreck; if (w?.on) { smoke -= dt; if (smoke < 0 && Math.hypot(w.x - W.x, w.z - W.z) < 260) { smoke = sim.mode == "crash" ? .05 : .16; puff("smoke", w.x + rnd(-.4, .4), w.y + .5, w.z + rnd(-.4, .4), 1, 1.6, 1.5, 1.7); if (sim.mode == "crash" && !w.down) puff("spark", w.x, w.y, w.z, 1, 3, .7, .4); } } }
     if (downed) { const m = ufo().mesh; if (m) m.rotation.set(Math.sin(clock * 5) * .35, W.yaw, Math.cos(clock * 4) * .4); }
     for (const f of group()) {
       if (f.dead && clock - f.deadAt > 7) f.dead = false;

@@ -6,7 +6,7 @@ A 3D browser game in a real village in Kolhapur district, Maharashtra. Search th
 
 Open the website link shown on the right of this page. On your own computer, download all the files into one folder and open `index.html`.
 
-This is version 1.0 of Kshetra-Quest (it follows Villageverse 0.5).
+This is version 1.1 of Kshetra-Quest (it follows Villageverse 0.5).
 
 A recent version of Chrome, Edge, Firefox or Safari is needed. If the game is slow, choose **Medium** or **Low** under **Graphics** on the start page.
 
@@ -28,7 +28,7 @@ Every player has 100 health. Hits to the head count double. Health comes back af
 
 ## Play together
 
-Press O to make a group and share its code (up to 8 players). Two players fit on every bicycle, motorcycle, spaceship and plane. Everybody in a group needs the same version of the game, so reload the page after an update.
+Press "Play with friends", then "Make our link", and send the link to your friends once (up to 8 players). The game remembers the group: from then on everybody only presses "Play with my friends". "New group" makes a fresh link if the old one reached the wrong people. Two players fit on every bicycle, motorcycle, spaceship and plane. Everybody in a group needs the same version of the game, so reload the page after an update.
 
 ## Files
 
@@ -36,4 +36,4 @@ Press O to make a group and share its code (up to 8 players). Two players fit on
 
 ## Credits
 
-The 21 characters are from "Ultimate Modular Men" and "Ultimate Modular Women", and the guns from a gun pack, all by [Quaternius](https://quaternius.com) (CC0 1.0). Skin tones were changed for this game. Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
+The bare arms in your own view match the "FPS arms" rig on [OpenGameArt](https://opengameart.org) (CC0 1.0); the skin colour follows your character. The muzzle flash is based on "Muzzle Flash" by Julius Krischan Makowka (2007, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), made smaller and given a new, simpler shape; the changed picture is under the same licence. The 21 characters are from "Ultimate Modular Men" and "Ultimate Modular Women", and the guns from a gun pack, all by [Quaternius](https://quaternius.com) (CC0 1.0). Skin tones were changed for this game. Houses, roads, river and terrain: © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. The fighter spaceship is "Sci-Fi Fighter Spaceship" from the [Mint free 3D library](https://mint.gg/free-3d-models/sci-fi-fighter-spaceship) (CC0 1.0), with landing legs, cannons and engine flames added. The house fittings, road signs, street props, electricity poles, transformers and pylons were modelled for this version. Built with [three.js](https://threejs.org) (MIT licence). House heights and fronts, interiors, yards, crops, trees, the canal walls and the names of the homes are an artist's guess, not a record of real homes.
