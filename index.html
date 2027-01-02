@@ -56,7 +56,7 @@ body:not(.flying) #bar2 #bout,.walking #bar2 #bout,.flying:not(.walking) #bar2 #
 #bar2 #bleave{background:#a8321edd}#updo,#dndo{display:none}#menu a{color:inherit;font-weight:700}
 @media(pointer:coarse){.saucer #updo,.saucer #dndo{display:block;position:fixed;right:24px;width:74px;height:58px;border-radius:14px;background:rgba(16,26,54,.75);color:#fff}.saucer #updo{bottom:204px}.saucer #dndo{bottom:16px}.saucer #jump,.saucer #run{display:none!important}.plane #fire{display:block;position:fixed;right:88px;bottom:150px;width:72px;height:72px;border-radius:50%;background:#b3261edd;color:#fff}}
 </style>
-<div id="pickmap" hidden><div id="tiles"></div><div id="ring"></div><div id="pin"></div><div id="zoom"><button type="button"></button><button type="button"></button></div></div>
+<div id="pickmap"><div id="tiles"></div><div id="ring"></div><div id="pin"></div><div id="zoom"><button type="button" aria-label="Closer">+</button><button type="button" aria-label="Farther">−</button></div><div id="osm">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div></div>
 <canvas id="view" aria-label="3D view of Sulambi village"></canvas>
 
 <style>
@@ -89,25 +89,30 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
 <div id="home" aria-hidden="true"></div>
 <main id="menu">
   <section id="pick" data-step="find" aria-label="Choose a place">
-    <h1 class="ask s1">Walk through your village<small>Choose any village, town or city. It is rebuilt in 3D from the map, with 1 km to explore in every direction.</small></h1>
+    <h1 class="ask s1">Your village<small>Type any village or town. Its roads, river and fields come from a real map, its houses are approximate.</small></h1>
     <button type="button" id="pgps" class="big s1">Use my location</button>
-    <form id="pform" class="s1"><input id="pq" type="text" enterkeyhint="search" autocomplete="off" aria-label="Village, city or address" placeholder="Village, city or address"><button>Search</button></form>
+    <form id="pform" class="s1"><input id="pq" type="text" enterkeyhint="search" autocomplete="off" aria-label="Village or town" placeholder="For example Savarde, Radhanagari"><button>Search</button></form>
     <h1 class="ask s2"><span id="pname"></span><small id="pwhere"></small></h1>
     <p class="s2">The ring shows the 1 km you can explore. Drag the map to move the centre. <a id="pgmap" target="_blank" rel="noopener">Compare in Google Maps</a></p>
     <div id="pmsg" role="status"></div>
     <div id="found" class="s1"></div>
     <div id="recent" class="s1"></div>
-    <div class="or s1"><button type="button" id="psul">Play the original Sulambi</button></div>
-    <div class="two s2"><button type="button" id="pback">Back</button><button type="button" id="pgo" class="big">Build this place</button></div>
+    <div class="or s1"><button type="button" id="psul">Sulambi</button><button type="button" id="pclose">Back</button></div>
+    <div class="two s2"><button type="button" id="pback">Back</button><button type="button" id="pgo" class="big">Choose this village</button></div>
   </section>
+  <section id="vsbox" aria-label="Play against other village"><h1 class="ask">Against whom?<small id="vsme"></small></h1><p id="vssay" role="status"></p><div id="vslist"></div><button type="button" id="vsback">Back</button></section>
   <h1 class="vv" translate="no" aria-label="Saṃsāra: The battle in your own territory">Sa<i>m</i>sāra<small>The battle in your own territory</small></h1>
   <p>Search the houses of a real village for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship.</p>
+  <div id="loc"><span>Your village: <b id="locname">Sulambi</b></span><button type="button" id="locchange">Change</button></div>
+  <section id="vspage"><h2 id="vshead"></h2><p id="vsinfo"></p></section>
   <div id="loading"><div id="bar"><i></i></div><div id="load" role="status">Getting ready</div></div>
-  <div id="fail" hidden><p id="failsay" role="alert"></p><button type="button" id="failtry">Try again</button><button type="button" id="failback">Choose another place</button></div>
+  <div id="fail" hidden><p id="failsay" role="alert"></p><button type="button" id="failtry">Try again</button><button type="button" id="failback">Back to Sulambi</button></div>
   <div id="now" hidden role="status"></div>
   <button id="go" disabled>Waking up the village</button>
-  <button id="gopals" disabled>Play with friends only</button>
-  <p id="opensay">With Start game, everybody on this page sees your name here and can ask you to join. With Play with friends only, just your group sees it.</p>
+  <button id="gopals" disabled>Play with friends</button>
+  <button id="govs" type="button">Play against other village</button>
+  <button id="vsleave" type="button">Back to the start page</button>
+  <p id="opensay">With Start game, everybody on this page sees your name here and can ask you to join. With Play with friends, just your group sees it.</p>
   <p id="nowsay" hidden></p>
   <label id="myname">Your name or nickname<input id="hname" type="text" maxlength="16" autocomplete="off" spellcheck="false"></label>
   <div id="who"><b>Your character: <span id="whon"></span></b><div id="looks" role="group" aria-label="Your character"></div></div>
@@ -121,7 +126,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:1
     <label>Flying mode<select id="easy"><option value="1">Easy, stays level</option><option value="0">Real, can loop and stall</option></select></label>
     <label>↑ key raises the nose<input type="checkbox" id="inv"></label></div></details>
   <button type="button" id="gochange" hidden>Choose another place</button>
-  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft and Google Open Buildings, Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). Vehicles: Mint free 3D library (CC0). Arms: "FPS arms", OpenGameArt (CC0). Muzzle flash after Julius Krischan Makowka (CC BY-SA 3.0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
+  <footer>Houses, roads, river and terrain: © OpenStreetMap contributors, Overture Maps Foundation (ODbL), Microsoft and Google Open Buildings, land cover © ESA WorldCover (CC BY 4.0), Mapzen/SRTM terrain. Characters and guns: Quaternius (CC0). Vehicles: Mint free 3D library (CC0). Arms: "FPS arms", OpenGameArt (CC0). Muzzle flash after Julius Krischan Makowka (CC BY-SA 3.0). The furniture, homes, vehicles and textures were made in Blender for this version. House heights and fronts, yards, crops and trees are an artist's guess.</footer>
 </main>
 
 <style>
@@ -197,17 +202,1016 @@ html #ask{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:9;
 html #menu #opensay{font-size:14px;color:#c9c5b8;margin-top:-4px}html #menu #myname{gap:10px}html #menu #myname input{width:52%}html #gpubl{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35;margin:4px 0 10px}html #gpubl input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:#e8622c}
 #bthrow{display:none}@media(pointer:coarse){html .walking.armed #bthrow{display:block;position:fixed;right:200px;bottom:88px;width:64px;height:64px;border-radius:50%;background:rgba(16,26,54,.75);color:#fff;font-size:14px;padding:0}}@media(max-width:720px){html #ask{top:200px;width:86vw}}
 </style>
-<script src="map.js?v=1.4"></script>
-<script src="models.js?v=1.4"></script>
-<script src="textures.js?v=1.4"></script>
-<script>window.VILLAGE={};</script>
-<script>(()=>{const a=e=>document.querySelector(e),w=document.body,H=window.VILLAGE,de=[["बोला","बात करें","Talk"],["यानात बसा","यान में बैठें","Fly the spaceship"],["अंतराळयान","अंतरिक्ष यान","Fighter spaceship"],["विमानात बसा","विमान में बैठें","Fly Sato-92"],["उतरा","उतरें","Get off"],["बसा","बैठें",""],["घंटा वाजवा","घंटी बजाएँ","Ring the bell"],["चहा घ्या","चाय लें","Have a tea"],["गरम चहा!","गरम चाय!","Hot tea!"],["गावाची हद्द","गाँव की सीमा","The edge"],["धावपट्टी","हवाई पट्टी","Airstrip"],["चहा · वडापाव","चाय · समोसा","Tea and snacks"],["फिरायला चला · Start walking","घूमने चलें · Start walking","Start walking"],["दूध","दूध","Milk"],["डबा","टिफ़िन","Tiffin"],["फुलांचे हार","फूलों की माला","Garlands"],["टपाल","डाक","Post"],["गूळ","गुड़","Jaggery"],["औषध","दवा","Medicine"],["शाब्बास! Delivered","शाबाश! Delivered","Delivered"],["उड्डाण! Airborne","उड़ान! Airborne","Airborne"]],ue={mr:null,hi:["किराना दुकान","सैलून","कृषि सेवा केंद्र","मोबाइल सेंटर","जनरल स्टोर","दर्ज़ी की दुकान","साइकिल मरम्मत"],en:["General store","Barber","Farm supplies","Mobile centre","Bakery","Tailor","Cycle repairs"]},he={mr:[["राम राम! कसं काय?","Ram Ram! How are you?"],["या, बसा. चहा घेणार का?","Come, sit. Will you have tea?"],["शेतात कामं सुरू झाली बघा.","Work has begun in the fields, look."],["धावपट्टीवर पिवळं विमान उभं आहे!","There is a yellow plane standing on the airstrip!"],["कधी आलात गावाला?","When did you arrive here?"],["जेवायला थांबा, भाकरी आणि पिठलं आहे.","Stay for a meal, there is bhakri and pithla."],["एसटी आत्ता येईलच बघा.","The ST bus will be here any minute."],["यंदा पाऊस चांगला झाला.","The rains were good this year."]],hi:[["राम राम! कैसे हैं आप?","Ram Ram! How are you?"],["आइए, बैठिए. चाय लेंगे?","Come, sit. Will you have tea?"],["खेतों में काम शुरू हो गया है.","Work has begun in the fields."],["हवाई पट्टी पर पीला विमान खड़ा है!","There is a yellow plane standing on the airstrip!"],["आप कब आए?","When did you arrive here?"],["खाना खाकर जाइए, दाल-रोटी बनी है.","Stay for a meal, there is dal and roti."],["बस अभी आती ही होगी.","The bus will be here any minute."],["इस साल बारिश अच्छी हुई.","The rains were good this year."]],en:[["Hello! How are you?",""],["Come, sit. Will you have tea?",""],["There is a yellow plane standing on the airstrip!",""],["When did you arrive here?",""],["The bus will be here any minute.",""],["The rains were good this year.",""]]},me={mr:[["आमच्या शाळेत चला ना!","Come and see our school!"],["दादा, विमानात बसायचं आहे!","I want to sit in the plane!"]],hi:[["हमारे स्कूल चलिए ना!","Come and see our school!"],["भैया, मुझे विमान में बैठना है!","I want to sit in the plane!"]],en:[["Come and see our school!",""],["I want to sit in the plane!",""]]},M=window.PLACE={custom:!1,name:"Sulambi",mid:[40,60],detail:520,tree:[50,66],scrubH:33,rim:5,gate:[29,-186],bell:[33,73],sun:[209,-44],stripSign:`सुळंबी धावपट्टी
-SULAMBI AIRSTRIP`,lm:{gp:{at:[-4.6,7.4,2.09],sign:"ग्रामपंचायत सुळंबी",name:"ग्रामपंचायत",en:"Grampanchayat"},ram:{at:[33.7,-73,0],sign:"॥ श्री रामलिंग मंदिर ॥",name:"रामलिंग मंदिर",en:"Ramling Mandir"},han:[{id:"han",at:[56,-54,-1.62],sign:"हनुमान मंदिर",name:"हनुमान मंदिर",en:"Hanuman Mandir"}],school:{at:[61.4,-112,-.09],sign:"विद्या मंदिर, सुळंबी",name:"विद्या मंदिर",en:"Village school"},hall:{at:[594,-162.5,1.79],sign:"जय भवानी मंगल कार्यालय",name:"मंगल कार्यालय",en:"Jay Bhawani hall"},bus:{near:[28,-193],sign:"सुळंबी बस थांबा",name:"बस थांबा · SH116",en:"Bus stop, SH116"},tank:[209,44]},t:e=>e};let $;window.placeReady=new Promise(e=>$=e);const _=["name","local","kind","state","cc"],V=e=>[e.lat.toFixed(4),e.lon.toFixed(4),..._.map(t=>encodeURIComponent(e[t]||""))].join("~");function pe(e){const t=e.split("~"),n=+t[0],i=+t[1];if(!(Math.abs(n)<=80&&Math.abs(i)<=180)||t.length<3)return null;const s={lat:n,lon:i};try{_.forEach((l,u)=>s[l]=decodeURIComponent(t[u+2]||"").slice(0,60))}catch{return null}return s.name||="This place",s}const N=e=>{try{return e&&(localStorage.villageRecent=JSON.stringify(e)),JSON.parse(localStorage.villageRecent||"[]")}catch{return[]}};let q=0;const ge="https://nominatim.openstreetmap.org/";async function D(e){const t=q+1100-Date.now();return q=Math.max(Date.now(),q+1100),t>0&&await new Promise(n=>setTimeout(n,t)),H.get(ge+e+"&format=jsonv2&addressdetails=1&namedetails=1&accept-language=en",{ms:12e3})}const X=/^(city|town|village|hamlet|suburb|neighbourhood|quarter|borough|municipality|city_district|isolated_dwelling)$/;function J(e){const t=e.address||{},n=e.namedetails||{},i=X.test(e.addresstype||""),s=(t.country_code||"").toLowerCase(),l=t.state||t.state_district||"",u=i?e.addresstype:t.village?"village":t.hamlet?"hamlet":t.suburb||t.city?"suburb":t.town?"town":"village",c=i&&e.name||t.village||t.hamlet||t.town||t.suburb||t.city||t.municipality||t.county||e.name||(e.display_name||"This place").split(",")[0],m=i||e.name==c,h=r=>/[\u0900-\u097f]/.test(r||"")?r:"",g=/maharashtra/i.test(l),f=m?g&&n["name:mr"]||n["name:hi"]||h(n.name):"";return{lat:+e.lat,lon:+e.lon,name:c,local:f||"",kind:u,state:l,cc:s,full:e.display_name||c,title:e.name||c}}async function fe(e){const t=/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/.exec(decodeURIComponent(e.replace(/%(?![0-9a-f]{2})/gi,"")));if(t&&Math.abs(t[1])<80&&Math.abs(t[2])<=180)return[await K(+t[1],+t[2])];try{let n=await D("search?limit=6&countrycodes=in&q="+encodeURIComponent(e));return n.length||(n=await D("search?limit=6&q="+encodeURIComponent(e))),n.map(J)}catch{return(await H.get("https://photon.komoot.io/api/?limit=6&lang=en&q="+encodeURIComponent(e),{ms:12e3})).features.map(s=>{const l=s.properties,u=X.test(l.osm_value)?l.osm_value:"village";return{lat:s.geometry.coordinates[1],lon:s.geometry.coordinates[0],name:l.name||l.city||e,local:"",kind:u,state:l.state||"",cc:(l.countrycode||"").toLowerCase(),full:[l.name,l.county,l.state,l.country].filter(Boolean).join(", "),title:l.name||e}})}}async function K(e,t){try{const n=await D(`reverse?zoom=14&lat=${e}&lon=${t}`);if(n.error)throw 0;return{...J(n),lat:e,lon:t}}catch{return{lat:e,lon:t,name:"This place",local:"",kind:"village",state:"",cc:e>6&&e<36&&t>68&&t<98?"in":"",full:`${e.toFixed(4)}, ${t.toFixed(4)}`}}}const o={lat:21.5,lon:79,z:5},S=a("#pickmap"),E=new Map;let x="find",d=null;const z=(e,t,n)=>{const i=256*2**n,s=e*Math.PI/180;return[(t+180)/360*i,(1-Math.asinh(Math.tan(s))/Math.PI)/2*i]},O=(e,t,n)=>{const i=256*2**n;return[Math.atan(Math.sinh(Math.PI*(1-2*t/i)))*180/Math.PI,e/i*360-180]},T=()=>{const e=a("#menu").getBoundingClientRect();return innerWidth>900?[(e.right+innerWidth)/2,innerHeight/2]:[innerWidth/2,Math.max(90,e.top/2)]};function p(){if(!w.matches(".picking,.building"))return;const[e,t]=T(),n=o.z,[i,s]=z(o.lat,o.lon,n),l=2**n,u=new Set;for(let h=Math.floor((i-e)/256);h<=Math.floor((i-e+innerWidth)/256);h++)for(let g=Math.max(0,Math.floor((s-t)/256));g<=Math.min(l-1,Math.floor((s-t+innerHeight)/256));g++){const f=n+"/"+h+"/"+g;u.add(f);let r=E.get(f);r||(r=new Image,r.alt="",r.src=`https://tile.openstreetmap.org/${n}/${(h%l+l)%l}/${g}.png`,r.onerror=()=>r.style.visibility="hidden",E.set(f,r),a("#tiles").append(r)),r.style.transform=`translate(${Math.round(h*256-i+e)}px,${Math.round(g*256-s+t)}px)`}for(const[h,g]of E)u.has(h)||(g.remove(),E.delete(h));const c=x=="check",m=1e3/(156543.034*Math.cos(o.lat*Math.PI/180)/2**n);for(const h of[a("#ring"),a("#pin")])h.hidden=!c,h.style.left=e+"px",h.style.top=t+"px";a("#ring").style.width=a("#ring").style.height=2*m+"px"}function L(e,t=T()){if(e=Math.min(18,Math.max(3,e)),e==o.z)return;const n=x=="check"?T():t,i=T(),[s,l]=z(o.lat,o.lon,o.z),u=2**(e-o.z),c=(s+n[0]-i[0])*u-n[0]+i[0],m=(l+n[1]-i[1])*u-n[1]+i[1];[o.lat,o.lon]=O(c,m,e),o.z=e,p()}const Z=()=>innerWidth>900&&innerHeight>700?15:14,b=new Map;let F=0,C=0,R=0;S.addEventListener("pointerdown",e=>{e.target.closest("button,a")||(S.setPointerCapture(e.pointerId),b.set(e.pointerId,[e.clientX,e.clientY]),F=b.size>1?99:0,C=0)}),S.addEventListener("pointermove",e=>{const t=b.get(e.pointerId);if(!t)return;const n=e.clientX-t[0],i=e.clientY-t[1];if(b.set(e.pointerId,[e.clientX,e.clientY]),b.size>1){const[u,c]=[...b.values()],m=Math.hypot(u[0]-c[0],u[1]-c[1]);C||=m,m/C>1.45?(C=m,L(o.z+1)):m/C<.7&&(C=m,L(o.z-1));return}if(F+=Math.abs(n)+Math.abs(i),F<5)return;const[s,l]=z(o.lat,o.lon,o.z);[o.lat,o.lon]=O(s-n,l-i,o.z),o.lat=Math.max(-78,Math.min(78,o.lat)),p()});let A;const Q=e=>{if(!(!b.delete(e.pointerId)||b.size))if(F<5&&e.type=="pointerup"){const[t,n]=T(),[i,s]=z(o.lat,o.lon,o.z),l=O(i+e.clientX-t,s+e.clientY-n,o.z);x=="find"?o.z<9?([o.lat,o.lon]=l,o.z+=3,p()):P({lat:l[0],lon:l[1]}):([o.lat,o.lon]=l,p(),ee())}else x=="check"&&ee()};S.addEventListener("pointerup",Q),S.addEventListener("pointercancel",Q),S.addEventListener("wheel",e=>{e.preventDefault(),R+=e.deltaY,Math.abs(R)>60&&(L(o.z+(R<0?1:-1),[e.clientX,e.clientY]),R=0)},{passive:!1});const[ye,we]=document.querySelectorAll("#zoom button");ye.onclick=()=>L(o.z+1),we.onclick=()=>L(o.z-1),addEventListener("resize",p);function ee(){clearTimeout(A),d.lat=o.lat,d.lon=o.lon,a("#pgmap").href=G(d),Math.hypot(d.lat-d.named[0],d.lon-d.named[1])>.008&&(A=setTimeout(j,1200))}async function j(){const e=d;a("#pwhere").textContent="Looking up the name…";const t=await K(e.lat,e.lon);d==e&&(Object.assign(e,t,{lat:e.lat,lon:e.lon,named:[t.lat,t.lon]}),te())}const G=e=>`https://www.google.com/maps/@?api=1&map_action=map&center=${e.lat.toFixed(5)}%2C${e.lon.toFixed(5)}&zoom=17&basemap=satellite`,te=()=>{a("#pgmap").href=G(d),a("#pname").textContent=d.name,a("#pwhere").textContent=d.full||""};function P(e){d={...e,named:[e.lat,e.lon]},x=a("#pick").dataset.step="check",k(""),o.lat=e.lat,o.lon=e.lon,o.z=Z(),e.name?te():(a("#pname").textContent="Your place",d.kind="village",d.name="",j()),p(),requestAnimationFrame(p)}const k=e=>a("#pmsg").textContent=e,be=(e,t)=>{const n=document.createElement("button"),i=document.createElement("small");return n.type="button",n.className="row",n.textContent=e.title||e.name,i.textContent=e.full||[e.state,(e.cc||"").toUpperCase()].filter(Boolean).join(", "),n.append(i),n.onclick=()=>t(e),n};a("#pform").onsubmit=async e=>{e.preventDefault();const t=a("#pq").value.trim();if(!t){a("#pq").focus();return}a("#found").replaceChildren(),k("Searching…");try{const n=await fe(t);k(n.length?"":"No place found. Try the taluka or district too, for example “Sulambi, Kolhapur”, or tap the map."),n.length==1?P(n[0]):a("#found").replaceChildren(...n.map(i=>be(i,P)))}catch{k("The search did not answer. Check your internet connection, or find the place on the map and tap it.")}p()},a("#pgps").onclick=()=>{if(!navigator.geolocation)return k("This browser cannot share your location. Please type the place instead.");k("Waiting for your location…"),a("#pgps").disabled=!0,navigator.geolocation.getCurrentPosition(e=>{a("#pgps").disabled=!1,P({lat:+e.coords.latitude.toFixed(3),lon:+e.coords.longitude.toFixed(3)})},e=>{a("#pgps").disabled=!1,k(e.code==1?"Location is blocked for this page. Allow it in the browser's site settings, or type the place instead.":"Your location could not be found. Please type the place instead.")},{enableHighAccuracy:!1,timeout:15e3,maximumAge:3e5})},a("#pback").onclick=()=>{x=a("#pick").dataset.step="find",d=null,clearTimeout(A),k(""),p()},a("#pgo").onclick=async()=>{clearTimeout(A),a("#pgo").disabled=!0;const e=d;(!e.name||Math.hypot(e.lat-e.named[0],e.lon-e.named[1])>.008)&&await j(),a("#pgo").disabled=!1,d==e&&Me({...e,lat:+e.lat.toFixed(4),lon:+e.lon.toFixed(4)})},a("#psul").onclick=()=>se(!0);const ne=()=>{history.replaceState(null,"",location.pathname+location.search),location.reload()};a("#gochange").onclick=a("#failback").onclick=ne,a("#failtry").onclick=()=>location.reload();const ke=document.querySelectorAll(".sheet"),Y=()=>{ke.forEach(e=>e.hidden=!0),B&&(B=!1,a("#bpause").click())};let B=!1;function ve(e){const t=a(e),n=!t.hidden;Y(),!n&&(document.exitPointerLock?.(),a("#places").hidden=!0,a("#paused").hidden&&(B=!0,a("#bpause").click(),a("#paused").hidden=!0),t.hidden=!1,t.querySelector("button").focus({preventScroll:!0}))}const Te=e=>{const t=window.sim,n=t.mode=="walk"?t.W:t.P.pos,i=Math.hypot(e.x-n.x,e.z-n.z);return i<6?"right here":Math.round(i/5)*5+" m away"};a("#bleave").onclick=()=>ve("#leave"),document.querySelectorAll(".sheet .shut").forEach(e=>e.onclick=Y),a("#leaveyes").onclick=()=>ne(),addEventListener("keydown",e=>{e.code=="Escape"&&Y()});const v=a("#full"),U=document.documentElement,ae=U.requestFullscreen||U.webkitRequestFullscreen,oe=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);v.hidden=!ae||document.fullscreenEnabled===!1&&!document.webkitFullscreenEnabled,v.onclick=async()=>{try{oe()?await(document.exitFullscreen||document.webkitExitFullscreen).call(document):await ae.call(U,{navigationUI:"hide"})}catch{window.sim?.toast("Full screen is blocked here","Open the game file directly in your browser, then try again.")}v.blur()};for(const e of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(e,()=>{const t=oe();w.classList.toggle("full",t),v.querySelector("span").textContent=t?"Exit full screen":"Full screen",v.setAttribute("aria-label",v.querySelector("span").textContent),v.title=v.querySelector("span").textContent});const W=a("#bar2"),I=e=>{W.classList.toggle("open",e),a("#bmore").setAttribute("aria-expanded",e),e&&document.exitPointerLock?.()};a("#bmore").onclick=()=>I(!W.classList.contains("open")),W.addEventListener("click",e=>{const t=e.target.closest("button");t&&!/^(bmore|bview|btime|bsnd|bmic)$/.test(t.id)&&I(!1)}),a("#view").addEventListener("pointerdown",()=>I(!1)),addEventListener("keydown",e=>{e.code=="Escape"&&I(!1),e.code=="Tab"&&window.sim&&sim.mode!="menu"&&!document.querySelector("#group:not([hidden])")&&!e.target.closest?.("input,select,textarea")&&(e.preventDefault(),I(!W.classList.contains("open")))});for(const[e,t]of[["#updo","jump"],["#dndo","down"]]){const n=a(e);n.onpointerdown=i=>{i.preventDefault(),window.sim.wkeys.add(t)},n.onpointerup=n.onpointercancel=n.onpointerleave=()=>window.sim.wkeys.delete(t)}setInterval(()=>{const e=window.sim;e?.ready&&(w.classList.toggle("saucer",e.mode=="walk"&&e.ride.ufo.on),w.classList.toggle("plane",e.mode=="fly"))},200);const xe=async(e,t)=>{a("#load").textContent=e,a("#bar i").style.width=t*100+"%",await new Promise(n=>setTimeout(n,16))},ie=e=>{try{history.replaceState(null,"",e)}catch{}},le=e=>{w.classList.remove("picking"),w.classList.toggle("building",e)};function re(e){w.classList.add("building"),a("#loading").hidden=!0,a("#fail").hidden=!1,a("#failsay").textContent=e}M.onready=()=>w.classList.remove("building"),M.fail=re;function se(e){e&&ie("#sulambi"),le(!1),$()}async function Me(e){e.lang=e.cc=="in"?/maharashtra|^goa$/i.test(e.state)?"mr":"hi":"en";const t={mr:0,hi:1,en:2}[e.lang],n=e.local||e.name,i=a("#menu>h1");location.hash.startsWith("#join-")||ie("#at-"+V(e)),document.title="Saṃsāra: "+e.name,i.textContent=n,i.lang=e.local?e.lang:"en",i.classList.toggle("long",n.length>8);const s=document.createElement("small");s.lang="en",s.textContent="Walk through "+e.name,i.append(s),a("#view").setAttribute("aria-label","3D view of "+e.name),x="check",o.lat=e.lat,o.lon=e.lon,o.z=Z(),le(!0),p(),requestAnimationFrame(p);let l;try{l=await H.build(e,xe)}catch(r){return console.error(r),re(r.message||"This place could not be built.")}const u=new Map(de.filter(r=>r[t]).map(r=>[r[0],r[t]])),c=(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l.lm),m=r=>[r.at[0],-r.at[1]],h=c.ram||c.han[0];u.set("सुळंबीत स्वागत!",e.lang=="mr"?n+" मध्ये स्वागत!":e.lang=="hi"?n+" में आपका स्वागत है!":"Welcome to "+n+"!").set("शाब्बास! Landed at Sulambi",["शाब्बास! ","शाबाश! ",""][t]+"Landed at "+e.name).set("This is the edge of the 1 km circle around the Grampanchayat.","This is the edge of the 1 km circle around the centre.").set("Hot tea in hand. Sit on the bench and watch SH116 go by.","Hot tea in hand. Sit on the bench and watch the road go by.").set("Villagers carried you to the Grampanchayat. You are well again.","Villagers carried you back to the centre. You are well again."),Object.assign(M,(l.lm.ram=null,l.lm.han=[],l.lm.shrine=[],l),{name:e.name,link:V(e),face:Object.fromEntries([...["gp","ram","school","hall"].filter(r=>c[r]).map(r=>[r,c[r].at[2]]),...[...c.han,...c.shrine,...c.spots].map(r=>[r.id,r.at[2]])]),mid:[0,0],bell:h?m(h):[9e4,9e4],sun:c.tank?[c.tank[0],-c.tank[1]]:l.ridge[1],stripSign:e.lang=="en"?`AIRSTRIP
-`+e.name.toUpperCase():n+" "+u.get("धावपट्टी")+`
-AIRSTRIP`,t:r=>u.get(r)??r,lines:he[e.lang],kids:me[e.lang],shops:ue[e.lang]}),e.lang=="mr"&&(M.stripSign=n+` धावपट्टी
-AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.textContent=`Search the houses for guns, then fight on foot, on a motorcycle, in the plane or in the spaceship. Everything within 1 km of the point you chose is open.`,a("#about").textContent=l.notes.join(" ")+" ";const f=document.createElement("a");f.href=G(e),f.target="_blank",f.rel="noopener",f.textContent="Compare in Google Maps",a("#about").append(f),a("#menu>footer").textContent="Roads, water, places and mapped houses: © OpenStreetMap contributors"+(l.source=="tiles"?", OpenMapTiles, OpenFreeMap":"")+(l.real?". House outlines: Google Open Buildings (CC BY 4.0) and Microsoft, joined by VIDA (ODbL). Some place names: Overture Maps Foundation":"")+". Terrain: Mapzen terrain tiles (SRTM and others). House heights and fronts, fields, trees, people, the airstrip and anything marked “estimated” are made up.",N([{...e,full:e.full},...N().filter(r=>r.name!=e.name||Math.hypot(r.lat-e.lat,r.lon-e.lon)>.02)].slice(0,4)),$()}const Se=location.hash,ce=/^#(?:at-|join-[a-z0-9]{8}@)(.+)$/i.exec(Se),Le=ce&&pe(ce[1]);se();const y=a("#gsel");try{y.value=localStorage.sulambiGraphics||""}catch{}y.onchange=()=>{try{localStorage.sulambiGraphics=y.value}catch{}const e=window.sim;e&&(e.hd.fixed=y.value===""?void 0:+y.value,e.setQuality(y.value===""?2:+y.value))};const Ce=M.onready;M.onready=()=>{Ce(),y.value!==""&&setTimeout(y.onchange,50)}})();
+<style>
+#pickmap[hidden]{display:none}.building #pickmap{display:none}.picking #home{display:none}
+.picking #menu{background:rgba(12,17,26,.96)}#pick input{background:#f4f1e8}#pmsg{color:#f4f1e8}
+#pick .or{grid-template-columns:1fr 1fr;gap:8px;border-color:#fff3}#pick .row small{color:#4a4f63}
+#loc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;border-radius:12px;background:#ffffff1a;font-size:18px;line-height:1.25}#loc b{font-weight:800;overflow-wrap:anywhere}#loc button{min-height:40px;padding:2px 14px;font-size:15px;border-radius:9px;background:#f4f1e8;color:#14203f}
+#govs,#vsleave{background:#f4f1e8;color:#14203f;min-height:50px;font-size:18px;border-radius:14px}#govs{background:#2c6e8f;color:#fff}
+#vsbox,#vspage,#vsleave{display:none}.versus #vsbox{display:flex;flex-direction:column;gap:14px}.versus #menu>:not(#vsbox){display:none}
+#vsbox .ask{font-size:clamp(34px,5vh,48px)}#vslist{display:grid;gap:8px}#vslist .row{text-align:left;line-height:1.25;padding:10px 16px;border-radius:12px;font-size:20px;background:#f4f1e8;color:#14203f}#vslist .row small{display:block;font-size:14px;font-weight:600;color:#4a4f63}#vslist .row.live{background:#1d7a45;color:#fff}#vslist .row.live small{color:#d8ffe6}#vssay:empty{display:none}
+.battling #vspage{display:grid;gap:6px}.battling #vsleave{display:block}#vspage h2{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.battling #loc,.battling #gopals,.battling #govs,.battling #opensay,.battling #now,.battling #nowsay,.battling #menu>p:not(#about){display:none!important}
+#vs{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:4;color:#fff;text-align:center;font:700 15px/1.2 "Baloo 2",system-ui,sans-serif;text-shadow:0 1px 2px #000c,0 0 8px #000a;opacity:.8;pointer-events:none}#vs[hidden]{display:none}#vs small{display:block;font-size:12px;font-weight:600}
+.menu #vs{display:none}#group.vs #gpubl,#group.vs #gfresh,#group.vs #gleave{display:none}#gcopy2[hidden]{display:none}
+html.vs #toast{top:46px}@media(max-width:720px){#vs{top:60px;font-size:13px}#life{bottom:auto!important}html.vs #toast{top:150px}}
+</style>
+<script src="map.js?v=1.5-test1"></script>
+<script src="models.js?v=1.5-test1"></script>
+<script src="textures.js?v=1.5-test1"></script>
+<script>/* Real map data for any place on Earth, read straight from the open map files of the Overture Maps Foundation (roads and water from OpenStreetMap, house outlines
+   from OpenStreetMap, Google and Microsoft). The files are public; a browser reads only the small pieces it needs. Heights come from the open Mapzen terrain tiles.
+   Everything read here is plain data: numbers are checked, names are only ever shown as text. */
+window.ATLAS = (() => {
+  const S3 = "https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/", HILLS = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function get(url, o = {}, tries = 3) {
+    for (let i = 0; ; i++) {
+      const c = new AbortController, t = setTimeout(() => c.abort(), 25000);
+      try { const r = await fetch(url, { ...o, signal: c.signal }); if (r.status == 404) return null; if (!r.ok) throw new Error("the map server answered " + r.status); return await (o.as == "text" ? r.text() : o.as == "blob" ? r.blob() : r.arrayBuffer()); }
+      catch (e) { if (i + 1 >= tries) throw e; await wait(500 * (i + 1)); } finally { clearTimeout(t); }
+    }
+  }
+  const unzip = async u => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+
+  /* ---------- One map file (PMTiles 3): a header, a list of places in the file, and the tiles ---------- */
+  const vint = (u, s) => { let v = 0, k = 1, b; do { b = u[s.p++]; v += (b & 127) * k; k *= 128; } while (b & 128); return v; };
+  function dir(u) {
+    const s = { p: 0 }, n = vint(u, s), e = Array.from({ length: n }, () => ({})); let id = 0;
+    for (const q of e) q.id = id += vint(u, s); for (const q of e) q.run = vint(u, s); for (const q of e) q.len = vint(u, s);
+    e.forEach((q, i) => { const v = vint(u, s); q.at = v == 0 && i ? e[i - 1].at + e[i - 1].len : v - 1; }); return e;
+  }
+  function tileId(z, x, y) {
+    let a = (4 ** z - 1) / 3; for (let s = 2 ** (z - 1); s >= 1; s /= 2) { const rx = x & s ? 1 : 0, ry = y & s ? 1 : 0; a += s * s * (3 * rx ^ ry); if (!ry) { if (rx) { x = s - 1 - (x & s - 1); y = s - 1 - (y & s - 1); } else { x &= s - 1; y &= s - 1; } [x, y] = [y, x]; } else { x &= s - 1; y &= s - 1; } }
+    return a;
+  }
+  class File {
+    constructor(url) { this.url = url; this.dirs = new Map; }
+    async part(a, n) { const b = await get(this.url, { headers: { Range: `bytes=${a}-${a + n - 1}` } }); if (!b || b.byteLength > n + 9 && b.byteLength != n) throw new Error("the map file could not be read"); return new Uint8Array(b); }
+    head() { return this.h ||= (async () => { const u = await this.part(0, 16384), v = new DataView(u.buffer), q = i => Number(v.getBigUint64(i, true)); if (u[7] != 3) throw new Error("the map file has a new format"); const h = { root: q(8), rootN: q(16), leaf: q(40), data: q(56), gz: u[97] == 2, tz: u[98] == 2, lo: u[100], hi: u[101] }; h.list = dir(await this.open(u.subarray(h.root, h.root + h.rootN), h.gz)); return h; })().catch(e => { this.h = null; throw e; }); }
+    open(u, z) { return z ? unzip(u) : u; }
+    async tile(z, x, y) {
+      const h = await this.head(), id = tileId(z, x, y); let list = h.list;
+      for (let d = 0; d < 4; d++) {
+        let lo = 0, hi = list.length - 1, e = null; while (lo <= hi) { const m = lo + hi >> 1; if (list[m].id <= id) { e = list[m]; lo = m + 1; } else hi = m - 1; }
+        if (!e) return null; if (e.run) return id < e.id + e.run ? layers(await this.open(await this.part(h.data + e.at, e.len), h.tz)) : null;
+        const k = e.at; if (!this.dirs.has(k)) { this.dirs.set(k, this.part(h.leaf + e.at, e.len).then(u => this.open(u, h.gz)).then(dir)); this.dirs.get(k).catch(() => this.dirs.delete(k)); } list = await this.dirs.get(k);
+      }
+      return null;
+    }
+  }
+
+  /* ---------- Reading one vector tile ---------- */
+  const dec = new TextDecoder;
+  function* fields(u, a = 0, b = u.length) { const s = { p: a }; while (s.p < b) { const t = vint(u, s), w = t & 7, f = t >> 3; if (w == 0) yield [f, vint(u, s)]; else if (w == 2) { const n = vint(u, s); yield [f, u.subarray(s.p, s.p + n)]; s.p += n; } else if (w == 5) { yield [f, new DataView(u.buffer, u.byteOffset + s.p, 4).getFloat32(0, true)]; s.p += 4; } else if (w == 1) { yield [f, new DataView(u.buffer, u.byteOffset + s.p, 8).getFloat64(0, true)]; s.p += 8; } else return; } }
+  const ints = u => { const s = { p: 0 }, a = []; while (s.p < u.length) a.push(vint(u, s)); return a; };
+  function value(u) { for (const [f, v] of fields(u)) return f == 1 ? dec.decode(v) : f == 6 ? (v % 2 ? -(v + 1) / 2 : v / 2) : f == 7 ? !!v : v; return null; }
+  function layers(u) {
+    const out = {};
+    for (const [f, L] of fields(u)) if (f == 3) {
+      let name = "", ext = 4096; const keys = [], vals = [], fs = []; for (const [g, v] of fields(L)) if (g == 1) name = dec.decode(v); else if (g == 2) fs.push(v); else if (g == 3) keys.push(dec.decode(v)); else if (g == 4) vals.push(value(v)); else if (g == 5) ext = v;
+      out[name] = fs.map(F => {
+        const o = { p: {}, t: 0, g: [] }; let G = null; for (const [g, v] of fields(F)) if (g == 2) { const a = ints(v); for (let i = 0; i + 1 < a.length; i += 2) o.p[keys[a[i]]] = vals[a[i + 1]]; } else if (g == 3) o.t = v; else if (g == 4) G = ints(v);
+        let x = 0, y = 0, line = null; if (G) for (let i = 0; i < G.length;) { const c = G[i++], n = c >> 3, k = c & 7; if (k == 7) { if (line) line.push([...line[0]]); continue; } for (let j = 0; j < n; j++) { const a = G[i++], b = G[i++]; x += a >> 1 ^ -(a & 1); y += b >> 1 ^ -(b & 1); if (k == 1) { line = []; o.g.push(line); } line.push([x / ext, y / ext]); } }
+        return o;
+      });
+    }
+    return out;
+  }
+
+  /* ---------- Finding the newest edition, and all tiles around a point ---------- */
+  let edition = null; const files = new Map;
+  const newest = () => edition ||= (async () => { const t = await get(S3 + "?list-type=2&delimiter=/&prefix=tiles/", { as: "text" }), a = [...(t || "").matchAll(/<Prefix>tiles\/([\w.-]+)\/<\/Prefix>/g)].map(m => m[1]).sort(); if (!a.length) throw new Error("the map server has no map"); return a.at(-1); })().catch(e => { edition = null; throw e; });
+  async function file(theme) { const v = await newest(); if (!files.has(theme)) files.set(theme, new File(`${S3}tiles/${v}/${theme}.pmtiles`)); return files.get(theme); }
+  const R = Math.PI / 180, mx = (lon, z) => (lon + 180) / 360 * 2 ** z, my = (lat, z) => (1 - Math.asinh(Math.tan(lat * R)) / Math.PI) / 2 * 2 ** z, lonOf = (x, z) => x / 2 ** z * 360 - 180, latOf = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / 2 ** z))) / R;
+  const flat = (lat, lon) => { const k = 111320 * Math.cos(lat * R), m = 110574 + 1118 * Math.sin(lat * R) ** 2; return { to: (a, o) => [(o - lon) * k, (a - lat) * m], back: (x, y) => [lat + y / m, lon + x / k] }; };
+  function cut(a) {
+    const out = []; let cur = null;
+    for (let i = 1; i < a.length; i++) {
+      const [x0, y0] = a[i - 1], dx = a[i][0] - x0, dy = a[i][1] - y0; let s = 0, e = 1, ok = true;
+      for (const [p, q] of [[-dx, x0], [dx, 1 - x0], [-dy, y0], [dy, 1 - y0]]) { if (p == 0) { if (q < 0) ok = false; } else if (p < 0) s = Math.max(s, q / p); else e = Math.min(e, q / p); }
+      if (!ok || s >= e) { cur = null; continue; }
+      if (!cur || s > 0) { cur = [[x0 + dx * s, y0 + dy * s]]; out.push(cur); } cur.push([x0 + dx * e, y0 + dy * e]); if (e < 1) cur = null;
+    }
+    return out;
+  }
+  /* every feature within r metres, as metres east and north of the point; pieces cut at tile edges stay pieces */
+  async function around(theme, lat, lon, r, want, zoom) {
+    const f = await file(theme), h = await f.head(), z = Math.min(zoom || 99, h.hi), F = flat(lat, lon), [s, w] = F.back(-r, -r), [n, e] = F.back(r, r), jobs = [];
+    for (let x = Math.floor(mx(w, z)); x <= Math.floor(mx(e, z)); x++) for (let y = Math.floor(my(n, z)); y <= Math.floor(my(s, z)); y++) jobs.push(f.tile(z, x, y).then(t => { const o = []; if (t) for (const l of want) (t[l] || []).forEach((q, i) => {
+      /* lines are cut at the tile's own edge, a shape belongs to the tile that holds its middle */
+      const g = q.t == 2 ? q.g.flatMap(cut) : q.g; if (!g.length) return; let u = 0, v = 0; for (const c of g[0]) { u += c[0]; v += c[1]; } u /= g[0].length; v /= g[0].length;
+      o.push({ l, t: q.t, p: q.p, id: `${l}|${z}|${x}|${y}|${i}`, own: u >= 0 && u < 1 && v >= 0 && v < 1, g: g.map(a => a.map(([u, v]) => F.to(latOf(y + v, z), lonOf(x + u, z)))) }); }); return o; }));
+    return (await Promise.all(jobs)).flat();
+  }
+
+  /* ---------- Heights ---------- */
+  const pics = new Map;
+  const hill = (z, x, y) => { const k = z + "/" + x + "/" + y; if (!pics.has(k)) { const p = (async () => { const b = await get(HILLS + k + ".png", { as: "blob" }); if (!b) return null; const i = await createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" }), c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536); for (let j = 0; j < 65536; j++) h[j] = d[j * 4] * 256 + d[j * 4 + 1] + d[j * 4 + 2] / 256 - 32768; return h; })(); pics.set(k, p); p.catch(() => pics.delete(k)); } return pics.get(k); };
+  /* a function that gives the height in metres at x east, y north */
+  async function heights(lat, lon, r, z = 13) {
+    const F = flat(lat, lon), [s, w] = F.back(-r, -r), [n, e] = F.back(r, r), x0 = Math.floor(mx(w, z) - .01), x1 = Math.floor(mx(e, z) + .01), y0 = Math.floor(my(n, z) - .01), y1 = Math.floor(my(s, z) + .01), W = x1 - x0 + 1, T = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) T.push(hill(z, x, y)); const t = await Promise.all(T), px = (i, j) => { const a = Math.min(W * 256 - 1, Math.max(0, i)), b = Math.min((y1 - y0 + 1) * 256 - 1, Math.max(0, j)), h = t[(b >> 8) * W + (a >> 8)]; return h ? h[(b & 255) * 256 + (a & 255)] : 0; };
+    return (x, y) => { const [a, o] = F.back(x, y), u = (mx(o, z) - x0) * 256 - .5, v = (my(a, z) - y0) * 256 - .5, i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j; return (px(i, j) * (1 - p) + px(i + 1, j) * p) * (1 - q) + (px(i, j + 1) * (1 - p) + px(i + 1, j + 1) * p) * q; };
+  }
+  return { around, heights, flat, newest, file, get };
+})();
 </script>
-<script src="game.js?v=1.4"></script>
+<script>/* Builds the world of any village from the open map: one village with 1 km to walk in every direction, or two villages that stand 2 km apart for a battle.
+   Roads, rivers and hills are the real ones, houses stand where the map shows their outlines, fields and trees are filled in.
+   Two players who choose the same two villages get exactly the same world, whichever of the two is their own. */
+window.VILLAGE = (() => {
+  const A = window.ATLAS, SUL = { lat: 16.41661, lon: 74.06718 }, HALF = 2000, GAP = 2000, N = 401;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, soft = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, H = Math.hypot;
+  const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const seedOf = (a, b) => Math.imul(Math.floor(a) + 40961, 73856093) ^ Math.imul(Math.floor(b) + 7919, 19349663);
+  const metres = (a, b) => { const [x, y] = A.flat(a.lat, a.lon).to(b.lat, b.lon); return H(x, y); };
+  const isSul = p => metres(SUL, p) < 700, keyOf = p => p.lat.toFixed(4) + "," + p.lon.toFixed(4);
+  const canvas = (w, h = w) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+
+  /* ---------- From the real map to the game's ground ----------
+     Two villages nearer than 2 km are moved apart and the fields between them are stretched; when they are farther, a strip of fields between them is left out. */
+  function frameOf(sides) {
+    if (sides.length < 2) { const F = A.flat(sides[0].lat, sides[0].lon); return { F, C: [[0, 0]], to: (x, y) => [x, y], back: (x, y) => [x, y], one: true, D: 0, zones: [{ s: 1, t: 0, a: -1e9, b: 1e9 }], u: [0, 1] }; }
+    const [p, q] = sides, M = { lat: (p.lat + q.lat) / 2, lon: (p.lon + q.lon) / 2 }, F = A.flat(M.lat, M.lon), a = F.to(p.lat, p.lon), b = F.to(q.lat, q.lon), D = H(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / D, (b[1] - a[1]) / D], G = GAP / 2;
+    let zones;   // along the line between the villages: game = s * real + t, for real from a to b
+    if (D <= 2600) { const k = Math.min(1, (D - 250) / 1150), r0 = (isSul(p) ? 700 : 450) * k, r1 = (isSul(q) ? 700 : 450) * k, a0 = r0 - D / 2, a1 = D / 2 - r1, w0 = r0 - G, w1 = G - r1, s = (w1 - w0) / (a1 - a0); zones = [{ s: 1, t: D / 2 - G, a: -1e9, b: a0 }, { s, t: w0 - s * a0, a: a0, b: a1 }, { s: 1, t: G - D / 2, a: a1, b: 1e9 }]; }
+    else zones = [{ s: 1, t: D / 2 - G, a: -1e9, b: G - D / 2 }, { s: 1, t: G - D / 2, a: D / 2 - G, b: 1e9 }];
+    for (const z of zones) { z.A = z.a * z.s + z.t; z.B = z.b * z.s + z.t; }
+    const along = (x, y) => x * u[0] + y * u[1];
+    const to = (x, y) => { const d = along(x, y), z = zones.find(z => d >= z.a && d <= z.b); if (!z) return null; const k = d * z.s + z.t - d; return [x + u[0] * k, y + u[1] * k]; };
+    const back = (x, y) => { const d = along(x, y), z = zones.find(z => d <= z.B) || zones.at(-1), k = (d - z.t) / z.s - d; return [x + u[0] * k, y + u[1] * k]; };
+    return { F, C: [[-u[0] * G, -u[1] * G], [u[0] * G, u[1] * G]], to, back, along, one: false, D, zones, u, cut: D > 2600, real: [a, b] };
+  }
+
+  /* ---------- Small tools for lines and shapes ---------- */
+  const len = p => { let l = 0; for (let i = 1; i < p.length; i++) l += H(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; };
+  function dense(p, s, ring) { const o = []; for (let i = 0; i < p.length - (ring ? 0 : 1); i++) { const a = p[i], b = p[(i + 1) % p.length], n = Math.max(1, Math.ceil(H(b[0] - a[0], b[1] - a[1]) / s)); for (let k = 0; k < n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } if (!ring) o.push(p.at(-1)); return o; }
+  /* thin a line again after it was bent: points that hardly change it go */
+  function thin(p, tol = .4) { if (p.length < 3) return p; const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1; const st = [[0, p.length - 1]]; while (st.length) { const [a, b] = st.pop(), [x0, y0] = p[a], dx = p[b][0] - x0, dy = p[b][1] - y0, L = H(dx, dy); let m = tol, k = 0; for (let i = a + 1; i < b; i++) { const d = L ? Math.abs((p[i][0] - x0) * dy - (p[i][1] - y0) * dx) / L : H(p[i][0] - x0, p[i][1] - y0); if (d > m) { m = d; k = i; } } if (k) { keep[k] = 1; st.push([a, k], [k, b]); } } return p.filter((_, i) => keep[i]); }
+  /* the parts of a line for which every point passes */
+  const parts = (p, ok) => { const o = []; let c = null; for (const q of p) if (q && ok(q)) { if (!c) o.push(c = []); c.push(q); } else c = null; return o.filter(a => a.length > 1); };
+  const clipHalf = (p, f) => { const o = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], u = f(a), v = f(b); if (u >= 0) o.push(a); if (u >= 0 != v >= 0) { const k = u / (u - v); o.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); } } return o; };
+  const boxed = (p, r = HALF) => { for (const f of [q => q[0] + r, q => r - q[0], q => q[1] + r, q => r - q[1]]) if (p.length) p = clipHalf(p, f); return p; };
+  const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [d, e] = p[j]; if (b > y != e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
+  function join(list, near = 2) {   // pieces of one road, cut at the edges of map tiles and at crossings, become long roads again
+    const use = list.map(f => ({ ...f, on: true })), out = [], ends = new Map, k = q => Math.round(q[0] / 4) + "," + Math.round(q[1] / 4), at = q => { const o = []; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) o.push(...ends.get(Math.round(q[0] / 4) + a + "," + (Math.round(q[1] / 4) + b)) || []); return o; };
+    use.forEach(f => { for (const e of [0, 1]) { const q = e ? f.p.at(-1) : f.p[0]; (ends.get(k(q)) || ends.set(k(q), []).get(k(q))).push([f, e]); } });
+    for (const f of use) {
+      if (!f.on) continue; f.on = false; let p = f.p.slice();
+      for (let side = 0; side < 2; side++) { for (let n = 0; n < 400; n++) { const q = p.at(-1), r = p.at(-2), d = [q[0] - r[0], q[1] - r[1]], l = H(...d) || 1; let best = null, m = .35; for (const [g, e] of at(q)) { if (!g.on || g.k != f.k) continue; const a = e ? g.p.at(-1) : g.p[0], b = e ? g.p.at(-2) : g.p[1]; if (H(a[0] - q[0], a[1] - q[1]) > near) continue; const w = H(b[0] - a[0], b[1] - a[1]) || 1, c = ((b[0] - a[0]) * d[0] + (b[1] - a[1]) * d[1]) / w / l; if (c > m) { m = c; best = [g, e]; } } if (!best) break; best[0].on = false; const t = best[1] ? best[0].p.slice().reverse() : best[0].p; p.push(...t.slice(1)); } p.reverse(); }
+      out.push({ k: f.k, p, ...(f.w && { w: f.w }) });
+    }
+    return out;
+  }
+  /* quick questions about what lies near a point */
+  function bins(s) { const m = new Map, k = (a, b) => a * 65536 + b; return { add(x, y, v, r = 0) { for (let a = Math.floor((x - r) / s); a <= Math.floor((x + r) / s); a++) for (let b = Math.floor((y - r) / s); b <= Math.floor((y + r) / s); b++) { const q = k(a, b); (m.get(q) || m.set(q, []).get(q)).push(v); } }, near(x, y, r, f) { for (let a = Math.floor((x - r) / s); a <= Math.floor((x + r) / s); a++) for (let b = Math.floor((y - r) / s); b <= Math.floor((y + r) / s); b++) for (const v of m.get(k(a, b)) || []) if (f(v)) return v; return null; } }; }
+
+  const ROAD = { motorway: "primary", trunk: "primary", primary: "primary", secondary: "primary", tertiary: "tertiary", unclassified: "unclassified", residential: "residential", living_street: "residential", service: "residential", unknown: "residential", pedestrian: "residential", track: "track", path: "track" };
+  const json = async k => JSON.parse(new TextDecoder().decode(await bytes(k))), bytes = async k => { const s = atob(window.SULAMBI[k].trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+
+  async function build(mine, say, other) {
+    const t0 = performance.now(), sides = [mine, ...(other ? [other] : [])].map((p, i) => ({ ...p, mine: !i })).sort((a, b) => isSul(b) - isSul(a) || a.lat - b.lat || a.lon - b.lon), W = frameOf(sides), sul = !!other && isSul(sides[0]), key = sides.map(keyOf).join("|");
+    if (other && W.D < 1200) throw new Error("These two villages are too close to each other for a battle.");
+    sides.forEach((s, i) => { s.c = W.C[i]; s.R = W.one ? [0, 0] : W.real[i]; });
+    await say("Reading the map of " + (other ? sides.map(s => s.name).join(" and ") : mine.name), .03);
+
+    /* ---------- 1. Everything from the open map ---------- */
+    const pts = W.cut ? sides.map(s => ({ lat: s.lat, lon: s.lon, R: s.R })) : [{ lat: W.one ? mine.lat : (sides[0].lat + sides[1].lat) / 2, lon: W.one ? mine.lon : (sides[0].lon + sides[1].lon) / 2, R: [0, 0] }], got = new Map;
+    const ask = async (theme, layers, r = HALF + 60) => { for (const p of pts) for (const f of await A.around(theme, p.lat, p.lon, r, layers)) { if (got.has(f.id)) continue; if (p.R[0] || p.R[1]) for (const g of f.g) for (const c of g) { c[0] += p.R[0]; c[1] += p.R[1]; } got.set(f.id, f); } };
+    const hills = W.cut ? Promise.all(sides.map(s => A.heights(s.lat, s.lon, HALF + 200, 13))) : A.heights(pts[0].lat, pts[0].lon, HALF + 250, 13).then(h => [h]), cen = A.flat(0, 0) && { lat: (sides[0].lat + sides.at(-1).lat) / 2, lon: (sides[0].lon + sides.at(-1).lon) / 2 }, wide = A.heights(cen.lat, cen.lon, 6300 + W.D / 2, W.D > 5000 ? 11 : 12);
+    await Promise.all([ask("transportation", ["segment"]), ask("buildings", ["building"]), ask("base", ["water", "land_cover", "land_use", "infrastructure"])]);
+    const [near, far] = [await hills, await wide], map = [...got.values()];
+    const S = sul ? { f: await json("data/features.json"), b: await json("data/buildings.json"), t: await json("data/trees.json"), h: await json("data/terrain.json") } : null;
+    await say("Shaping the hills", .3);
+
+    /* the hand-made map of Sulambi holds for its own side; cur() says whether a real point belongs to it */
+    const so = sul ? sides[0].R : null, lim = sul ? (W.cut ? GAP / 2 : W.D * .7) : 0, cur = sul ? (x, y) => { const a = x - so[0], b = y - so[1]; return Math.abs(a) < 1990 && Math.abs(b) < 1990 && a * W.u[0] + b * W.u[1] < lim; } : () => false, curW = sul ? (x, y) => cur(...W.back(x, y)) : () => false;
+    const inBox = q => Math.abs(q[0]) < HALF - 1 && Math.abs(q[1]) < HALF - 1;
+    const lineOut = (p, ok) => parts(dense(p, 12).map(q => ok(...q) ? W.to(...q) : null), inBox).map(q => thin(q)).filter(q => len(q) > 7);
+    const shape = p => (W.cut ? W.zones.map(z => clipHalf(clipHalf(p, q => W.along(...q) - z.a), q => z.b - W.along(...q))) : [p]).filter(q => q.length > 2).map(q => dense(q, 40, true).map(c => W.to(...c) || W.to(c[0] * .9999, c[1] * .9999)).filter(Boolean)).filter(q => q.length > 2);
+
+    /* ---------- 2. Hills ---------- */
+    const u8 = s => { const a = atob(s), r = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) r[i] = a.charCodeAt(i); return new Int16Array(r.buffer); }, sh = S && Float32Array.from(u8(S.h.near.cm), v => v / 20), raw = (x, y) => near.length > 1 ? (W.along(x, y) < 0 ? near[0](x - W.real[0][0], y - W.real[0][1]) : near[1](x - W.real[1][0], y - W.real[1][1])) : near[0](x, y);
+    const own = (x, y) => { const a = clamp((x - so[0] + HALF) / 10, 0, 399.99), b = clamp((y - so[1] + HALF) / 10, 0, 399.99), i = a | 0, j = b | 0, p = a - i, q = b - j, k = j * N + i; return (sh[k] * (1 - p) + sh[k + 1] * p) * (1 - q) + (sh[k + N] * (1 - p) + sh[k + N + 1] * p) * q; };
+    let h = new Float32Array(N * N), lo = 1e9; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const v = raw(...W.back(i * 10 - HALF, j * 10 - HALF)); h[j * N + i] = v; }
+    for (let k = 0; k < 3; k++) { const g = h.slice(); for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const c = j * N + i; g[c] = (h[c] * 4 + 2 * (h[c - 1] + h[c + 1] + h[c - N] + h[c + N]) + h[c - N - 1] + h[c - N + 1] + h[c + N - 1] + h[c + N + 1]) / 16; } h = g; }
+    for (const v of h) lo = Math.min(lo, v); const datum = sul ? S.h.datum : Math.round(lo) - 6; for (let i = 0; i < h.length; i++) h[i] -= datum;
+    if (sul) { let d = 0, n = 0; for (let j = 0; j < N; j += 4) for (let i = 0; i < N; i += 4) { const r = W.back(i * 10 - HALF, j * 10 - HALF); if (cur(...r)) { d += own(...r) - h[j * N + i]; n++; } } d /= n || 1; for (let i = 0; i < h.length; i++) h[i] += d;
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const r = W.back(i * 10 - HALF, j * 10 - HALF), a = r[0] - so[0], b = r[1] - so[1], e = Math.min(1995 - Math.abs(a), 1995 - Math.abs(b), W.cut ? 1e9 : lim + 150 - (a * W.u[0] + b * W.u[1])); if (e > 0 && (!W.cut || W.along(...r) < 0)) h[j * N + i] = mix(h[j * N + i], own(...r), soft(0, 150, e)); } }
+    if (W.cut) { /* the two maps meet on a line: bring both to the same height there */ const at = (x, y) => { const a = clamp(Math.round((x + HALF) / 10), 0, 400), b = clamp(Math.round((y + HALF) / 10), 0, 400); return h[b * N + a]; }, g = h.slice(), jump = new Map, v = [-W.u[1], W.u[0]]; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = i * 10 - HALF, y = j * 10 - HALF, d = W.along(x, y); if (Math.abs(d) > 260) continue; const l = Math.round((x * v[0] + y * v[1]) / 10); if (!jump.has(l)) { const p = [v[0] * l * 10, v[1] * l * 10]; jump.set(l, at(p[0] + W.u[0] * 15, p[1] + W.u[1] * 15) - at(p[0] - W.u[0] * 15, p[1] - W.u[1] * 15)); } } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = i * 10 - HALF, y = j * 10 - HALF, d = W.along(x, y); if (Math.abs(d) > 260) continue; const l = Math.round((x * v[0] + y * v[1]) / 10); let s = 0, n = 0; for (let k = -6; k <= 6; k++) if (jump.has(l + k)) { s += jump.get(l + k); n++; } g[j * N + i] += (d < 0 ? .5 : -.5) * s / n * soft(260, 0, Math.abs(d)); } h = g; }
+    const ground = (x, y) => { const a = clamp((x + HALF) / 10, 0, 399.99), b = clamp((y + HALF) / 10, 0, 399.99), i = a | 0, j = b | 0, p = a - i, q = b - j, k = j * N + i; return (h[k] * (1 - p) + h[k + 1] * p) * (1 - q) + (h[k + N] * (1 - p) + h[k + N + 1] * p) * q; }, steep = (x, y) => H(ground(x + 15, y) - ground(x - 15, y), ground(x, y + 15) - ground(x, y - 15)) / 30;
+
+    /* ---------- 3. Rivers and lakes ---------- */
+    const PX = 1600, wc = canvas(PX), wg = wc.getContext("2d", { willReadFrequently: true }), wp = q => [(q[0] + HALF) * PX / 4000, (HALF - q[1]) * PX / 4000]; wg.fillStyle = "#fff";
+    const feats = [], rivers = []; let level = -1000;
+    for (const f of map) if (f.l == "water") {
+      if (f.t == 3) { wg.beginPath(); for (const r of f.g) for (const q of shape(r)) { q.forEach((c, i) => wg[i ? "lineTo" : "moveTo"](...wp(c))); wg.closePath(); } wg.fill("evenodd"); }
+      else if (f.t == 2 && /^(canal|stream|river|drain|ditch)$/.test(f.p.class || f.p.subtype)) for (const g of f.g) for (const p of lineOut(g, (x, y) => !cur(x, y))) rivers.push({ k: /canal|drain|ditch/.test(f.p.class) ? "canal" : "stream", w: f.p.class == "river" ? 9 : 2.6, p });
+    }
+    const wd = wg.getImageData(0, 0, PX, PX).data, water = new Uint8Array(PX * PX); for (let j = 0; j < PX; j++) for (let i = 0; i < PX; i++) { const k = j * PX + i; if (wd[k * 4 + 3] > 100 && !(sul && (() => { const r = W.back((i + .5) * 2.5 - HALF, HALF - (j + .5) * 2.5), a = r[0] - so[0], b = r[1] - so[1]; return Math.abs(a) < 2000 && Math.abs(b) < 2000 && (!W.cut || W.along(...r) < 0); })())) water[k] = 1; }
+    const isWater = (x, y) => { const i = Math.floor((x + HALF) / 2.5), j = Math.floor((HALF - y) / 2.5); return i >= 0 && j >= 0 && i < PX && j < PX && water[j * PX + i] == 1; };
+    for (const f of join(rivers)) { for (const p of parts(f.p, q => !isWater(...q))) if (len(p) > 15) feats.push({ ...f, p }); }
+    const sulWater = []; if (S) for (const f of S.f) if (f.k == "water") { let p = f.p.map(q => [q[0] + so[0], q[1] + so[1]]); if (W.cut) p = clipHalf(p, q => W.zones[0].b - W.along(...q)); p = boxed(dense(p, 30, true).map(q => W.to(...q) || W.to(q[0] * .9999, q[1] * .9999)).filter(Boolean)); if (p.length > 2) { sulWater.push(p); feats.push({ k: "water", p }); level = S.h.level; } }
+    const cov = new Float32Array(N * N), lev = new Float32Array(N * N).fill(-1000); let wet = 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let n = 0; for (let b = -2; b < 2; b++) for (let a = -2; a < 2; a++) { const X = i * 4 + a, Y = (N - 1 - j) * 4 + b; if (X >= 0 && Y >= 0 && X < PX && Y < PX) n += water[Y * PX + X]; } cov[j * N + i] = n / 16; if (n) wet++; }
+    let surf = null, wl = null;
+    if (wet) {
+      const seen = new Uint8Array(N * N), q = [];
+      for (let s = 0; s < N * N; s++) if (cov[s] > 0 && !seen[s]) {
+        const c = [s]; seen[s] = 1; for (let k = 0; k < c.length; k++) { const i = c[k] % N, j = c[k] / N | 0; for (let b = -2; b < 3; b++) for (let a = -2; a < 3; a++) { const I = i + a, J = j + b, o = J * N + I; if (I >= 0 && J >= 0 && I < N && J < N && cov[o] > 0 && !seen[o]) { seen[o] = 1; c.push(o); } } }
+        const v = c.map(k => h[k]).sort((a, b) => a - b), P = f => v[Math.min(v.length - 1, v.length * f | 0)]; const touch = sulWater.some(p => p.some(w => c.some(k => Math.abs(k % N * 10 - HALF - w[0]) < 40 && Math.abs((k / N | 0) * 10 - HALF - w[1]) < 40)));
+        if (touch && Math.abs(P(.5) - level) < 9) for (const k of c) lev[k] = level; else if (P(.9) - P(.1) < 7) for (const k of c) lev[k] = P(.2) - .3;
+        else { const set = new Set(c); for (const k of c) lev[k] = h[k]; for (let n = 0; n < 220; n++) { const nx = c.map(k => { let t = 0, w = 0; for (const o of [k, k - 1, k + 1, k - N, k + N]) if (set.has(o)) { t += lev[o]; w++; } return t / w; }); c.forEach((k, i) => lev[k] = nx[i]); } for (const k of c) lev[k] -= .8; }
+      }
+      const rim = new Float32Array(N * N).fill(-1000); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i; if (cov[k] > 0) continue; let m = -1000, d = 9; for (let b = -3; b < 4; b++) for (let a = -3; a < 4; a++) { const I = i + a, J = j + b; if (I < 0 || J < 0 || I >= N || J >= N) continue; const o = J * N + I; if (cov[o] > 0 && lev[o] > m) m = lev[o]; if (cov[o] > 0) d = Math.min(d, Math.max(Math.abs(a), Math.abs(b))); } if (m > -999) { rim[k] = m; h[k] = Math.max(h[k], m + .55 + .25 * d); } }
+      for (let k = 0; k < N * N; k++) if (cov[k] > 0) h[k] = Math.min(mix(lev[k] + .7, lev[k] - 2.6, soft(0, .9, cov[k])), h[k] + 9);
+      const p = [], uv = [], ix = [], id = new Map, L = k => lev[k] > -999 ? lev[k] : rim[k], node = (i, j) => { const k = j * N + i; if (!id.has(k)) { id.set(k, p.length / 3); p.push(i * 10 - HALF, L(k), HALF - j * 10); uv.push(i * 10, j * 10); } return id.get(k); }, full = new Uint8Array(N * N);
+      for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i, c = [k, k + 1, k + N, k + N + 1]; if (!c.some(o => cov[o] > 0) || c.some(o => L(o) < -999)) continue; full[k] = 1; const a = node(i, j), b = node(i + 1, j), d = node(i, j + 1), e = node(i + 1, j + 1); ix.push(a, b, e, a, e, d); }
+      surf = { p, uv, i: ix }; wl = (x, z) => { const a = (x + HALF) / 10, b = (HALF - z) / 10, i = Math.floor(a), j = Math.floor(b); if (i < 0 || j < 0 || i >= N - 1 || j >= N - 1 || !full[j * N + i]) return level; const k = j * N + i, u = a - i, v = b - j; return Math.max(level, (L(k) * (1 - u) + L(k + 1) * u) * (1 - v) + (L(k + N) * (1 - u) + L(k + N + 1) * u) * v); };
+    }
+    const wetAt = (x, y) => isWater(x, y) || sulWater.some(p => inside(p, x, y));
+    await say("Laying the roads", .42);
+
+    /* ---------- 4. Roads, bridges, power lines ---------- */
+    let roads = []; for (const f of map) if (f.l == "segment" && (f.p.subtype || "road") == "road" && ROAD[f.p.class]) for (const g of f.g) for (const p of lineOut(g, (x, y) => !cur(x, y))) roads.push({ k: ROAD[f.p.class], p });
+    roads = join(roads);
+    const sulRoads = [], spans = []; if (S) for (const f of S.f) { if (/^(water|waterfar)$/.test(f.k)) continue; const p = f.p.map(q => [q[0] + so[0], q[1] + so[1]]); if (f.k == "bridge") { const a = W.to(...p[0]), b = W.to(...p[1]); if (a && b && p.every(q => cur(...q))) { const o = { ...f, p: [a, b] }; feats.push(o); spans.push(o); } } else if (p.length == 1) { const a = cur(...p[0]) && W.to(...p[0]); if (a && inBox(a)) feats.push({ ...f, p: [a] }); } else if (f.k == "power") { if (W.cut) for (const q of parts(p.map(c => cur(...c) ? W.to(...c) : null), inBox)) feats.push({ ...f, p: q }); else { const q = p.map(c => W.to(...c)).filter(inBox); if (q.length > 1) feats.push({ ...f, p: q }); } } else for (const q of parts((f.k == "canal" ? p : dense(p, 12)).map(c => cur(...c) ? W.to(...c) : null), inBox)) { const o = { ...f, p: f.k == "canal" ? q : thin(q, .15) }; feats.push(o); if (/primary|tertiary|unclassified|residential/.test(f.k)) sulRoads.push(o); } }
+    for (const r of roads) { /* where the other map takes over, the road ends join */ for (const e of [0, 1]) { const i = e ? r.p.length - 1 : 0, q = r.p[i]; let b = null, m = 26; for (const s of sulRoads) for (const g of [0, s.p.length - 1]) { const d = H(s.p[g][0] - q[0], s.p[g][1] - q[1]); if (d < m) { m = d; b = s.p[g]; } } if (b) r.p[e ? "push" : "unshift"]([...b]); } }
+    if (W.cut) { /* roads that reach the line where the two maps meet find a partner on the other side */ const ends = []; for (const r of [...roads, ...sulRoads]) for (const e of [0, 1]) { const q = e ? r.p.at(-1) : r.p[0], d = W.along(...q); if (Math.abs(d) < 14) ends.push({ q, s: Math.sign(d) || 1, k: r.k }); } for (const a of ends.filter(a => a.s < 0)) { let b = null, m = 500; for (const c of ends) if (c.s > 0 && !c.on) { const d = H(c.q[0] - a.q[0], c.q[1] - a.q[1]); if (d < m) { m = d; b = c; } } if (b && /primary|tertiary|uncl/.test(a.k + b.k)) { b.on = 1; const u = W.u, e = 60 + m * .3, P = [a.q, [a.q[0] + u[0] * e, a.q[1] + u[1] * e], [b.q[0] - u[0] * e, b.q[1] - u[1] * e], b.q], p = []; for (let t = 0; t <= 1.001; t += .05) p.push([0, 1].map(i => (1 - t) ** 3 * P[0][i] + 3 * t * (1 - t) ** 2 * P[1][i] + 3 * t * t * (1 - t) * P[2][i] + t ** 3 * P[3][i])); roads.push({ k: a.k == "primary" ? "tertiary" : a.k, p }); } } }
+    /* each village needs a street and a main road */
+    const nearTo = (p, c) => { let m = 1e9; for (const q of dense(p, 20)) m = Math.min(m, H(q[0] - c[0], q[1] - c[1])); return m; };
+    sides.forEach((s, i) => { if (sul && !i) return; if (!roads.some(r => /resid|uncl/.test(r.k) && len(r.p) > 90 && nearTo(r.p, s.c) < 350)) { const R = roads.filter(r => r.k != "track").sort((a, b) => nearTo(a.p, s.c) - nearTo(b.p, s.c))[0]; let d = [1, .2], o = s.c; if (R && nearTo(R.p, s.c) < 300) { const q = dense(R.p, 8), k = q.reduce((b, p, i) => H(p[0] - s.c[0], p[1] - s.c[1]) < H(q[b][0] - s.c[0], q[b][1] - s.c[1]) ? i : b, 0), a = q[Math.max(0, k - 1)], b = q[Math.min(q.length - 1, k + 1)], l = H(b[0] - a[0], b[1] - a[1]) || 1; d = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; o = q[k]; roads.push({ k: "residential", p: [[o[0] + d[0] * 170, o[1] + d[1] * 170], [o[0] + d[0] * 90 + 3, o[1] + d[1] * 90 - 2], o] }); } else roads.push({ k: "residential", p: [[o[0] - 160, o[1] - 30], [o[0] - 60, o[1] + 6], o, [o[0] + 120, o[1] + 14]] }); } });
+    if (![...roads, ...feats].some(r => r.k == "primary" && nearTo(r.p, [0, 0]) < 1700)) { const R = roads.filter(r => r.k != "track").sort((a, b) => (b.k == "tertiary") - (a.k == "tertiary") || len(b.p) * (nearTo(b.p, sides[0].c) < 700 ? 3 : 1) - len(a.p) * (nearTo(a.p, sides[0].c) < 700 ? 3 : 1))[0]; R.k = "primary"; }
+    for (const r of roads) {
+      if (r.k == "primary") r.w = 6.3; if (r.k == "track") { feats.push(r); continue; }
+      const q = dense(r.p, 4), on = q.map(c => wetAt(...c)), out = []; let i = 0;
+      while (i < q.length) { if (!on[i]) { out.push(q[i++]); continue; } let j = i; while (j < q.length && (on[j] || on[j + 1] || on[j + 2])) j++; const a = out.at(-1), b = q[Math.min(j, q.length - 1)]; if (a && j < q.length && H(b[0] - a[0], b[1] - a[1]) > 5) { const o = { k: "bridge", p: [a, b] }; if (!spans.some(s => H((s.p[0][0] + s.p[1][0] - a[0] - b[0]) / 2, (s.p[0][1] + s.p[1][1] - a[1] - b[1]) / 2) < 25)) { spans.push(o); feats.push(o); } } i = j; }
+      r.p = thin(out, .25); if (r.p.length > 1 && len(r.p) > 7) feats.push(r);
+    }
+    { const P = []; for (const f of map) if (f.l == "infrastructure" && f.p.class == "power_line" && f.t == 2) for (const g of f.g) P.push({ k: "power", p: g }); for (const f of join(P, 3)) { if (len(f.p) < 120) continue; const q = []; let d = 0; const e = dense(f.p, 10); e.forEach((c, i) => { if (i % 28 == 0 || i == e.length - 1) q.push(c); }); for (const p of parts(q.map(c => cur(...c) ? null : W.to(...c)), inBox)) feats.push({ k: "power", p }); } }
+    const ways = feats.filter(f => /^(primary|tertiary|unclassified|residential|track)$/.test(f.k)), rb = bins(20); for (const r of ways) { const q = dense(r.p, 4); q.forEach((c, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = H(b[0] - a[0], b[1] - a[1]) || 1; rb.add(c[0], c[1], { x: c[0], y: c[1], n: [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], r, w: r.k == "primary" ? 4 : r.k == "track" ? 1.2 : 2.4 }); }); }
+    const roadNear = (x, y, r) => { let b = null, m = r; rb.near(x, y, r, q => { const d = H(q.x - x, q.y - y) - q.w; if (d < m) { m = d; b = q; } }); return b && { d: m, q: b }; };
+
+    /* ---------- 5. Houses ---------- */
+    await say("Finding the houses", .5);
+    const rows = []; if (S) for (const r of S.b) { const x = r[0] + so[0], y = r[1] + so[1]; if (!cur(x, y)) continue; const q = W.to(x, y); if (q && inBox(q)) rows.push([q[0], q[1], ...r.slice(2)]); }
+    const nSul = rows.length, hb = bins(25), put = r => { rows.push(r); hb.add(r[0], r[1], r, 0); }; rows.forEach(r => hb.add(r[0], r[1], r));
+    for (const f of map) if (f.l == "building" && f.own && f.t == 3 && f.g[0]?.length > 3) {
+      const g = f.g[0]; let m = null, cx = 0, cy = 0; for (const c of g) { cx += c[0]; cy += c[1]; } if (cur(cx / g.length, cy / g.length)) continue;
+      for (let i = 0; i < g.length - 1; i++) { const d = [g[i + 1][0] - g[i][0], g[i + 1][1] - g[i][1]], l = H(...d); if (l < 1) continue; const c = d[0] / l, s = d[1] / l; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (const p of g) { const a = p[0] * c + p[1] * s, b = p[1] * c - p[0] * s; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); } const ar = (a1 - a0) * (b1 - b0); if (!m || ar < m.ar) m = { ar, a: Math.atan2(s, c), l: a1 - a0, w: b1 - b0, x: (a0 + a1) / 2 * c - (b0 + b1) / 2 * s, y: (a0 + a1) / 2 * s + (b0 + b1) / 2 * c }; }
+      if (!m || m.ar < 7) continue; if (m.w > m.l) { [m.l, m.w] = [m.w, m.l]; m.a += Math.PI / 2; } const q = W.to(m.x, m.y); if (!q || !inBox(q) || wetAt(...q)) continue; const l = clamp(m.l, 2.6, 30), w = clamp(m.w, 2.2, 18);
+      if (hb.near(q[0], q[1], 20, r => H(r[0] - q[0], r[1] - q[1]) < (Math.min(r[3], w) + 1) / 2)) continue;
+      const R = rng(seedOf(m.x * 10, m.y * 10)), e = l * w, t = e < 20 && R() < .7 ? 4 : R() < (w > 11 ? .2 : .53) ? 0 : R() < .42 ? 1 : R() < .62 ? 2 : 3; put([q[0], q[1], l, w, Math.atan2(Math.sin(m.a), Math.cos(m.a)), t, R() * 1000 | 0]);
+    }
+    let guessed = 0; sides.forEach((s, i) => { if (sul && !i) return; const have = rows.filter(r => H(r[0] - s.c[0], r[1] - s.c[1]) < 500).length; if (have > 45) return; const R = rng(seedOf(...s.c) ^ 77); let want = 110 - have; for (const r of ways) if (r.k != "track" && want > 0) for (const q of dense(r.p, 15)) { const d = H(q[0] - s.c[0], q[1] - s.c[1]); if (d > 420 || want <= 0) continue; for (const e of [-1, 1]) { const o = roadNear(q[0], q[1], 9); if (!o || R() > .75 - d / 900) continue; const l = 7 + R() * 7, w = 5.5 + R() * 3, k = e * (5 + w / 2 + R() * 4), x = q[0] + o.q.n[0] * k, y = q[1] + o.q.n[1] * k; if (wetAt(x, y) || steep(x, y) > .3 || roadNear(x, y, w / 2 + 2) || hb.near(x, y, 24, b => H(b[0] - x, b[1] - y) < (l + b[2]) / 2 + 1)) continue; put([x, y, l, w, Math.atan2(-o.q.n[0], o.q.n[1]), R() < .5 ? 0 : R() < .5 ? 1 : 2, R() * 1000 | 0]); want--; guessed++; } } });
+
+    /* ---------- 6. Places that every village gets: the office, the school, the bus stop, the airstrip ---------- */
+    const drop = new Set, taken = [], clear = (x, y, r) => { hb.near(x, y, r + 16, b => { if (H(b[0] - x, b[1] - y) < r + b[2] / 2) drop.add(b); }); };
+    const sign = (s, mr, hi, en) => s.lang == "en" ? en : (s.lang == "hi" ? hi : mr) + (s.local ? " " + s.local : "");
+    for (const [i, s] of sides.entries()) {
+      s.lang = s.cc == "in" || !s.cc ? /maharashtra|^goa$/i.test(s.state || "Maharashtra") ? "mr" : "hi" : "en";
+      if (sul && !i) { const c = JSON.parse(JSON.stringify(window.PLACE)), mv = a => { const q = W.to(a[0] + so[0], a[1] + so[1]); return [q[0], q[1], ...a.slice(2)]; }, L = structuredClone(c.lm), T = S.h.strip, q = W.to(T.x + so[0], T.n + so[1]); L.gp.at = mv(L.gp.at); L.school.at = mv(L.school.at); L.hall.at = mv(L.hall.at); L.bus.near = mv(L.bus.near); L.tank = mv(L.tank); L.ram = null; L.han = []; L.shrine = []; L.spots = []; s.lm = L; s.strip = { ...T, x: q[0], n: q[1] }; s.tree = [c.tree[0] + s.c[0], c.tree[1] - s.c[1]]; s.off = [s.c[0], -s.c[1]]; continue; }
+      const R = rng(seedOf(s.lat * 1e4, s.lon * 1e4)), c = s.c, free = (x, y, r) => !wetAt(x, y) && !roadNear(x, y, r) && !taken.some(t => H(t[0] - x, t[1] - y) < t[2] + r), spot = (r, near, far, back) => { /* beside a road, facing it, as few houses in the way as possible */ let b = null, m = 1e9; for (const w of ways) if (w.k != "track") for (const q of dense(w.p, 9)) { const d = H(q[0] - c[0], q[1] - c[1]); if (d < near || d > far) continue; const o = roadNear(q[0], q[1], 9); if (!o) continue; for (const e of [-1, 1]) { const k = e * (r + back + o.q.w), x = q[0] + o.q.n[0] * k, y = q[1] + o.q.n[1] * k; if (!free(x, y, r)) continue; let n = 0; hb.near(x, y, r + 16, h => { if (H(h[0] - x, h[1] - y) < r + h[2] / 2) n++; }); const v = d * .02 + n * 9 + steep(x, y) * 60; if (v < m) { m = v; b = [x, y, Math.atan2(-o.q.n[0] * e, o.q.n[1] * e)]; } } } if (b) { clear(b[0], b[1], r); taken.push([b[0], b[1], r]); } return b; };
+      const L = s.lm = { ram: null, han: [], shrine: [], spots: [], shops: [] }, gp = spot(8.5, 0, 420, 1), sc = spot(15, 50, 600, 1), nm = s.name;
+      if (gp) L.gp = { at: gp, sign: sign(s, "ग्रामपंचायत", "ग्राम पंचायत", nm + " village office"), name: { mr: "ग्रामपंचायत", hi: "ग्राम पंचायत", en: "Village office" }[s.lang], en: s.lang == "en" ? "Village office" : "Grampanchayat" };
+      if (sc) L.school = { at: sc, sign: { mr: "विद्या मंदिर" + (s.local ? ", " + s.local : ""), hi: "विद्यालय", en: nm + " School" }[s.lang], name: { mr: "विद्या मंदिर", hi: "विद्यालय", en: "School" }[s.lang], en: "Village school" };
+      const big = ways.filter(w => w.k == "primary" || w.k == "tertiary"), near = (w, c) => dense(w.p, 10).reduce((b, q) => H(q[0] - c[0], q[1] - c[1]) < H(b[0] - c[0], b[1] - c[1]) ? q : b, w.p[0]), bp = (big.length ? big : ways).map(w => near(w, c)).sort((a, b) => H(a[0] - c[0], a[1] - c[1]) - H(b[0] - c[0], b[1] - c[1]))[0] || c; L.bus = { near: bp, sign: sign(s, "बस थांबा", "बस स्टॉप", nm + " bus stop"), name: { mr: "बस थांबा", hi: "बस स्टॉप", en: "Bus stop" }[s.lang], en: "Bus stop" }; taken.push([...bp, 12]);
+      /* the airstrip: 340 m of the flattest free ground nearby */
+      let best = null, m = 1e9; for (let n = 0; n < 900; n++) { const a = R() * 6.2832, d = 170 + R() * 560, e = R() * 3.1416, x = c[0] + Math.cos(a) * d, y = c[1] + Math.sin(a) * d, dx = Math.cos(e), dn = Math.sin(e); let hit = 0, lo = 1e9, hi = -1e9; const y0 = ground(x - dx * 125, y - dn * 125), y1 = ground(x + dx * 215, y + dn * 215); let bad = Math.abs(y1 - y0) * .6; for (let t = -140; t <= 230 && hit < 900; t += 10) { const px = x + dx * t, py = y + dn * t; if (H(px - c[0], py - c[1]) > 900) { hit = 999; break; } const g = ground(px, py) - mix(y0, y1, (t + 125) / 340); bad += Math.abs(g) * .25; for (const v of [-24, -12, 0, 12, 24]) if (wetAt(px - dn * v, py + dx * v)) hit = 999; if (roadNear(px, py, 15)) hit += 30; hb.near(px, py, 30, () => { hit++; }); } for (const t of [-46]) if (taken.some(k => H(k[0] - x, k[1] - y) < k[2] + 60)) hit += 20; if (hit >= 999) continue; const v = bad + hit * 1.5 + d * .004; if (v < m) { m = v; best = { x, n: y, dx, dn, s0: -125, s1: 215 }; } }
+      s.strip = best ||= { x: c[0] + 200, n: c[1], dx: 0, dn: 1, s0: -125, s1: 215 }; for (let t = -140; t <= 230; t += 12) clear(best.x + best.dx * t, best.n + best.dn * t, 24);
+      { /* level it */ const y0 = ground(best.x + best.dx * -125, best.n + best.dn * -125), y1 = ground(best.x + best.dx * 215, best.n + best.dn * 215), i0 = Math.floor((best.x + HALF) / 10), j0 = Math.floor((best.n + HALF) / 10); for (let j = j0 - 32; j <= j0 + 32; j++) for (let i = i0 - 32; i <= i0 + 32; i++) { if (i < 0 || j < 0 || i >= N || j >= N) continue; const x = i * 10 - HALF - best.x, y = j * 10 - HALF - best.n, t = x * best.dx + y * best.dn, v = Math.abs(x * best.dn - y * best.dx), k = soft(62, 26, v) * soft(-190, -140, t) * soft(280, 230, t); if (k > 0 && !(cov[j * N + i] > 0)) h[j * N + i] = mix(h[j * N + i], mix(y0, y1, clamp((t + 125) / 340, -.1, 1.1)), k); } }
+      const tr = spot(5, 10, 300, 3) || [c[0] + 12, c[1] + 12]; s.tree = [tr[0], -tr[1]];
+    }
+    const houses = rows.filter(r => !drop.has(r)), strips = sides.map(s => s.strip), onStrip = (x, y, m = 0) => strips.some(s => { const a = x - s.x, b = y - s.n, t = a * s.dx + b * s.dn; return t > s.s0 - 20 - m && t < s.s1 + 20 + m && Math.abs(a * s.dn - b * s.dx) < 16 + m || H(x - (s.x - s.dx * 46 - s.dn * 27), y - (s.n - s.dn * 46 + s.dx * 27)) < 12 + m || H(x - (s.x - s.dx * 46 + s.dn * 27), y - (s.n - s.dn * 46 - s.dx * 27)) < 12 + m; });
+    for (const s of sides) { const L = ways.filter(w => /resid|uncl/.test(w.k) && len(w.p) > 75).map(w => ({ w, d: nearTo(w.p, s.c) })).sort((a, b) => a.d - b.d)[0]?.w || ways.find(w => w.k != "track"); if (sul && s === sides[0]) { const e = [29 + so[0], -186 * -1 * -1 + so[1]], g = W.to(...e); const q = sulRoads.find(r => H(r.p.at(-1)[0] - g[0], r.p.at(-1)[1] - g[1]) < 9); if (q) { s.road = dense(q.p, 3); continue; } } let p = L.p.slice(); if (H(p[0][0] - s.c[0], p[0][1] - s.c[1]) < H(p.at(-1)[0] - s.c[0], p.at(-1)[1] - s.c[1])) p.reverse(); const q = dense(p, 3), k = q.reduce((b, c, i) => H(c[0] - s.c[0], c[1] - s.c[1]) < H(q[b][0] - s.c[0], q[b][1] - s.c[1]) ? i : b, 0), e = Math.min(q.length, Math.max(28, k + 15)); s.road = q.slice(0, e); }
+
+    /* ---------- 7. Fields, yards and the colours of the ground ---------- */
+    await say("Ploughing the fields", .6);
+    const cover = canvas(400), cg = cover.getContext("2d", { willReadFrequently: true }); cg.fillStyle = "#000"; cg.fillRect(0, 0, 400, 400); const CL = { urban: 40, crop: 80, grass: 120, shrub: 160, forest: 200, barren: 240 };
+    for (const k of Object.keys(CL)) for (const f of map) if (f.l == "land_cover" && f.t == 3 && f.p.subtype == k) { cg.fillStyle = `rgb(${CL[k]},0,0)`; cg.beginPath(); for (const r of f.g) for (const q of shape(r)) { q.forEach((c, i) => cg[i ? "lineTo" : "moveTo"]((c[0] + HALF) / 10, (HALF - c[1]) / 10)); cg.closePath(); } cg.fill("evenodd"); }
+    const cd = cg.getImageData(0, 0, 400, 400).data, land = (x, y) => Math.round(cd[(clamp(Math.floor((HALF - y) / 10), 0, 399) * 400 + clamp(Math.floor((x + HALF) / 10), 0, 399)) * 4] / 40);   // 1 houses, 2 fields, 3 grass, 4 bushes, 5 trees, 6 bare
+    const crowd = (x, y, r) => { let n = 0; hb.near(x, y, r, b => { if (!drop.has(b) && H(b[0] - x, b[1] - y) < r) n++; }); return n; };
+    const tilled = (x, y) => { const s = steep(x, y), l = land(x, y); return s < (l == 2 ? .2 : l == 3 || l == 5 ? .11 : .07); };
+    const CS = 1000, cp = new Uint8ClampedArray(CS * CS * 4), cx = (x) => (x + HALF) / 4, cy = y => (HALF - y) / 4;
+    for (let j = 0; j < CS; j++) for (let i = 0; i < CS; i++) { const k = (j * CS + i) * 4, x = i * 4 - HALF + 2, y = HALF - j * 4 - 2; cp[k + 3] = 255; cp[k + 1] = (i % 2 || j % 2) && k > 7 ? cp[k - 3] : land(x, y) == 1 ? 90 : 200; }
+    const fillCrop = (p, r, g, b) => { const q = p.map(c => [cx(c[0]), cy(c[1])]); let y0 = Math.max(0, Math.floor(Math.min(...q.map(c => c[1])))), y1 = Math.min(CS - 1, Math.ceil(Math.max(...q.map(c => c[1])))); for (let y = y0; y <= y1; y++) { const X = []; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, b2] = q[i], [d, e] = q[j], Y = y + .5; if (b2 > Y != e > Y) X.push((d - a) * (Y - b2) / (e - b2) + a); } X.sort((a, b) => a - b); for (let n = 0; n + 1 < X.length; n += 2) for (let x = Math.max(0, Math.ceil(X[n] - .5)); x < Math.min(CS, X[n + 1] - .5); x++) { const k = (y * CS + x) * 4; cp[k] = r; cp[k + 1] = g; cp[k + 2] = b; } } };
+    const GP = 4096, K = GP / 4000, gc = canvas(GP), G = gc.getContext("2d"), px = (x, y) => [(x + HALF) * K, (HALF - y) * K];
+    { /* dry grass, red soil and green patches */ const n = canvas(512), g = n.getContext("2d"), im = g.createImageData(512, 512), R = rng(99), lat = Array.from({ length: 5 }, (_, o) => { const s = 4 << o, a = Array.from({ length: s * s }, R); return (u, v) => { const x = u * s, y = v * s, i = Math.floor(x), j = Math.floor(y), p = x - i, q = y - j, a2 = (i, j) => a[(j % s) * s + i % s], e = p * p * (3 - 2 * p), f = q * q * (3 - 2 * q); return mix(mix(a2(i, j), a2(i + 1, j), e), mix(a2(i, j + 1), a2(i + 1, j + 1), e), f); }; }); for (let j = 0; j < 512; j++) for (let i = 0; i < 512; i++) { const u = i / 512, v = j / 512, a = lat[0](u, v) * .5 + lat[1](u, v) * .3 + lat[2](u, v) * .2, b = lat[1](v, u) * .5 + lat[2](v, u) * .3 + lat[3](v, u) * .2, r = soft(.5, .68, a), w = soft(.52, .66, b), e = (R() - .5) * 26 + (lat[4](u, v) - .5) * 26, k = (j * 512 + i) * 4; im.data[k] = mix(mix(158, 168, r), 118, w * (1 - r)) + e; im.data[k + 1] = mix(mix(133, 112, r), 124, w * (1 - r)) + e; im.data[k + 2] = mix(mix(90, 76, r), 72, w * (1 - r)) + e; im.data[k + 3] = 255; } g.putImageData(im, 0, 0); G.fillStyle = G.createPattern(n, "repeat"); G.save(); G.scale(1.6, 1.6); G.fillRect(0, 0, GP, GP); G.restore(); }
+    const poly = p => { G.beginPath(); p.forEach((c, i) => G[i ? "lineTo" : "moveTo"](...px(...c))); G.closePath(); }, trees = []; if (S) for (const t of S.t) { const x = t[0] + so[0], y = t[1] + so[1]; if (!cur(x, y)) continue; const q = W.to(x, y); if (q && inBox(q)) trees.push([q[0], q[1], t[2], t[3]]); }
+    const plant = (x, y, k, s) => { if (inBox([x, y]) && !curW(x, y) && !wetAt(x, y) && !onStrip(x, y, 3) && !roadNear(x, y, k == 2 ? 1.2 : 2.2) && !hb.near(x, y, 20, b => !drop.has(b) && H(b[0] - x, b[1] - y) < b[2] / 2 + (k == 2 ? .8 : 1.6)) && !taken.some(t => H(t[0] - x, t[1] - y) < t[2] + 1)) trees.push([x, y, k, s]); };
+    const kindOf = R => { const a = R(); return a < .5 ? 0 : a < .62 ? 1 : a < .88 ? 2 : 3; }, Q = 104, NQ = Math.ceil(HALF / Q) + 1, knot = (i, j) => { const R = rng(seedOf(i * 31, j * 17)); return [i * Q + (R() - .5) * Q * .62, j * Q + (R() - .5) * Q * .62]; };
+    const shades = { cane: ["#5b7a39", "#557536", "#66853f", "#4f6f33", "#6f9048"], jowar: ["#8f9c55", "#7f9450"], wheat: ["#b39a5e", "#a68d57", "#bda468"], bean: ["#6d9a4a", "#78a552", "#83ad5b"], zendu: ["#8a8f45"], bare: ["#5a3b2b", "#6b4a33", "#4d3226", "#7a583c", "#96754e"] };
+    for (let j = -NQ; j < NQ; j++) for (let i = -NQ; i < NQ; i++) {
+      const c = [knot(i, j), knot(i + 1, j), knot(i + 1, j + 1), knot(i, j + 1)], m = [(c[0][0] + c[2][0]) / 2, (c[0][1] + c[2][1]) / 2]; if (Math.abs(m[0]) > HALF + 90 || Math.abs(m[1]) > HALF + 90 || c.every(q => curW(...q))) continue; const R = rng(seedOf(i * 7 + 3, j * 11 + 5)), turn = R() < .5, n = 2 + Math.floor(R() * 5), at = (u, v) => { const [a, b, d, e] = c; return [mix(mix(a[0], b[0], u), mix(e[0], d[0], u), v), mix(mix(a[1], b[1], u), mix(e[1], d[1], u), v)]; };
+      for (let s = 0; s < n; s++) for (let half = 0; half < (n < 5 ? 2 : 1); half++) {
+        const a = s / n, b = (s + 1) / n, e0 = half / (n < 5 ? 2 : 1), e1 = e0 + 1 / (n < 5 ? 2 : 1), P = turn ? [at(a, e0), at(b, e0), at(b, e1), at(a, e1)] : [at(e0, a), at(e0, b), at(e1, b), at(e1, a)], o = [(P[0][0] + P[2][0]) / 2, (P[0][1] + P[2][1]) / 2], r = R(), z = R(), sh2 = R(); if (!tilled(...o) || crowd(...o, 34) > 3 || P.every(q => wetAt(...q))) { continue; }
+        const long = [P[3][0] - P[0][0], P[3][1] - P[0][1]], wide2 = [P[1][0] - P[0][0], P[1][1] - P[0][1]], d = H(...long) > H(...wide2) ? long : wide2, dir = ((Math.round(Math.atan2(-d[1], d[0]) / Math.PI * 16) % 16) + 16) % 16, V = z * 16 | 0, kind = r < .46 ? "cane" : r < .74 ? V < 5 ? "jowar" : V < 9 ? "wheat" : V < 13 ? "bean" : "zendu" : "bare", C = shades[kind], inner = P.map(q => [mix(q[0], o[0], .06), mix(q[1], o[1], .06)]);
+        poly(P); G.fillStyle = "#5d6a38"; G.fill(); poly(P.map(q => [mix(q[0], o[0], .025), mix(q[1], o[1], .025)])); G.fillStyle = C[Math.floor(sh2 * C.length)]; G.fill(); fillCrop(P, 0, 20, 0); if (kind != "bare") fillCrop(inner, kind == "cane" ? 200 + (sh2 * 50 | 0) : 70 + (sh2 * 60 | 0), 0, V << 4 | dir);
+        { /* rows that can be seen from above */ G.save(); poly(P); G.clip(); G.strokeStyle = kind == "bare" ? "rgba(30,18,10,.18)" : "rgba(25,40,10,.16)"; G.lineWidth = 1; G.beginPath(); const l = H(...d), ux = d[0] / l, uy = d[1] / l; for (let t = -60; t < 60; t += 4) { G.moveTo(...px(o[0] - uy * t - ux * 70, o[1] + ux * t - uy * 70)); G.lineTo(...px(o[0] - uy * t + ux * 70, o[1] + ux * t + uy * 70)); } G.stroke(); G.restore(); }
+        for (const q of dense([P[0], P[3]], 17)) if (R() < .17) plant(q[0] + R() * 2, q[1] + R() * 2, kindOf(R), .7 + R() * .5);
+      }
+    }
+    await say("Planting trees", .72);
+    /* bushes and trees on the slopes, in the yards and along the roads */
+    for (let j = -100; j < 100; j++) for (let i = -100; i < 100; i++) { const R = rng(seedOf(i * 13 + 1, j * 29 + 2)), x = (i + R()) * 20, y = (j + R()) * 20, l = land(x, y); if (curW(x, y) || tilled(x, y) && l != 5) continue; const p = l == 5 ? .8 : l == 4 ? .4 : .22; if (R() < p) plant(x, y, l == 5 ? R() < .65 ? 0 : 3 : R() < .75 ? 2 : 0, .6 + R() * .6); if (l == 5 && R() < .4) plant(x + 9, y - 7, 0, .7 + R() * .5); }
+    const thinYard = Math.min(1, 1300 / houses.length);
+    for (const r of houses.slice(0)) { if (curW(r[0], r[1])) continue; const R = rng(seedOf(r[0] * 3, r[1] * 3)); for (let k = 0; k < 3; k++) if (R() < .42 * thinYard) { const a = R() * 6.28, d = r[2] / 2 + 3 + R() * 7; plant(r[0] + Math.cos(a) * d, r[1] + Math.sin(a) * d, kindOf(R), .65 + R() * .5); } }
+    for (const w of ways) if (/prim|tert/.test(w.k)) { const R = rng(seedOf(w.p[0][0] * 5, w.p[0][1] * 5)); for (const q of dense(w.p, 19)) if (R() < .45) { const o = roadNear(q[0], q[1], 9), e = R() < .5 ? -1 : 1, k = R(); if (o) plant(q[0] + o.q.n[0] * e * (7 + k * 3), q[1] + o.q.n[1] * e * (7 + k * 3), R() < .7 ? 0 : 3, .8 + R() * .5); } }
+    { /* earth around the houses and along the roads, then water with its banks */
+      const blob = canvas(64), b = blob.getContext("2d"), q = b.createRadialGradient(32, 32, 8, 32, 32, 32); q.addColorStop(0, "rgba(141,110,76,.95)"); q.addColorStop(.6, "rgba(137,112,76,.75)"); q.addColorStop(1, "rgba(137,118,76,0)"); b.fillStyle = q; b.fillRect(0, 0, 64, 64);
+      for (const r of houses) { if (curW(r[0], r[1])) continue; const d = r[2] + 15, [X, Y] = px(r[0], r[1]); G.drawImage(blob, X - d * K, Y - d * K, 2 * d * K, 2 * d * K); } for (const r of houses) { const e = r[2] / 2 + 4; fillCrop([[r[0] - e, r[1] - e], [r[0] + e, r[1] - e], [r[0] + e, r[1] + e], [r[0] - e, r[1] + e]], 0, 60, 0); }
+      for (const t of taken) { const d = t[2] * 1.5, [X, Y] = px(t[0], t[1]); G.drawImage(blob, X - d * K, Y - d * K, 2 * d * K, 2 * d * K); fillCrop([[t[0] - t[2], t[1] - t[2]], [t[0] + t[2], t[1] - t[2]], [t[0] + t[2], t[1] + t[2]], [t[0] - t[2], t[1] + t[2]]], 0, 20, 0); }
+      G.lineCap = G.lineJoin = "round"; for (const w of ways) { const s = w.k == "primary" ? 11 : w.k == "tertiary" ? 8 : w.k == "track" ? 3 : 6.5; for (const [e, c] of w.k == "track" ? [[s, "rgba(165,130,92,.85)"]] : [[s + 3, "rgba(128,108,72,.55)"], [s, w.k == "primary" ? "#7c6a54" : "#8a7255"]]) { G.strokeStyle = c; G.lineWidth = e * K; G.beginPath(); w.p.forEach((q, i) => G[i ? "lineTo" : "moveTo"](...px(...q))); G.stroke(); } for (const q of dense(w.p, 3)) { const e = s / 2 + 1.5; fillCrop([[q[0] - e, q[1] - e], [q[0] + e, q[1] - e], [q[0] + e, q[1] + e], [q[0] - e, q[1] + e]], 0, 10, 0); } }
+      for (const f of feats) if (f.k == "canal" || f.k == "stream") { G.strokeStyle = "#6f6a4a"; G.lineWidth = ((f.w || 4) + 5) * K; G.beginPath(); f.p.forEach((q, i) => G[i ? "lineTo" : "moveTo"](...px(...q))); G.stroke(); G.strokeStyle = "#47594a"; G.lineWidth = (f.w || 4) * K; G.stroke(); for (const q of dense(f.p, 4)) { const e = (f.w || 4) / 2 + 3; fillCrop([[q[0] - e, q[1] - e], [q[0] + e, q[1] - e], [q[0] + e, q[1] + e], [q[0] - e, q[1] + e]], 0, 30, 0); } }
+      if (wet) { const m = canvas(PX), g = m.getContext("2d"), im = g.createImageData(PX, PX); for (let k = 0; k < PX * PX; k++) if (water[k]) { im.data[k * 4] = 52; im.data[k * 4 + 1] = 82; im.data[k * 4 + 2] = 66; im.data[k * 4 + 3] = 255; const i = k % PX, j = k / PX | 0, c = ((j * CS / PX | 0) * CS + (i * CS / PX | 0)) * 4; cp[c] = cp[c + 1] = cp[c + 2] = 0; } g.putImageData(im, 0, 0); G.save(); G.shadowColor = "rgb(108,104,66)"; G.shadowBlur = 22; G.drawImage(m, 0, 0, GP, GP); G.drawImage(m, 0, 0, GP, GP); G.restore(); }
+      for (const s of strips) if (!(sul && s === strips[0])) { const a = [s.x + s.dx * (s.s0 - 12), s.n + s.dn * (s.s0 - 12)], b = [s.x + s.dx * (s.s1 + 12), s.n + s.dn * (s.s1 + 12)], v = [-s.dn, s.dx], P = e => [[a[0] + v[0] * e, a[1] + v[1] * e], [b[0] + v[0] * e, b[1] + v[1] * e], [b[0] - v[0] * e, b[1] - v[1] * e], [a[0] - v[0] * e, a[1] - v[1] * e]]; poly(P(17)); G.fillStyle = "#87804f"; G.fill(); poly(P(9.5)); G.fillStyle = "#a9855c"; G.fill(); fillCrop(P(20), 0, 30, 0); for (const e of [-1, 1]) { const q = [s.x - s.dx * 46 + v[0] * 27 * e, s.n - s.dn * 46 + v[1] * 27 * e]; fillCrop([[q[0] - 13, q[1] - 13], [q[0] + 13, q[1] - 13], [q[0] + 13, q[1] + 13], [q[0] - 13, q[1] + 13]], 0, 30, 0); } }
+    }
+    { /* fine grain over the new ground */ const n = canvas(256), g = n.getContext("2d"), im = g.createImageData(256, 256), R = rng(5); for (let k = 0; k < 65536; k++) { const v = R() < .5 ? 0 : 255; im.data[k * 4] = im.data[k * 4 + 1] = im.data[k * 4 + 2] = v; im.data[k * 4 + 3] = R() * 22; } g.putImageData(im, 0, 0); G.fillStyle = G.createPattern(n, "repeat"); G.fillRect(0, 0, GP, GP); }
+    if (S) { /* Sulambi's own picture of its fields, laid over its side */
+      const pic = await createImageBitmap(new Blob([await bytes("data/ground.jpg")], { type: "image/jpeg" })), q = await createImageBitmap(new Blob([await bytes("data/crop.png")], { type: "image/png" }), { premultiplyAlpha: "none", colorSpaceConversion: "none" }), qc = canvas(1000), qg = qc.getContext("2d", { willReadFrequently: true }); qg.drawImage(q, 0, 0); const qd = qg.getImageData(0, 0, 1000, 1000).data, u = [W.u[0], -W.u[1]], end = so[0] * W.u[0] + so[1] * W.u[1] + lim;
+      for (const z of W.zones) { const a = Math.max(z.a, -9000), b = Math.min(z.b, end, 9000); if (b <= a) continue; const A0 = a * z.s + z.t - .7, B0 = b * z.s + z.t + .7, v = [-u[1], u[0]], P = [[A0, -9000], [B0, -9000], [B0, 9000], [A0, 9000]].map(([s, t]) => [(u[0] * s + v[0] * t + HALF) * K, (u[1] * s + v[1] * t + HALF) * K]); G.save(); G.beginPath(); P.forEach((c, i) => G[i ? "lineTo" : "moveTo"](...c)); G.closePath(); G.clip();
+        const s = z.s - 1, M = [1 + s * u[0] * u[0], s * u[0] * u[1], s * u[0] * u[1], 1 + s * u[1] * u[1]], r0 = [so[0] - HALF, -so[1] - HALF], e = [M[0] * r0[0] + M[2] * r0[1] + z.t * u[0], M[1] * r0[0] + M[3] * r0[1] + z.t * u[1]], f = 4000 / pic.width * K; G.setTransform(M[0] * f, M[1] * f, M[2] * f, M[3] * f, (e[0] + HALF) * K, (e[1] + HALF) * K); G.beginPath(); G.rect(6, 6, pic.width - 12, pic.height - 12); G.clip(); G.drawImage(pic, 0, 0); G.restore(); }
+      for (let j = 0; j < CS; j++) for (let i = 0; i < CS; i++) { const r = W.back(i * 4 - HALF + 2, HALF - j * 4 - 2); if (!cur(...r)) continue; const a = clamp(Math.floor((r[0] - so[0] + HALF) / 4), 0, 999), b = clamp(Math.floor((HALF - r[1] + so[1]) / 4), 0, 999), k = (j * CS + i) * 4, o = (b * 1000 + a) * 4; cp[k] = qd[o]; cp[k + 1] = qd[o + 1]; cp[k + 2] = qd[o + 2]; } pic.close?.();
+    }
+    const cc = canvas(CS), cq = cc.getContext("2d"); cq.putImageData(new ImageData(cp, CS, CS), 0, 0);
+
+    /* ---------- 8. The far hills, fitted to the edge of the near ones ---------- */
+    const fh = new Float32Array(241 * 241); let fd = 0, fn = 0; const nearAt = (x, y) => h[clamp(Math.round((y + HALF) / 10), 0, 400) * N + clamp(Math.round((x + HALF) / 10), 0, 400)]; for (let j = 0; j < 241; j++) for (let i = 0; i < 241; i++) { const r = W.back(i * 50 - 6000, j * 50 - 6000); fh[j * 241 + i] = far(...r) - datum; } for (let i = 80; i <= 160; i++) for (const [a, b] of [[i, 80], [i, 160], [80, i], [160, i]]) { fd += nearAt(a * 50 - 6000, b * 50 - 6000) - fh[b * 241 + a]; fn++; } for (let k = 0; k < fh.length; k++) fh[k] += fd / fn; for (let i = 80; i <= 160; i++) for (let j = 80; j <= 160; j++) fh[j * 241 + i] = nearAt(i * 50 - 6000, j * 50 - 6000);
+    for (let i = 0; i < N; i++) { const a = Math.floor(i / 5) * 5, b = Math.min(400, a + 5), t = (i - a) / 5; for (const f of [q => q, q => 400 * N + q, q => q * N, q => q * N + 400]) h[f(i)] = mix(h[f(a)], h[f(b)], t); }
+    let low = 1e9, top = [-1e9, 0, 0]; for (const v of fh) low = Math.min(low, v); const mc = sides.find(s => s.mine).c; for (let y = -900; y <= 900; y += 50) for (let x = -900; x <= 900; x += 50) if (H(x, y) < 900) { const g = ground(mc[0] + x, mc[1] + y); if (g > top[0]) top = [g, mc[0] + x, -(mc[1] + y)]; }
+    const sorted = [...h].filter((_, i) => i % 37 == 0).sort((a, b) => a - b), dry = sul ? 33 : Math.max(sorted[sorted.length * .55 | 0] + 6, 14);
+    await say("Opening the doors", .8);
+    /* never more trees than the original Sulambi has, so that the picture is drawn as fast; the villages keep all of theirs, the land around gives some away */
+    { const most = [5600, 1100, 5400, 1300], by = [[], [], [], []]; trees.forEach((t, i) => by[t[2]]?.push([(Math.min(...sides.map(s => H(t[0] - s.c[0], t[1] - s.c[1]))) < 420 ? 0 : 1) + (Math.imul(Math.round(t[0] * 10) * 73856093 ^ Math.round(t[1] * 10) * 19349663, 2654435761) >>> 0) / 4294967296, i])); const gone = new Set(); by.forEach((l, k) => l.sort((a, b) => a[0] - b[0]).slice(most[k]).forEach(e => gone.add(e[1]))); const keep = trees.filter((t, i) => !gone.has(i)); trees.length = 0; for (const t of keep) trees.push(t); }
+    const me = sides.find(s => s.mine), T = me.strip; info = { ms: Math.round(performance.now() - t0), features: feats.length, houses: houses.length, own: nSul, guessed, trees: trees.length, wet, D: Math.round(W.D) };
+    console.info("village", JSON.stringify(info));
+    return { custom: true, rich: true, real: houses.length > 60, source: "overture", key, sides, C: W.C.map(c => [c[0], -c[1]]), limit: W.one ? 1000 : 960, off: sul ? sides[0].off : null, terrain: { datum, level, near: { n: N, step: 10, h }, far: { n: 241, step: 50, h: fh }, strip: sides[0].strip }, features: feats, buildings: houses, trees, ground: gc, crop: cc, surf, wl, lm: sides[0].lm, lane: sides[0].road, tree: sides[0].tree, gate: me.road.at(-1), ridge: [null, [top[1], top[2]]], scrubH: dry, rim: low + 1, detail: 520,
+      notes: [other ? `${sides.map(s => s.name).join(" and ")} stand 2 km apart in this battle.` : "", guessed ? `The map shows few houses here, so ${guessed} of them are estimated.` : "Houses stand where the map shows their outlines; their fronts and heights are a guess."].filter(Boolean) };
+  }
+  let info = null;
+
+  /* ---------- The villages and towns around a place, nearest first ---------- */
+  async function around(p, r = 9000) {
+    for (; ; r *= 2.5) {
+      const list = (await A.around("divisions", p.lat, p.lon, r, ["division"])).filter(f => f.t == 1), F = A.flat(p.lat, p.lon), out = [], J = v => { try { return typeof v == "string" ? JSON.parse(v) : v || {}; } catch { return {}; } };
+      for (const f of list) { if (!/^(locality|neighborhood|macrohood|microhood)$/.test(f.p.subtype || "") || !/^(village|town|city|hamlet|megacity|)$/.test(f.p.class || "")) continue; const name = String(f.p["@name"] || "").slice(0, 60); if (!name) continue; const q = f.g[0][0], [lat, lon] = F.back(...q), n = J(f.p.names), loc = n.common?.mr || n.common?.hi || (Array.isArray(n.common) ? (n.common.find(c => c[0] == "mr") || n.common.find(c => c[0] == "hi"))?.[1] : ""), latin = /[a-z]/i.test(name) ? name : n.common?.en || name; if (out.some(o => H(o.q[0] - q[0], o.q[1] - q[1]) < 250)) continue; out.push({ lat: +lat.toFixed(4), lon: +lon.toFixed(4), name: latin, local: /[\u0900-\u097f]/.test(loc || name) ? loc || name : "", kind: f.p.class || "village", cc: String(f.p.country || "").toLowerCase().slice(0, 2), state: J(f.p.hierarchies)?.[0]?.[1]?.name || p.state || "", d: H(...q), q }); }
+      out.sort((a, b) => a.d - b.d); if (out.filter(o => o.d > 1500).length >= 2 || r > 60000) return out;
+    }
+  }
+  return { build, around, isSul, metres, keyOf, SUL, get: (u, o = {}) => fetch(u, { signal: AbortSignal.timeout(o.ms || 12000) }).then(r => { if (!r.ok) throw new Error("no answer: " + r.status); return r.json(); }), get info() { return info; } };
+})();
+</script>
+<script>(() => {
+  const a = (e) => document.querySelector(e),
+    w = document.body,
+    H = window.VILLAGE,
+    de = [
+      ["बोला", "बात करें", "Talk"],
+      ["यानात बसा", "यान में बैठें", "Fly the spaceship"],
+      ["अंतराळयान", "अंतरिक्ष यान", "Fighter spaceship"],
+      ["विमानात बसा", "विमान में बैठें", "Fly Sato-92"],
+      ["उतरा", "उतरें", "Get off"],
+      ["बसा", "बैठें", ""],
+      ["घंटा वाजवा", "घंटी बजाएँ", "Ring the bell"],
+      ["चहा घ्या", "चाय लें", "Have a tea"],
+      ["गरम चहा!", "गरम चाय!", "Hot tea!"],
+      ["गावाची हद्द", "गाँव की सीमा", "The edge"],
+      ["धावपट्टी", "हवाई पट्टी", "Airstrip"],
+      ["चहा · वडापाव", "चाय · समोसा", "Tea and snacks"],
+      ["फिरायला चला · Start walking", "घूमने चलें · Start walking", "Start walking"],
+      ["दूध", "दूध", "Milk"],
+      ["डबा", "टिफ़िन", "Tiffin"],
+      ["फुलांचे हार", "फूलों की माला", "Garlands"],
+      ["टपाल", "डाक", "Post"],
+      ["गूळ", "गुड़", "Jaggery"],
+      ["औषध", "दवा", "Medicine"],
+      ["शाब्बास! Delivered", "शाबाश! Delivered", "Delivered"],
+      ["उड्डाण! Airborne", "उड़ान! Airborne", "Airborne"],
+    ],
+    ue = {
+      mr: null,
+      hi: ["किराना दुकान", "सैलून", "कृषि सेवा केंद्र", "मोबाइल सेंटर", "जनरल स्टोर", "दर्ज़ी की दुकान", "साइकिल मरम्मत"],
+      en: ["General store", "Barber", "Farm supplies", "Mobile centre", "Bakery", "Tailor", "Cycle repairs"],
+    },
+    he = {
+      mr: [
+        ["राम राम! कसं काय?", "Ram Ram! How are you?"],
+        ["या, बसा. चहा घेणार का?", "Come, sit. Will you have tea?"],
+        ["शेतात कामं सुरू झाली बघा.", "Work has begun in the fields, look."],
+        ["धावपट्टीवर पिवळं विमान उभं आहे!", "There is a yellow plane standing on the airstrip!"],
+        ["कधी आलात गावाला?", "When did you arrive here?"],
+        ["जेवायला थांबा, भाकरी आणि पिठलं आहे.", "Stay for a meal, there is bhakri and pithla."],
+        ["एसटी आत्ता येईलच बघा.", "The ST bus will be here any minute."],
+        ["यंदा पाऊस चांगला झाला.", "The rains were good this year."],
+      ],
+      hi: [
+        ["राम राम! कैसे हैं आप?", "Ram Ram! How are you?"],
+        ["आइए, बैठिए. चाय लेंगे?", "Come, sit. Will you have tea?"],
+        ["खेतों में काम शुरू हो गया है.", "Work has begun in the fields."],
+        ["हवाई पट्टी पर पीला विमान खड़ा है!", "There is a yellow plane standing on the airstrip!"],
+        ["आप कब आए?", "When did you arrive here?"],
+        ["खाना खाकर जाइए, दाल-रोटी बनी है.", "Stay for a meal, there is dal and roti."],
+        ["बस अभी आती ही होगी.", "The bus will be here any minute."],
+        ["इस साल बारिश अच्छी हुई.", "The rains were good this year."],
+      ],
+      en: [
+        ["Hello! How are you?", ""],
+        ["Come, sit. Will you have tea?", ""],
+        ["There is a yellow plane standing on the airstrip!", ""],
+        ["When did you arrive here?", ""],
+        ["The bus will be here any minute.", ""],
+        ["The rains were good this year.", ""],
+      ],
+    },
+    me = {
+      mr: [
+        ["आमच्या शाळेत चला ना!", "Come and see our school!"],
+        ["दादा, विमानात बसायचं आहे!", "I want to sit in the plane!"],
+      ],
+      hi: [
+        ["हमारे स्कूल चलिए ना!", "Come and see our school!"],
+        ["भैया, मुझे विमान में बैठना है!", "I want to sit in the plane!"],
+      ],
+      en: [
+        ["Come and see our school!", ""],
+        ["I want to sit in the plane!", ""],
+      ],
+    },
+    M = (window.PLACE = {
+      custom: !1,
+      name: "Sulambi",
+      mid: [40, 60],
+      detail: 520,
+      tree: [50, 66],
+      scrubH: 33,
+      rim: 5,
+      gate: [29, -186],
+      bell: [33, 73],
+      sun: [209, -44],
+      stripSign: `सुळंबी धावपट्टी
+SULAMBI AIRSTRIP`,
+      lm: {
+        gp: { at: [-4.6, 7.4, 2.09], sign: "ग्रामपंचायत सुळंबी", name: "ग्रामपंचायत", en: "Grampanchayat" },
+        ram: { at: [33.7, -73, 0], sign: "॥ श्री रामलिंग मंदिर ॥", name: "रामलिंग मंदिर", en: "Ramling Mandir" },
+        han: [{ id: "han", at: [56, -54, -1.62], sign: "हनुमान मंदिर", name: "हनुमान मंदिर", en: "Hanuman Mandir" }],
+        school: { at: [61.4, -112, -0.09], sign: "विद्या मंदिर, सुळंबी", name: "विद्या मंदिर", en: "Village school" },
+        hall: { at: [594, -162.5, 1.79], sign: "जय भवानी मंगल कार्यालय", name: "मंगल कार्यालय", en: "Jay Bhawani hall" },
+        bus: { near: [28, -193], sign: "सुळंबी बस थांबा", name: "बस थांबा · SH116", en: "Bus stop, SH116" },
+        tank: [209, 44],
+      },
+      t: (e) => e,
+    });
+  let $;
+  window.placeReady = new Promise((e) => ($ = e));
+  const _ = ["name", "local", "kind", "state", "cc"],
+    V = (e) => [e.lat.toFixed(4), e.lon.toFixed(4), ..._.map((t) => encodeURIComponent(e[t] || ""))].join("~");
+  function pe(e) {
+    const t = e.split("~"),
+      n = +t[0],
+      i = +t[1];
+    if (!(Math.abs(n) <= 80 && Math.abs(i) <= 180) || t.length < 3) return null;
+    const s = { lat: n, lon: i };
+    try {
+      _.forEach((l, u) => (s[l] = decodeURIComponent(t[u + 2] || "").slice(0, 60)));
+    } catch {
+      return null;
+    }
+    return ((s.name ||= "This place"), s);
+  }
+  const N = (e) => {
+    try {
+      return (e && (localStorage.villageRecent = JSON.stringify(e)), JSON.parse(localStorage.villageRecent || "[]"));
+    } catch {
+      return [];
+    }
+  };
+  let q = 0;
+  const ge = "https://nominatim.openstreetmap.org/";
+  async function D(e) {
+    const t = q + 1100 - Date.now();
+    return (
+      (q = Math.max(Date.now(), q + 1100)),
+      t > 0 && (await new Promise((n) => setTimeout(n, t))),
+      H.get(ge + e + "&format=jsonv2&addressdetails=1&namedetails=1&accept-language=en", { ms: 12e3 })
+    );
+  }
+  const X = /^(city|town|village|hamlet|suburb|neighbourhood|quarter|borough|municipality|city_district|isolated_dwelling)$/;
+  function J(e) {
+    const t = e.address || {},
+      n = e.namedetails || {},
+      i = X.test(e.addresstype || ""),
+      s = (t.country_code || "").toLowerCase(),
+      l = t.state || t.state_district || "",
+      u = i ? e.addresstype : t.village ? "village" : t.hamlet ? "hamlet" : t.suburb || t.city ? "suburb" : t.town ? "town" : "village",
+      c = (i && e.name) || t.village || t.hamlet || t.town || t.suburb || t.city || t.municipality || t.county || e.name || (e.display_name || "This place").split(",")[0],
+      m = i || e.name == c,
+      h = (r) => (/[\u0900-\u097f]/.test(r || "") ? r : ""),
+      g = /maharashtra/i.test(l),
+      f = m ? (g && n["name:mr"]) || n["name:hi"] || h(n.name) : "";
+    return { lat: +e.lat, lon: +e.lon, name: c, local: f || "", kind: u, state: l, cc: s, full: e.display_name || c, title: e.name || c };
+  }
+  async function fe(e) {
+    const t = /(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/.exec(decodeURIComponent(e.replace(/%(?![0-9a-f]{2})/gi, "")));
+    if (t && Math.abs(t[1]) < 80 && Math.abs(t[2]) <= 180) return [await K(+t[1], +t[2])];
+    try {
+      let n = await D("search?limit=6&countrycodes=in&q=" + encodeURIComponent(e));
+      return (n.length || (n = await D("search?limit=6&q=" + encodeURIComponent(e))), n.map(J));
+    } catch {
+      return (await H.get("https://photon.komoot.io/api/?limit=6&lang=en&q=" + encodeURIComponent(e), { ms: 12e3 })).features.map((s) => {
+        const l = s.properties,
+          u = X.test(l.osm_value) ? l.osm_value : "village";
+        return {
+          lat: s.geometry.coordinates[1],
+          lon: s.geometry.coordinates[0],
+          name: l.name || l.city || e,
+          local: "",
+          kind: u,
+          state: l.state || "",
+          cc: (l.countrycode || "").toLowerCase(),
+          full: [l.name, l.county, l.state, l.country].filter(Boolean).join(", "),
+          title: l.name || e,
+        };
+      });
+    }
+  }
+  async function K(e, t) {
+    try {
+      const n = await D(`reverse?zoom=14&lat=${e}&lon=${t}`);
+      if (n.error) throw 0;
+      return { ...J(n), lat: e, lon: t };
+    } catch {
+      return {
+        lat: e,
+        lon: t,
+        name: "This place",
+        local: "",
+        kind: "village",
+        state: "",
+        cc: e > 6 && e < 36 && t > 68 && t < 98 ? "in" : "",
+        full: `${e.toFixed(4)}, ${t.toFixed(4)}`,
+      };
+    }
+  }
+  const o = { lat: 21.5, lon: 79, z: 5 },
+    S = a("#pickmap"),
+    E = new Map();
+  let x = "find",
+    d = null;
+  const z = (e, t, n) => {
+      const i = 256 * 2 ** n,
+        s = (e * Math.PI) / 180;
+      return [((t + 180) / 360) * i, ((1 - Math.asinh(Math.tan(s)) / Math.PI) / 2) * i];
+    },
+    O = (e, t, n) => {
+      const i = 256 * 2 ** n;
+      return [(Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / i))) * 180) / Math.PI, (e / i) * 360 - 180];
+    },
+    T = () => {
+      const e = a("#menu").getBoundingClientRect();
+      return innerWidth > 900 ? [(e.right + innerWidth) / 2, innerHeight / 2] : [innerWidth / 2, Math.max(90, e.top / 2)];
+    };
+  function p() {
+    if (!w.matches(".picking,.building")) return;
+    const [e, t] = T(),
+      n = o.z,
+      [i, s] = z(o.lat, o.lon, n),
+      l = 2 ** n,
+      u = new Set();
+    for (let h = Math.floor((i - e) / 256); h <= Math.floor((i - e + innerWidth) / 256); h++)
+      for (let g = Math.max(0, Math.floor((s - t) / 256)); g <= Math.min(l - 1, Math.floor((s - t + innerHeight) / 256)); g++) {
+        const f = n + "/" + h + "/" + g;
+        u.add(f);
+        let r = E.get(f);
+        (r ||
+          ((r = new Image()),
+          (r.alt = ""),
+          (r.src = `https://tile.openstreetmap.org/${n}/${((h % l) + l) % l}/${g}.png`),
+          (r.onerror = () => (r.style.visibility = "hidden")),
+          E.set(f, r),
+          a("#tiles").append(r)),
+          (r.style.transform = `translate(${Math.round(h * 256 - i + e)}px,${Math.round(g * 256 - s + t)}px)`));
+      }
+    for (const [h, g] of E) u.has(h) || (g.remove(), E.delete(h));
+    const c = x == "check",
+      m = 1e3 / ((156543.034 * Math.cos((o.lat * Math.PI) / 180)) / 2 ** n);
+    for (const h of [a("#ring"), a("#pin")]) ((h.hidden = !c), (h.style.left = e + "px"), (h.style.top = t + "px"));
+    a("#ring").style.width = a("#ring").style.height = 2 * m + "px";
+  }
+  function L(e, t = T()) {
+    if (((e = Math.min(18, Math.max(3, e))), e == o.z)) return;
+    const n = x == "check" ? T() : t,
+      i = T(),
+      [s, l] = z(o.lat, o.lon, o.z),
+      u = 2 ** (e - o.z),
+      c = (s + n[0] - i[0]) * u - n[0] + i[0],
+      m = (l + n[1] - i[1]) * u - n[1] + i[1];
+    (([o.lat, o.lon] = O(c, m, e)), (o.z = e), p());
+  }
+  const Z = () => (innerWidth > 900 && innerHeight > 700 ? 15 : 14),
+    b = new Map();
+  let F = 0,
+    C = 0,
+    R = 0;
+  (S.addEventListener("pointerdown", (e) => {
+    e.target.closest("button,a") || (S.setPointerCapture(e.pointerId), b.set(e.pointerId, [e.clientX, e.clientY]), (F = b.size > 1 ? 99 : 0), (C = 0));
+  }),
+    S.addEventListener("pointermove", (e) => {
+      const t = b.get(e.pointerId);
+      if (!t) return;
+      const n = e.clientX - t[0],
+        i = e.clientY - t[1];
+      if ((b.set(e.pointerId, [e.clientX, e.clientY]), b.size > 1)) {
+        const [u, c] = [...b.values()],
+          m = Math.hypot(u[0] - c[0], u[1] - c[1]);
+        ((C ||= m), m / C > 1.45 ? ((C = m), L(o.z + 1)) : m / C < 0.7 && ((C = m), L(o.z - 1)));
+        return;
+      }
+      if (((F += Math.abs(n) + Math.abs(i)), F < 5)) return;
+      const [s, l] = z(o.lat, o.lon, o.z);
+      (([o.lat, o.lon] = O(s - n, l - i, o.z)), (o.lat = Math.max(-78, Math.min(78, o.lat))), p());
+    }));
+  let A;
+  const Q = (e) => {
+    if (!(!b.delete(e.pointerId) || b.size))
+      if (F < 5 && e.type == "pointerup") {
+        const [t, n] = T(),
+          [i, s] = z(o.lat, o.lon, o.z),
+          l = O(i + e.clientX - t, s + e.clientY - n, o.z);
+        x == "find" ? (o.z < 9 ? (([o.lat, o.lon] = l), (o.z += 3), p()) : P({ lat: l[0], lon: l[1] })) : (([o.lat, o.lon] = l), p(), ee());
+      } else x == "check" && ee();
+  };
+  (S.addEventListener("pointerup", Q),
+    S.addEventListener("pointercancel", Q),
+    S.addEventListener(
+      "wheel",
+      (e) => {
+        (e.preventDefault(), (R += e.deltaY), Math.abs(R) > 60 && (L(o.z + (R < 0 ? 1 : -1), [e.clientX, e.clientY]), (R = 0)));
+      },
+      { passive: !1 },
+    ));
+  const [ye, we] = document.querySelectorAll("#zoom button");
+  ((ye.onclick = () => L(o.z + 1)), (we.onclick = () => L(o.z - 1)), addEventListener("resize", p));
+  function ee() {
+    (clearTimeout(A), (d.lat = o.lat), (d.lon = o.lon), (a("#pgmap").href = G(d)), Math.hypot(d.lat - d.named[0], d.lon - d.named[1]) > 0.008 && (A = setTimeout(j, 1200)));
+  }
+  async function j() {
+    const e = d;
+    a("#pwhere").textContent = "Looking up the name…";
+    const t = await K(e.lat, e.lon);
+    d == e && (Object.assign(e, t, { lat: e.lat, lon: e.lon, named: [t.lat, t.lon] }), te());
+  }
+  const G = (e) => `https://www.google.com/maps/@?api=1&map_action=map&center=${e.lat.toFixed(5)}%2C${e.lon.toFixed(5)}&zoom=17&basemap=satellite`,
+    te = () => {
+      ((a("#pgmap").href = G(d)), (a("#pname").textContent = d.name), (a("#pwhere").textContent = d.full || ""));
+    };
+  function P(e) {
+    ((d = { ...e, named: [e.lat, e.lon] }),
+      (x = a("#pick").dataset.step = "check"),
+      k(""),
+      (o.lat = e.lat),
+      (o.lon = e.lon),
+      (o.z = Z()),
+      e.name ? te() : ((a("#pname").textContent = "Your place"), (d.kind = "village"), (d.name = ""), j()),
+      p(),
+      requestAnimationFrame(p));
+  }
+  const k = (e) => (a("#pmsg").textContent = e),
+    be = (e, t) => {
+      const n = document.createElement("button"),
+        i = document.createElement("small");
+      return (
+        (n.type = "button"),
+        (n.className = "row"),
+        (n.textContent = e.title || e.name),
+        (i.textContent = e.full || [e.state, (e.cc || "").toUpperCase()].filter(Boolean).join(", ")),
+        n.append(i),
+        (n.onclick = () => t(e)),
+        n
+      );
+    };
+  ((a("#pform").onsubmit = async (e) => {
+    e.preventDefault();
+    const t = a("#pq").value.trim();
+    if (!t) {
+      a("#pq").focus();
+      return;
+    }
+    (a("#found").replaceChildren(), k("Searching…"));
+    try {
+      const n = await fe(t);
+      (k(n.length ? "" : "No place found. Try the taluka or district too, for example “Sulambi, Kolhapur”, or tap the map."),
+        n.length == 1 ? P(n[0]) : a("#found").replaceChildren(...n.map((i) => be(i, P))));
+    } catch {
+      k("The search did not answer. Check your internet connection, or find the place on the map and tap it.");
+    }
+    p();
+  }),
+    (a("#pgps").onclick = () => {
+      if (!navigator.geolocation) return k("This browser cannot share your location. Please type the place instead.");
+      (k("Waiting for your location…"),
+        (a("#pgps").disabled = !0),
+        navigator.geolocation.getCurrentPosition(
+          (e) => {
+            ((a("#pgps").disabled = !1), P({ lat: +e.coords.latitude.toFixed(3), lon: +e.coords.longitude.toFixed(3) }));
+          },
+          (e) => {
+            ((a("#pgps").disabled = !1),
+              k(
+                e.code == 1
+                  ? "Location is blocked for this page. Allow it in the browser's site settings, or type the place instead."
+                  : "Your location could not be found. Please type the place instead.",
+              ));
+          },
+          { enableHighAccuracy: !1, timeout: 15e3, maximumAge: 3e5 },
+        ));
+    }),
+    (a("#pback").onclick = () => {
+      ((x = a("#pick").dataset.step = "find"), (d = null), clearTimeout(A), k(""), p());
+    }),
+    (a("#pgo").onclick = async () => {
+      (clearTimeout(A), (a("#pgo").disabled = !0));
+      const e = d;
+      ((!e.name || Math.hypot(e.lat - e.named[0], e.lon - e.named[1]) > 0.008) && (await j()),
+        (a("#pgo").disabled = !1),
+        d == e && choose({ ...e, lat: +e.lat.toFixed(4), lon: +e.lon.toFixed(4) }));
+    }),
+    (a("#psul").onclick = () => choose(SULAMBI)));
+  const ne = () => {
+    (history.replaceState(null, "", location.pathname + location.search), location.reload());
+  };
+  ((a("#gochange").onclick = a("#failback").onclick = ne), (a("#failtry").onclick = () => location.reload()));
+  const ke = document.querySelectorAll(".sheet"),
+    Y = () => {
+      (ke.forEach((e) => (e.hidden = !0)), B && ((B = !1), a("#bpause").click()));
+    };
+  let B = !1;
+  function ve(e) {
+    const t = a(e),
+      n = !t.hidden;
+    (Y(),
+      !n &&
+        (document.exitPointerLock?.(),
+        (a("#places").hidden = !0),
+        a("#paused").hidden && ((B = !0), a("#bpause").click(), (a("#paused").hidden = !0)),
+        (t.hidden = !1),
+        t.querySelector("button").focus({ preventScroll: !0 })));
+  }
+  const Te = (e) => {
+    const t = window.sim,
+      n = t.mode == "walk" ? t.W : t.P.pos,
+      i = Math.hypot(e.x - n.x, e.z - n.z);
+    return i < 6 ? "right here" : Math.round(i / 5) * 5 + " m away";
+  };
+  ((a("#bleave").onclick = () => ve("#leave")),
+    document.querySelectorAll(".sheet .shut").forEach((e) => (e.onclick = Y)),
+    (a("#leaveyes").onclick = () => ne()),
+    addEventListener("keydown", (e) => {
+      e.code == "Escape" && Y();
+    }));
+  const v = a("#full"),
+    U = document.documentElement,
+    ae = U.requestFullscreen || U.webkitRequestFullscreen,
+    oe = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  ((v.hidden = !ae || (document.fullscreenEnabled === !1 && !document.webkitFullscreenEnabled)),
+    (v.onclick = async () => {
+      try {
+        oe() ? await (document.exitFullscreen || document.webkitExitFullscreen).call(document) : await ae.call(U, { navigationUI: "hide" });
+      } catch {
+        window.sim?.toast("Full screen is blocked here", "Open the game file directly in your browser, then try again.");
+      }
+      v.blur();
+    }));
+  for (const e of ["fullscreenchange", "webkitfullscreenchange"])
+    document.addEventListener(e, () => {
+      const t = oe();
+      (w.classList.toggle("full", t),
+        (v.querySelector("span").textContent = t ? "Exit full screen" : "Full screen"),
+        v.setAttribute("aria-label", v.querySelector("span").textContent),
+        (v.title = v.querySelector("span").textContent));
+    });
+  const W = a("#bar2"),
+    I = (e) => {
+      (W.classList.toggle("open", e), a("#bmore").setAttribute("aria-expanded", e), e && document.exitPointerLock?.());
+    };
+  ((a("#bmore").onclick = () => I(!W.classList.contains("open"))),
+    W.addEventListener("click", (e) => {
+      const t = e.target.closest("button");
+      t && !/^(bmore|bview|btime|bsnd|bmic)$/.test(t.id) && I(!1);
+    }),
+    a("#view").addEventListener("pointerdown", () => I(!1)),
+    addEventListener("keydown", (e) => {
+      (e.code == "Escape" && I(!1),
+        e.code == "Tab" &&
+          window.sim &&
+          sim.mode != "menu" &&
+          !document.querySelector("#group:not([hidden])") &&
+          !e.target.closest?.("input,select,textarea") &&
+          (e.preventDefault(), I(!W.classList.contains("open"))));
+    }));
+  for (const [e, t] of [
+    ["#updo", "jump"],
+    ["#dndo", "down"],
+  ]) {
+    const n = a(e);
+    ((n.onpointerdown = (i) => {
+      (i.preventDefault(), window.sim.wkeys.add(t));
+    }),
+      (n.onpointerup = n.onpointercancel = n.onpointerleave = () => window.sim.wkeys.delete(t)));
+  }
+  setInterval(() => {
+    const e = window.sim;
+    e?.ready && (w.classList.toggle("saucer", e.mode == "walk" && e.ride.ufo.on), w.classList.toggle("plane", e.mode == "fly"));
+  }, 200);
+  const xe = async (e, t) => {
+      ((a("#load").textContent = e), (a("#bar i").style.width = t * 100 + "%"), await new Promise((n) => setTimeout(n, 16)));
+    },
+    ie = (e) => {
+      try {
+        history.replaceState(null, "", e);
+      } catch {}
+    },
+    le = (e) => {
+      (w.classList.remove("picking"), w.classList.toggle("building", e));
+    };
+  function re(e) {
+    (w.classList.add("building"), (a("#loading").hidden = !0), (a("#fail").hidden = !1), (a("#failsay").textContent = e));
+  }
+  const showHome = () => w.classList.remove("picking");
+  ((M.onready = () => w.classList.remove("building")), (M.fail = re));
+  const SULAMBI = { lat: 16.4166, lon: 74.0672, name: "Sulambi", local: "सुळंबी", kind: "village", state: "Maharashtra", cc: "in" };
+  const same = (a, b) => H.metres(a, b) < 400;
+  /* the village this player comes from, remembered by the browser */
+  const homeOf = () => { try { return pe(localStorage.kqHome || "") || SULAMBI; } catch { return SULAMBI; } },
+    keepHome = (e) => { try { localStorage.kqHome = V(e); } catch {} };
+  const go = (hash) => { try { sessionStorage.kqTop = ""; } catch {} history.replaceState(null, "", location.pathname + location.search + hash); location.reload(); };
+  const hashOf = (e) => (H.isSul(e) ? "" : "#at-" + V(e));
+  function se() {
+    (le(!1), $());
+  }
+  async function Me(e, other) {
+    e.lang = e.cc == "in" ? (/maharashtra|^goa$/i.test(e.state) ? "mr" : "hi") : "en";
+    const t = { mr: 0, hi: 1, en: 2 }[e.lang],
+      n = e.local || e.name,
+      i = a("#menu>h1");
+    (/^#(join|vs)-/.test(location.hash) || ie("#at-" + V(e)),
+      (document.title = other ? `Saṃsāra: ${e.name} against ${other.name}` : "Saṃsāra: " + e.name),
+      a("#view").setAttribute("aria-label", "3D view of " + e.name));
+    let l;
+    try {
+      l = await H.build(e, xe, other);
+    } catch (r) {
+      return (console.error(r), re(r.message || "This place could not be built."));
+    }
+    const u = new Map(de.filter((r) => r[t]).map((r) => [r[0], r[t]])),
+      c = ((l.sides || []).find((S) => S.mine) || l).lm,
+      m = (r) => [r.at[0], -r.at[1]],
+      h = c.ram || c.han?.[0];
+    (u
+      .set("सुळंबीत स्वागत!", e.lang == "mr" ? n + " मध्ये स्वागत!" : e.lang == "hi" ? n + " में आपका स्वागत है!" : "Welcome to " + n + "!")
+      .set("शाब्बास! Landed at Sulambi", ["शाब्बास! ", "शाबाश! ", ""][t] + "Landed at " + e.name)
+      .set("This is the edge of the 1 km circle around the Grampanchayat.", "This is the edge of the 1 km circle around the centre.")
+      .set("Hot tea in hand. Sit on the bench and watch SH116 go by.", "Hot tea in hand. Sit on the bench and watch the road go by.")
+      .set("Villagers carried you to the Grampanchayat. You are well again.", "Villagers carried you back to the centre. You are well again."),
+      (l.sides || []).forEach((S) => (S.stripSign = S.lang == "en" ? "AIRSTRIP\n" + S.name.toUpperCase() : (S.local || S.name) + (S.lang == "mr" ? " धावपट्टी" : " हवाई पट्टी") + "\nAIRSTRIP")),
+      Object.assign(M, l, {
+        name: e.name,
+        link: V(e),
+        face: Object.fromEntries([
+          ...["gp", "ram", "school", "hall"].filter((r) => c[r]).map((r) => [r, c[r].at[2]]),
+          ...[...(c.han || []), ...(c.shrine || []), ...(c.spots || [])].map((r) => [r.id, r.at[2]]),
+        ]),
+        mid: [l.C?.[0]?.[0] || 0, l.C?.[0]?.[1] || 0],
+        bell: h ? m(h) : [9e4, 9e4],
+        sun: c.tank ? [c.tank[0], -c.tank[1]] : l.ridge[1],
+        stripSign:
+          e.lang == "en"
+            ? `AIRSTRIP
+` + e.name.toUpperCase()
+            : n +
+              " " +
+              u.get("धावपट्टी") +
+              `
+AIRSTRIP`,
+        t: (r) => u.get(r) ?? r,
+        lines: he[e.lang],
+        kids: me[e.lang],
+        shops: ue[e.lang],
+      }),
+      0);
+    (a("#about").textContent = l.notes.join(" ") + " ");
+    const f = document.createElement("a");
+    ((f.href = G(e)),
+      (f.target = "_blank"),
+      (f.rel = "noopener"),
+      (f.textContent = "Compare in Google Maps"),
+      a("#about").append(f),
+      0);
+    (N([{ lat: e.lat, lon: e.lon, name: e.name, local: e.local, kind: e.kind, state: e.state, cc: e.cc, full: e.full }, ...N().filter((r) => r.name != e.name || Math.hypot(r.lat - e.lat, r.lon - e.lon) > 0.02)].slice(0, 4)),
+      $());
+  }
+  const Se = location.hash,
+    ce = /^#(?:at-|join-[a-z0-9]{8}@)(.+)$/i.exec(Se),
+    Le = ce && pe(ce[1]);
+  /* ---------- Which village, and against whom ---------- */
+  const VS = /^#vs-([^&]+)&(.+)$/.exec(Se),
+    norm = (e) => (e && H.isSul(e) ? { ...SULAMBI } : e),
+    vsA = VS && norm(pe(VS[1])),
+    vsB = VS && norm(pe(VS[2]));
+  const battle = vsA && vsB && H.metres(vsA, vsB) > 1200 && H.metres(vsA, vsB) < 3e5 ? [vsA, vsB] : null;
+  const here = battle ? battle[0] : /^#join-/i.test(Se) ? norm(Le) || SULAMBI : norm(Le) || homeOf();
+  if (battle) M.two = !0;
+  /* an invitation opened in the same window */
+  addEventListener("hashchange", () => /^#(vs|join|at)-/.test(location.hash) && location.reload());
+  const short = (p) => V({ ...p, local: "" }),
+    vsHash = (p, q) => "#vs-" + short(p) + "&" + short(q);
+  /* the same order on both sides, as in VILLAGE.build */
+  const sidesOf = (p, q) => [{ ...p, mine: !0 }, { ...q, mine: !1 }].sort((i, j) => H.isSul(j) - H.isSul(i) || i.lat - j.lat || i.lon - j.lon).map((e) => ({ name: e.name, mine: e.mine, key: H.keyOf(e) }));
+  M.battle = battle && { sides: sidesOf(...battle), mine: battle[0], other: battle[1], invite: (k) => location.href.split("#")[0] + (k ? vsHash(battle[1], battle[0]) : vsHash(battle[0], battle[1])) };
+  a("#locname").textContent = here.name;
+  const keyHome = (e) => (keepHome(e), go(""));
+  function choose(e) {
+    N([{ ...e }, ...N().filter((r) => r.name != e.name || Math.hypot(r.lat - e.lat, r.lon - e.lon) > 0.02)].slice(0, 4));
+    keyHome(norm(e));
+  }
+  a("#locchange").onclick = () => {
+    w.classList.add("picking");
+    ((x = a("#pick").dataset.step = "find"), (d = null), k(""));
+    const old = N().filter((r) => !H.isSul(r));
+    a("#recent").replaceChildren(...old.map((r) => be(r, choose)));
+    ((o.lat = here.lat), (o.lon = here.lon), (o.z = 12), p());
+    a("#pq").focus({ preventScroll: !0 });
+  };
+  a("#pclose").onclick = () => w.classList.remove("picking");
+  const vbox = a("#vsbox"),
+    vsay = (t) => (a("#vssay").textContent = t);
+  let found = null, me1 = null, timer = 0;
+  const count = (q) => window.BATTLES?.waiting(H.keyOf(q), H.keyOf(me1)) || 0;
+  function offers() {
+    const far = found.filter((q) => H.metres(q, me1) >= 1500),
+      big = far.filter((q) => q.kind != "hamlet"),
+      two = (big.length > 1 ? big : far).slice(0, 2);
+    for (const q of far) !two.includes(q) && count(q) && two.length < 5 && two.push(q);
+    return two;
+  }
+  function showOffers() {
+    const list = offers();
+    a("#vslist").replaceChildren(
+      ...list.map((q) => {
+        const n = count(q),
+          b = be({ ...q, title: q.name, full: (H.metres(q, me1) / 1000).toFixed(1) + " km away. " + (n ? (n == 1 ? "1 player is" : n + " players are") + " there now" : "Nobody is there yet") }, () => go(vsHash(me1, q)));
+        n && b.classList.add("live");
+        return b;
+      }),
+    );
+  }
+  async function rivals() {
+    (w.classList.add("versus"), a("#vslist").replaceChildren(), (a("#vsme").textContent = "You play for " + here.name + "."), vsay("Looking for the nearest villages…"));
+    try {
+      if (!found) {
+        /* always the middle of the village from the public map, never the exact point somebody chose */
+        const near = (await H.around(here)).filter((q) => H.metres(q, here) < 1500).map(norm);
+        me1 = near.find((q) => H.isSul(q)) || near.find((q) => q.name.toLowerCase() == here.name.toLowerCase()) || near[0] || { ...here, lat: +here.lat.toFixed(2), lon: +here.lon.toFixed(2) };
+        H.isSul(here) && (me1 = SULAMBI);
+        found = (await H.around(me1)).map(norm);
+      }
+      a("#vsme").textContent = "You play for " + me1.name + ". The others see only this name.";
+      if (!offers().length) return vsay("No other village was found near here.");
+      (vsay(""), showOffers(), clearInterval(timer), (timer = setInterval(showOffers, 2000)));
+    } catch (e) {
+      (console.warn(e), (found = null), vsay("The list of villages could not be loaded. Please check your internet connection and try again."));
+    }
+  }
+  a("#govs").onclick = rivals;
+  a("#vsback").onclick = () => (w.classList.remove("versus"), clearInterval(timer));
+  if (battle) {
+    (w.classList.add("battling"), document.documentElement.classList.add("vs"));
+    a("#vshead").textContent = here.name + " against " + battle[1].name;
+    a("#vsinfo").textContent = `You play for ${here.name}. Up to 4 players on each side. Players from ${battle[1].name} see only that somebody from ${here.name} is there, never your name or your place on the map.`;
+    a("#vsleave").onclick = () => go("");
+  }
+  if (battle) Me({ ...battle[0] }, { ...battle[1] });
+  else if (H.isSul(here)) se();
+  else Me({ ...here });
+
+  const y = a("#gsel");
+  try {
+    y.value = localStorage.sulambiGraphics || "";
+  } catch {}
+  y.onchange = () => {
+    try {
+      localStorage.sulambiGraphics = y.value;
+    } catch {}
+    const e = window.sim;
+    e && ((e.hd.fixed = y.value === "" ? void 0 : +y.value), e.setQuality(y.value === "" ? 2 : +y.value));
+  };
+  const Ce = M.onready;
+  M.onready = () => {
+    (Ce(), y.value !== "" && setTimeout(y.onchange, 50));
+  };
+})();
+</script>
+<script src="game.js?v=1.5-test1"></script>
 <style>
 #brec::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#ff4b3a;vertical-align:-1px}
 #bar2 #brec[aria-pressed=true]{background:#b3261e;color:#fff;font-variant-numeric:tabular-nums}
@@ -268,7 +1272,7 @@ AIRSTRIP`),a("#gopals").textContent="Play with friends";const g=a("#menu>p");g.t
     <p id="gnet" role="status"></p>
     <ul id="glist"></ul>
     <label id="gpubl"><input type="checkbox" id="gpub" checked> Show this game on the start page, so that others can ask to join</label>
-    <div class="row"><button id="gcopy" class="main">Copy link</button><button id="gmic">Turn microphone on</button><button id="gleave">Play alone</button><button id="gfresh">New group</button><button class="gclose">Back to the game</button></div>
+    <div class="row"><button id="gcopy" class="main">Copy link</button><button id="gcopy2" hidden></button><button id="gmic">Turn microphone on</button><button id="gleave">Play alone</button><button id="gfresh">New group</button><button class="gclose">Back to the game</button></div>
   </div>
 </div>
 <!-- trystero 0.27.0, MIT, github.com/dmotz/trystero -->
@@ -883,15 +1887,27 @@ window.BRIDGE = (() => {
    The group is permanent: its code sits in the link and is remembered by every browser that opened it, so nobody has to type it.
    Everything received from others is treated as plain data: numbers are checked, text is only ever shown as text. */
 (() => {
-  const APP = "samsara-2", MAX = 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
+  const APP = "samsara-3", VS = window.PLACE.battle || null, TEAM = 4, MAX = VS ? 12 : 8, EVERY = 70, DELAY = 140, LOOKS = window.KQ.looks.length;
   const $ = q => document.querySelector(q), sim = window.sim, kit = sim.rec, W = sim.W;
   const el = { box: $("#group"), out: $("#gout"), in: $("#gin"), name: $("#gname"), look: $("#glook"), code: $("#gcode"), say: $("#gsay"), state: $("#gstate"), list: $("#glist"), chat: $("#chat"), line: $("#chat input"), mic: $("#bmic"), tags: $("#pals") };
   const awake = () => [...(resting() || !G.id ? [] : [G.id]), ...[...friends.values()].filter(f => f.name && !f.away).map(f => f.id)].sort();
-  const G = window.pals = { tick, labels, map, time, id: null, note: (...a) => note(...a), hello: () => hello(), door: (i, on) => { if (room && friends.size) send.d.send([on ? i + 1 : -i - 1]).catch(() => {}); }, get code() { return code; }, resting: () => resting(), list: () => [...friends.values()],
+  const G = window.pals = { point: f => point(f), get mine() { return mine; }, vs: !!VS, cap: t => cap(t), get score() { return score; }, get slot() { return slot; }, tick, labels, map, time, id: null, note: (...a) => note(...a), hello: () => hello(), door: (i, on) => { if (room && friends.size) send.d.send([on ? i + 1 : -i - 1]).catch(() => {}); }, get code() { return code; }, resting: () => resting(), list: () => [...friends.values()],
     // The awake player with the lowest id moves the wild animals for all.
     bossId: () => awake()[0], boss: () => !room || !friends.size || awake()[0] === G.id,
     tell: (n, d, target) => { if (room && friends.size) send[n].send(d, target ? { target } : undefined).catch(() => {}); }, get relay() { return relayState; }, get size() { return friends.size; }, get friends() { return [...friends.values()].map(f => ({ name: f.name, mode: f.cur?.[0], relayed: f.relayed, x: f.x, y: f.y, z: f.z, heard: f.level, bodyShown: f.body ? !f.body.hide : null })); } };
   const friends = new Map();
+  /* ---------- Village against village ----------
+     Everybody who chose the same two villages meets in the same public room, 4 from each side; a fifth goes to the next room.
+     The other side is told my village and nothing else: no name, no messages, no voice. It is never on the map and has no label. */
+  const SIDES = VS ? VS.sides : [], mine = VS ? SIDES.findIndex(s => s.mine) : 0, sideName = i => SIDES[i]?.name || "the other village";
+  const mates = () => [...friends.values()].filter(f => !f.foe && f.name), rivals = () => [...friends.values()].filter(f => f.foe);
+  const score = [0, 0]; let slot = 0, since = 0;
+  const point = s => { if (!VS) return; score[s]++; sign(); };
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  function sign() {
+    const e = $("#vs"); if (!VS || !e) return; e.hidden = !room; const o = 1 - mine, a = `${sideName(mine)} ${score[mine]} : ${score[o]} ${sideName(o)}`, n = 1 + mates().length, m = rivals().length;
+    const b = m ? `${n} against ${m}` : `Waiting for somebody from ${sideName(o)}`; if (e.children[0].textContent != a) e.children[0].textContent = a; if (e.children[1].textContent != b) e.children[1].textContent = b;
+  }
   const KQ = window.KQ;
   let room = null, code = "", send = {}, timer = 0, watch = 0, joinedAt = 0, stream = null, micBusy = false, clock = [0, 2], voice = null, warned = false;
   const num = (v, lo, hi) => Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : 0;
@@ -950,11 +1966,12 @@ window.BRIDGE = (() => {
   /* The friends group of this browser, and this game's own guns: the player who has been there longest decides where they lie. */
   const saved = () => { const c = tidy(store("kqGroup") || ""); return c.length == 8 ? c : ""; };
   const keep = c => { store("kqGroup", c); label(); };
-  const label = () => { const b = $("#gopals"); if (b) b.textContent = "Play with friends only"; };
+  const label = () => { const b = $("#gopals"); if (b) b.textContent = "Play with friends"; };
   let game = [0, 0];
   const mix32 = () => crypto.getRandomValues(new Uint32Array(1))[0];
-  const tellGame = id => { if (room) send.r.send([...game, KQ.changes(), sim.hourIndex], { target: id }).catch(() => {}); };
+  const tellGame = id => { if (room) send.r.send([...game, KQ.changes(), sim.hourIndex, ...(VS ? [score] : [])], { target: id }).catch(() => {}); };
   function hearGame(d) {
+    if (VS && Array.isArray(d) && d.length == 5) { const s = d.pop(); if (Array.isArray(s) && s.length == 2 && s.every(v => Number.isInteger(v) && v >= 0 && v < 1e5)) { score[0] = Math.max(score[0], s[0]); score[1] = Math.max(score[1], s[1]); sign(); } }
     if (!Array.isArray(d) || d.length != 4 || !Number.isFinite(d[0]) || d[0] <= 0 || d[0] > Date.now() + 864e5 || !Number.isInteger(d[1]) || d[1] < 0 || d[1] > 4294967295) return;
     if (d[1] !== game[1]) { if (d[0] > game[0] || d[0] == game[0] && d[1] > game[1]) return; game = [d[0], d[1]]; KQ.scatter(d[1]); if (!clock[0] && [0, 1, 2, 3, 4].includes(d[3])) sim.setHourIndex(d[3]); }
     KQ.hearSpots(d[2]);
@@ -989,7 +2006,7 @@ window.BRIDGE = (() => {
   }
   async function porchClose() { const p = porch; porch = null; games.clear(); showGames(); if (p) { porchOff = performance.now() + 300; await p.R.leave().catch(() => {}); } }
   function porchTick() {
-    if (!window.RTCPeerConnection || !window.crypto?.subtle || $("#go").disabled) return;
+    if (VS || !window.RTCPeerConnection || !window.crypto?.subtle || $("#go").disabled) return;
     const host = !!teller(), c = room ? (host ? code : "") : entering ? "" : saved();
     if (porch && (porch.c != c || porch.host != host)) porchClose();
     else if (!porch && c) porchOpen(c, host);
@@ -999,7 +2016,7 @@ window.BRIDGE = (() => {
   const playing = g => { const a = g.names, more = g.n - 2; return g.n == 1 ? a[0] + " is playing now" : g.n == 2 || a.length < 2 ? a.slice(0, 2).join(" and ") + " are playing now" : `${a[0]}, ${a[1]} and ${more} more are playing now`; };
   const plain = document.title, rows = new Map();
   function showGames() {
-    const box = $("#now"), say = $("#nowsay"); if (!box) return; const now = performance.now(), list = [];
+    const box = $("#now"), say = $("#nowsay"); if (!box || VS) return; const now = performance.now(), list = [];
     if (!room && !entering) {
       const mine = [...games.values()].sort((a, b) => b.n - a.n)[0]; if (mine) list.push({ ...mine, g: "mine", code: saved() });
       for (const [g, a] of open_) if (now - a.at > a.span) open_.delete(g); else { const c = codes.get(g); if (!(mine && c && c === saved())) list.push({ ...a, g, code: c }); }
@@ -1089,7 +2106,7 @@ window.BRIDGE = (() => {
   }
   // Every player in a game keeps the list open for questions; the one with the lowest id writes the game's line in it.
   async function tickWall() {
-    if ($("#go").disabled) return; if (!wall) return void wallOpen();
+    if (VS || $("#go").disabled) return; if (!wall) return void wallOpen();
     tickAsks(); showWants();
     const show = !!teller() && listed() && gid, d = show ? { t: "ad", g: gid, n: roll()[0], a: roll()[1], h: document.hidden ? 1 : 0 } : null, t = JSON.stringify(d);
     if (d && (t != adText || now_() - adAt > 4000)) { adText = t; adAt = now_(); wall.post(d); }
@@ -1097,8 +2114,35 @@ window.BRIDGE = (() => {
     if (!d && adText) { const was = adText; adText = ""; if (was != "null" && room && !listed()) wall.post({ t: "end", g: JSON.parse(was).g }); }
   }
   /* Start game: the player's own game, which the others can see and ask to join. */
-  function tickStart() { if (sim.mode != "menu" && autoStart && !room && !entering) { enter(saved() || fresh(), { quiet: true }); } }
+  function tickStart() { if (sim.mode != "menu" && autoStart && !room && !entering) { if (VS) enterBattle(); else enter(saved() || fresh(), { quiet: true }); } }
   setInterval(() => { tickStart(); porchTick(); tickWall(); }, 1500);
+
+  /* the notice board of all battles: which villages, which room, how many. No names. */
+  const heardB = new Map(), vsKey = VS && SIDES.map(s => s.key).join("|"), sess = [...crypto.getRandomValues(new Uint8Array(12))].map(v => (v % 36).toString(36)).join("");
+  let bwall = null, bBusy = false, bAt = -1e9;
+  const live = () => { const n = performance.now(); for (const [i, b] of heardB) if (n - b.at > b.span) heardB.delete(i); return [...heardB.values()]; };
+  window.BATTLES = { waiting: (from, against) => live().filter(b => b.me === from && b.to === against).length, get all() { return live(); } };
+  const spot = v => typeof v == "string" && /^-?\d{1,2}\.\d{4},-?\d{1,3}\.\d{4}$/.test(v) ? v : "";
+  async function tickBattles() {
+    if (!window.crypto?.subtle || !VS && !document.body.classList.contains("versus") && !bwall) return;
+    if (!bwall) {
+      if (bBusy) return; bBusy = true;
+      try { bwall = await BRIDGE.board(APP + "|" + location.host + location.pathname.replace(/[^/]*$/, "") + "|battles", "battles", o => { const i = o.f; if (o.t == "end") return void heardB.delete(i); if (o.t != "vs" || !spot(o.me) || !spot(o.to) || !Number.isInteger(o.r) || o.r < 1 || o.r > 99 || heardB.size > 300 && !heardB.has(i)) return; heardB.set(i, { me: o.me, to: o.to, r: o.r, at: performance.now(), span: o.h ? 130000 : 13000 }); }); await bwall.farewell({ t: "end" }); } catch (e) { console.warn("battles", e); } finally { bBusy = false; }
+      return;
+    }
+    if (VS && room && performance.now() - bAt > 4000) { bAt = performance.now(); bwall.post({ t: "vs", me: SIDES[mine].key, to: SIDES[1 - mine].key, r: slot, h: document.hidden ? 1 : 0 }); }
+    if (VS && room) { sign(); /* a fifth player of one side, the one who came last, goes on to the next room */
+      const team = [[since, G.id], ...mates().map(f => [f.since, f.id])].sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (G.id && team.length > TEAM && team.findIndex(t => t[1] === G.id) >= TEAM) nextSlot(); }
+  }
+  let listening = 0, moving = false;
+  async function enterBattle() {
+    if (!bwall || performance.now() - listening < 4500) { if (!listening || !bwall) listening = performance.now(); sign(); return; }   // first hear which rooms are in use
+    if (!slot) { const me = SIDES[mine].key, to = SIDES[1 - mine].key, used = new Map(); for (const b of live()) if (b.me === me && b.to === to) used.set(b.r, (used.get(b.r) || 0) + 1); slot = 1; while ((used.get(slot) || 0) >= TEAM) slot++; }
+    pub = true; await enter(await roomCode(slot), { quiet: true, guest: true });
+  }
+  const roomCode = async n => { const u = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("battle " + vsKey + " " + n))); return [...u.slice(0, 8)].map(v => LETTERS[v % LETTERS.length]).join(""); };
+  async function nextSlot() { if (moving) return; moving = true; try { leave(); slot++; score[0] = score[1] = 0; await new Promise(r => setTimeout(r, 400)); await enter(await roomCode(slot), { quiet: true, guest: true }); } finally { moving = false; } }
+  setInterval(tickBattles, 1000);
 
   let quiet = false, guest = false;
   let entering = false, entry = false;
@@ -1108,7 +2152,7 @@ window.BRIDGE = (() => {
     if (c.length != 8) return void (bad(), el.say.textContent = "That link is not complete. Ask your friend to send it again.");
     store("sulambiName", el.name.value);
     store("sulambiTurn", $("#gturn").value);
-    entering = true; el.say.textContent = "Connecting…"; await porchClose(); if (entry) sim.toast("Connecting to your friends…", "");
+    entering = true; el.say.textContent = "Connecting…"; await porchClose(); if (entry && !VS) sim.toast("Connecting to your friends…", "");
     let own = [], relays = [];
     try { own = await ownRelay($("#gturn").value); }
     catch (e) { entering = false; $("#grelay").open = true; return void (bad(), el.say.textContent = "Your relay settings do not work: " + e.message + ". Correct them or empty the box."); }
@@ -1119,7 +2163,7 @@ window.BRIDGE = (() => {
     try {
       room = BRIDGE.joinRoom(meeting(c, relays, MAX), "group-" + c);
     } catch (e) { console.error(e); room = null; return void (bad(), el.say.textContent = "Could not connect here. Open the game file directly in your browser. (" + e.message + ")"); }
-    code = c; if (!guest) keep(c); joinedAt = performance.now(); G.id = null; warned = false; clock = [0, sim.hourIndex]; el.say.textContent = "";
+    code = c; since = Date.now(); if (!guest && !VS) keep(c); sign(); joinedAt = performance.now(); G.id = null; warned = false; clock = [0, sim.hourIndex]; el.say.textContent = "";
     const act = n => room.makeAction(n);
     send = { s: act("s"), i: act("i"), c: act("c"), t: act("t"), a: act("a"), h: act("h"), g: act("g"), b: act("b"), k: act("k"), d: act("d"), p: act("p"), r: act("r"), q: act("q"), w: act("w") };
     game = [Date.now(), mix32()]; KQ.scatter(game[1]);   // new places in every game; the whole group gets those of its first player
@@ -1139,28 +2183,35 @@ window.BRIDGE = (() => {
       if (clock[0]) send.t.send(clock, { target: peerId }).catch(() => {});
       tellGame(peerId); { const w = KQ.allThrown(); if (w.length) send.w.send(w, { target: peerId }).catch(() => {}); }
     });
-    room.onDirect(({ peerId }) => { if (stream && friends.has(peerId)) room.addStream(stream, { target: peerId }).catch(e => console.warn(e)); });
+    room.onDirect(({ peerId }) => { if (stream && friends.get(peerId)?.name && !friends.get(peerId).foe) room.addStream(stream, { target: peerId }).catch(e => console.warn(e)); });
     room.onPeerLeave(({ peerId }) => drop(peerId));
     room.onError(e => {
       console.warn("room", e.code, e.message);
-      if (e.code == "room-full" && (!friends.size || e.sure)) { leave(); if (sim.mode == "menu") hint = "That game is full.", hintEnd = performance.now() + 20000; else open(); el.say.textContent = "That group is full. Up to 8 people can play together."; }
+      if (VS && e.code == "room-full") { if (!friends.size || e.sure) nextSlot(); }
+      else if (e.code == "room-full" && (!friends.size || e.sure)) { leave(); if (sim.mode == "menu") hint = "That game is full.", hintEnd = performance.now() + 20000; else open(); el.say.textContent = "That group is full. Up to 8 people can play together."; }
       else if (e.code == "peer-connect-failed" && !warned) { warned = true; sim.toast("Still trying to reach a friend", relayState == "ready" ? "The first try failed. The game keeps trying through the relay." : "The direct way is blocked and the relay cannot be reached. Press O to see what to do."); }
     });
     send.s.onMessage((d, { peerId }) => { const f = friends.get(peerId); if (f && Array.isArray(d) && d.length < 14 && typeof d[0] == "string" && "wbcsfp".includes(d[0]) && d.slice(1).every(Number.isFinite)) { f.seen = performance.now(); f.buf.push([f.seen, d]); if (f.buf.length > 40) f.buf.shift(); } });
     send.i.onMessage((d, { peerId }) => {
       const f = friends.get(peerId); if (!f || !d || typeof d != "object") return;
-      const known = f.name; f.name = text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; f.own = d.o === true; f.hush = d.v === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " sits behind you", ""); note(null, f.name + " got on behind you"); } } }
+      const known = f.name;
+      if (VS) {
+        if (d.s !== 0 && d.s !== 1) return; const was = f.foe; f.foe = d.s !== mine; f.since = Number.isFinite(d.z) ? d.z : 0; if (f.foe) { f.tag.style.display = "none"; unhear(f); }
+        if (!f.foe && typeof d.n != "string") { hello(peerId); return; }   // a team mate: now my name too
+        if (known && was !== f.foe) return void drop(peerId);
+      }
+      f.name = f.foe ? "a player from " + sideName(1 - mine) : text(d.n, 16) || "Player"; f.mic = d.m === true; f.away = d.a === true; f.own = d.o === true; f.hush = d.v === true; { const on = typeof d.p == "string" && d.p.length < 80 ? d.p : ""; if (on != (f.on || "")) { f.on = on; if (on && on === G.id) { sim.toast(f.name + " sits behind you", ""); note(null, f.name + " got on behind you"); } } }
       f.look = num(d.l | 0, 0, LOOKS - 1); f.gun = Number.isInteger(d.g) && d.g >= 0 && d.g < KQ.GUNS.length ? d.g : -1;
-      if (!known) { hello(peerId); tellGame(peerId); note(null, f.name + " joined"); sim.toast(f.name + " joined", "Press O to go to them"); }
+      if (!known) { hello(peerId); tellGame(peerId); note(null, cap(f.name) + " joined"); sim.toast(cap(f.name) + " joined", f.foe ? "" : "Press O to go to them"); if (VS && !f.foe && stream) room.addStream(stream, { target: peerId }).catch(() => {}); sign(); }
       paint();
     });
     send.c.onMessage((d, { peerId }) => {
-      const f = friends.get(peerId), t = text(d, 200), now = performance.now(); if (!f || !t) return;
+      const f = friends.get(peerId), t = text(d, 200), now = performance.now(); if (!f || !t || f.foe || VS && !f.name) return;
       f.sent = (f.sent || []).filter(x => now - x < 5000); if (f.sent.length > 7) return; f.sent.push(now);
       f.bubble = t; f.bubbleEnd = now + 5000 + t.length * 60; note(f.name || "Player", t);
     });
     send.t.onMessage(d => { if (Array.isArray(d) && Number.isFinite(d[0]) && d[0] > clock[0] && d[0] < Date.now() + 6e5 && [0, 1, 2, 3, 4].includes(d[1])) { clock = [d[0], d[1]]; sim.setHourIndex(d[1]); } });
-    room.onPeerStream((s, { peerId }) => { const f = friends.get(peerId); if (f) hear(f, s); });
+    room.onPeerStream((s, { peerId }) => { const f = friends.get(peerId); if (f && !f.foe) hear(f, s); });
     timer = setInterval(beat, EVERY); watch = setInterval(paint, 1500);
     if (!voice) { const A = window.AudioContext || window.webkitAudioContext; voice = A && new A(); }
     voice?.resume();
@@ -1190,7 +2241,11 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (t != leftSent) { leftSent = t; send.k.send(d).catch(() => {}); }
   }
 
-  const hello = target => { if (room) send.i.send({ n: myName(), l: KQ.me.look, g: KQ.me.gun, m: !!stream, a: resting(), p: sim.ride.pillion.id || "", o: saved() == code, v: !pub }, target ? { target } : undefined).catch(() => {}); };
+  const hello = target => {
+    if (!room) return; if (!VS) return hi(target);
+    for (const f of target ? [friends.get(target)] : friends.values()) if (f) hi(f.id, f.foe === false ? {} : { n: undefined, m: false });   // my name only to my own side
+  };
+  const hi = (target, x) => { if (room) send.i.send({ ...(VS && { s: mine, z: since }), n: myName(), l: KQ.me.look, g: KQ.me.gun, m: !!stream, a: resting(), p: sim.ride.pillion.id || "", o: !VS && saved() == code, v: !pub, ...x }, target ? { target } : undefined).catch(() => {}); };
   const resting = () => document.hidden || !!window.rec4k?.busy || !$("#paused").hidden;
   let rested = false;
 
@@ -1226,7 +2281,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     friends.delete(id); release(f); f.tag.remove();
     for (const k of ["bike", "cycle", "ufo", "plane"]) if (f[k]) (f[k].root || f[k]).visible = false, spare[k].push(f[k]);
     unhear(f);
-    if (!quiet && f.name) note(null, f.name + " left");
+    if (!quiet && f.name) note(null, cap(f.name) + " left"); sign();
     paint();
   }
   const spare = { bike: [], cycle: [], ufo: [], plane: [] };
@@ -1270,25 +2325,25 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
         const p = model(f, "plane"); p.root.visible = true; p.root.position.set(num(L[0], -4000, 4000), num(L[1], -500, 4000), num(L[2], -4000, 4000)); p.root.quaternion.set(L[3], L[4], L[5], L[6]).normalize(); p.pilot.visible = false;
         p.update({ rpm: 0, v: 0, cr: 0, cp: 0, cy: 0, thr: 0, agl: 0, vs: 0, bank: 0, pitch: 0, hdg: 0, wheel: 0 }, now / 1000, dt);
       } else if (f.plane) f.plane.root.visible = m == "f";
-      if (!d) continue;
+      if (!d || VS && !f.name) continue;
       if (dt > 0) { const X = num(d[1], -4000, 4000), Y = num(d[2], -500, 4000), Z = num(d[3], -4000, 4000), k = Math.min(1, dt * 8), lim = v => Math.max(-90, Math.min(90, v)); f.vel ||= [0, 0, 0]; if (f.was) { f.vel[0] += (lim((X - f.x) / dt) - f.vel[0]) * k; f.vel[1] += (lim((Y - f.y) / dt) - f.vel[1]) * k; f.vel[2] += (lim((Z - f.z) / dt) - f.vel[2]) * k; } f.was = 1; f.sp = Math.hypot(...f.vel); }
       f.x = num(d[1], -4000, 4000); f.y = num(d[2], -500, 4000); f.z = num(d[3], -4000, 4000);
       f.body ||= KQ.actor(f.look); const b = f.body; b.look = f.look; b.gun = f.gun ?? -1; b.pilot = 0; b.cr = 0; b.dead = f.dead ? 1 : 0;
       if (m == "p") { later.push(f); continue; }
-      b.hide = m == "s"; b.lean = b.roll = 0; b.x = f.x; b.y = f.y; b.z = f.z;
+      const seen = !f.foe || Math.hypot(f.x - sim.cam.position.x, f.z - sim.cam.position.z) < (m == "f" || m == "s" ? 700 : 250); f.shown = seen; b.hide = m == "s" || !seen; b.lean = b.roll = 0; b.x = f.x; b.y = f.y; b.z = f.z;
       f.top = 2.05;
       b.gest = false;
       if (m == "w") { b.mode = "me"; b.yaw = d[4]; b.aim = d[7] ?? d[4]; b.pitch = num(d[8], -1.4, 1.4); b.cr = num(d[9], 0, 1); b.sw = num(d[5], 0, 1); b.gait = d[6]; b.gest = f.level > .02 && b.sw < .3; }
       else if (m == "b" || m == "c") {
         const kind = m == "b" ? "bike" : "cycle", g = model(f, kind), h = d[4], lean = num(d[5], -.6, .6), v = num(d[6], -40, 40);
-        g.root.visible = true; const ry = sim.rec.wild.seat(g.root, kind, f.x, f.y, f.z, h);
+        g.root.visible = seen; const ry = sim.rec.wild.seat(g.root, kind, f.x, f.y, f.z, h);
         g.tilt.rotation.z = -lean; g.steer.rotation.y = num(d[8], -.6, .6);
         const turn = v * dt / (m == "b" ? .3 : .354), sb = m == "b" ? .34 : .24; g.front.rotation.x += turn; g.rear.rotation.x += turn;
         b.mode = "ride"; b.kind = kind; b.x = f.x - Math.sin(h) * sb; b.z = f.z - Math.cos(h) * sb; b.y = ry + (m == "b" ? .17 : .19); b.yaw = h; b.aim = d[9] ?? h; b.pitch = num(d[10], -1.4, 1.4); b.lean = .2; b.roll = -lean; b.gait = d[7]; b.sw = 0;
         f.top = 2.3;
-      } else if (m == "s") { const u = model(f, "ufo"); u.visible = true; u.position.set(f.x, f.y + .95, f.z); u.rotation.set(0, d[4], 0); f.top = 2.2; }
+      } else if (m == "s") { const u = model(f, "ufo"); u.visible = seen; u.position.set(f.x, f.y + .95, f.z); u.rotation.set(0, d[4], 0); f.top = 2.2; }
       else {
-        const p = model(f, "plane"); p.root.visible = true; p.root.position.set(f.x, f.y, f.z); p.root.quaternion.set(d[4], d[5], d[6], d[7]).normalize(); p.pilot.visible = false; KQ.seatPilot(b, f, p.root.quaternion);
+        const p = model(f, "plane"); p.root.visible = seen; p.root.position.set(f.x, f.y, f.z); p.root.quaternion.set(d[4], d[5], d[6], d[7]).normalize(); p.pilot.visible = false; KQ.seatPilot(b, f, p.root.quaternion);
         p.update({ rpm: num(d[8], 0, 4000), v: num(d[9], 0, 120), cr: 0, cp: 0, cy: 0, thr: .6, agl: 0, vs: 0, bank: 0, pitch: 0, hdg: 0, wheel: 0 }, now / 1000, dt); f.top = 2.6;
       }
       place(f);
@@ -1297,7 +2352,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     for (const f of later) {
       const b = f.body, o = friends.get(f.on), v = f.on === G.id ? PL.mine() : o && PL.theirs(o); f.top = 2.1; f.ride = o ? o.name : f.on === G.id ? "you" : "";
       b.aim = wrap(d(f)[4] + Math.PI); b.pitch = num(d(f)[5], -1.4, 1.4); if (!v) { b.hide = true; place(f); continue; }
-      const s = PL.seat(v); b.hide = v.k == "s"; b.gest = false; b.sw = 0; b.gait = 0; b.x = s.x; b.y = s.y; b.z = s.z; b.yaw = s.yaw; b.lean = s.lean; b.roll = s.roll; b.mode = s.mode; b.kind = s.kind; f.x = s.x; f.y = s.y; f.z = s.z; f.top = v.k == "f" ? 1.6 : 1.95; place(f);
+      const s = PL.seat(v); b.hide = v.k == "s" || f.foe && !f.shown; b.gest = false; b.sw = 0; b.gait = 0; b.x = s.x; b.y = s.y; b.z = s.z; b.yaw = s.yaw; b.lean = s.lean; b.roll = s.roll; b.mode = s.mode; b.kind = s.kind; f.x = s.x; f.y = s.y; f.z = s.z; f.top = v.k == "f" ? 1.6 : 1.95; place(f);
     }
   }
   function labels() {
@@ -1305,7 +2360,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     const c = sim.cam, now = performance.now(), v = kit.vec;
     for (const f of friends.values()) {
       const d = f.cur; let on = false;
-      if (d && f.name) {
+      if (d && f.name && !f.foe) {
         const m = c.matrixWorldInverse.elements, y = f.y + f.top; v.set(f.x, y, f.z);
         const depth = -(m[2] * f.x + m[6] * y + m[10] * f.z + m[14]), dist = v.distanceTo(c.position);
         v.project(c);
@@ -1327,7 +2382,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   function map(g, scale, mid, ox, oz) {
     if (!room) return;
     g.save(); g.lineWidth = 3; g.strokeStyle = "#fff"; g.textAlign = "center"; g.font = '700 17px "Baloo 2",sans-serif';
-    for (const f of friends.values()) if (f.cur) {
+    for (const f of friends.values()) if (f.cur && !f.foe && f.name) {
       let x = (f.x - ox) * scale, y = (f.z - oz) * scale; const l = Math.hypot(x, y), lim = mid - 16; if (l > lim) { x *= lim / l; y *= lim / l; }
       g.fillStyle = "#1f9d4d"; g.beginPath(); g.arc(mid + x, mid + y, 9, 0, 7); g.fill(); g.stroke();
       const n = f.name.slice(0, 10), ty = mid + y + (y > lim - 30 ? -14 : 26); g.strokeStyle = "#16213f"; g.strokeText(n, mid + x, ty); g.fillStyle = "#fff"; g.fillText(n, mid + x, ty); g.strokeStyle = "#fff";
@@ -1347,7 +2402,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       if (!room) { s.getTracks().forEach(t => t.stop()); return; }
       stream = s; s.getAudioTracks()[0].onended = micOff;
-      if (friends.size) await room.addStream(s);
+      for (const f of mates()) await room.addStream(s, { target: f.id });
     } catch (e) {
       console.warn(e);
       const no = !navigator.mediaDevices || e.name == "NotAllowedError" || e.name == "SecurityError";
@@ -1400,7 +2455,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (e.key == "Escape") { el.line.value = ""; el.line.blur(); }
     if (e.key != "Enter" || e.isComposing) return;
     const t = text(el.line.value, 200); el.line.value = ""; el.line.blur();
-    if (t && room) { note("You", t); send.c.send(t).catch(() => {}); }
+    if (t && room) { note("You", t); if (VS) for (const f of mates()) send.c.send(t, { target: f.id }).catch(() => {}); else send.c.send(t).catch(() => {}); }
   };
   el.line.onblur = () => { el.line.hidden = true; };
 
@@ -1410,13 +2465,14 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   function shut() { el.box.hidden = true; document.activeElement?.blur?.(); }
   function status() {
     const up = BRIDGE.up + Object.values(NET.getRelaySockets()).filter(s => s.readyState == 1).length, age = (performance.now() - joinedAt) / 1000;
+    if (VS) return friends.size ? "" : up ? `Waiting for other players. Send a link to your friends, or to somebody in ${sideName(1 - mine)}.` : age > 15 ? "Cannot reach the meeting service. Check your internet." : "Connecting…";
     if (friends.size) return "Connected. Everyone who opens your link can join.";
-    if (up) return age > 60 ? "Nobody else from your group is here. Send the link below to your friends again: everybody must have opened this same link, and must reload the page after an update." : "Ready. Friends who opened your link once only press Play with friends only.";
+    if (up) return age > 60 ? "Nobody else from your group is here. Send the link below to your friends again: everybody must have opened this same link, and must reload the page after an update." : "Ready. Friends who opened your link once only press Play with friends.";
     return age > 15 ? "Cannot reach the meeting service. Check your internet, or open the game file directly in your browser instead of a preview." : "Connecting…";
   }
   function paint() {
     el.out.hidden = !!room; el.in.hidden = !room;
-    $("#bpals").textContent = room ? `Friends: ${friends.size}` : "Friends"; $("#bpals").setAttribute("aria-pressed", !!room);
+    $("#bpals").textContent = room ? VS ? `Team: ${1 + mates().length}` : `Friends: ${friends.size}` : VS ? "Team" : "Friends"; $("#bpals").setAttribute("aria-pressed", !!room);
     el.mic.textContent = stream ? "Mic: on" : "Mic: off"; el.mic.setAttribute("aria-pressed", !!stream);
     $("#gmic").textContent = stream ? "Turn microphone off" : "Turn microphone on";
     if (!room || el.box.hidden) return; if ($("#gpub").checked != pub) $("#gpub").checked = pub;
@@ -1424,7 +2480,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     const far = [...friends.values()].some(f => f.server), net = far ? "Somebody cannot be reached directly, so the game goes through a free public server. Talking by microphone needs the direct way; messages with Y work." : BRIDGE.up ? "If a direct connection is blocked, the game goes through a free public server." : relayState == "ready" ? "Relay: ready. Used only if a direct connection is blocked." : "No way around a blocked connection was found yet. Direct connections can still work.";
     if ($("#gnet").textContent != net) $("#gnet").textContent = net;
     if (web) { const l = linkOf(); if ($("#gshow").textContent != l) $("#gshow").textContent = l; } else $("#gshow").textContent = spaced(code); const st = status(); if (el.state.textContent != st) el.state.textContent = st;
-    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...[...friends.values()].filter(f => f.name).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the spaceship", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.server ? ", through a server" : f.relayed ? ", through the relay" : ""), f)));
+    el.list.replaceChildren(row(myName(), "you" + (stream ? ", microphone on" : ""), null), ...(VS ? mates() : [...friends.values()].filter(f => f.name)).map(f => row(f.name, (f.away ? "away" : ({ w: "walking around", b: "on a motorcycle", c: "on a bicycle", s: "in the spaceship", f: "flying the plane", p: "riding with " + (f.ride || "a friend") })[f.cur?.[0]] || "joining") + (f.mic ? ", microphone on" : "") + (f.server ? ", through a server" : f.relayed ? ", through the relay" : ""), f)), ...(VS ? [row(`From ${sideName(1 - mine)}`, rivals().length ? rivals().length + (rivals().length == 1 ? " player" : " players") : "nobody yet", null)] : []));
   }
   function row(name, what, f) {
     const li = document.createElement("li"), s = document.createElement("small"); s.textContent = what; li.append(name, s);
@@ -1432,14 +2488,14 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     return li;
   }
   const web = /^https?:$/.test(location.protocol) && window.top == window;
-  const linkOf = () => location.href.split("#")[0] + "#join-" + code + (window.PLACE.custom ? "@" + window.PLACE.link : "");
-  async function copy() {
-    const t = web ? linkOf() : spaced(code); let ok = false;
+  const linkOf = () => VS ? VS.invite(0) : location.href.split("#")[0] + "#join-" + code + (window.PLACE.custom ? "@" + window.PLACE.link : "");
+  async function copy(k) {
+    const t = VS ? VS.invite(k === 1 ? 1 : 0) : web ? linkOf() : spaced(code); let ok = false;
     try { await navigator.clipboard.writeText(t); ok = true; }
     catch { const a = document.createElement("textarea"); a.value = t; el.box.append(a); a.select(); try { ok = document.execCommand("copy"); } catch {} a.remove(); }
-    const b = $("#gcopy"); b.textContent = ok ? "Copied" : "Mark the link above and copy it"; setTimeout(() => b.textContent = word, 2500);
+    const b = $(k === 1 ? "#gcopy2" : "#gcopy"), w0 = k === 1 ? word2 : word; b.textContent = ok ? "Copied" : "Mark the link above and copy it"; setTimeout(() => b.textContent = w0, 2500);
   }
-  const word = web ? "Copy link" : "Copy code"; $("#gcopy").textContent = word; $("#gfile").hidden = web; $("#gonce").textContent = web ? "Send this link to your friends once. After that, each of you presses Start game or Play with friends only." : "This page is opened from a file, so it has no link. Friends can type this code once; the game then remembers it.";
+  const word = VS ? "Copy link for " + sideName(mine) : web ? "Copy link" : "Copy code", word2 = VS ? "Copy link for " + sideName(1 - mine) : ""; if (VS) { $("#group").classList.add("vs"); $("#group h2:not(#gtitle)").textContent = sideName(mine) + " against " + sideName(1 - mine); const b = $("#gcopy2"); b.hidden = false; b.textContent = word2; b.onclick = () => copy(1); } $("#gcopy").textContent = word; $("#gfile").hidden = web; $("#gonce").textContent = VS ? `Up to 4 players on each side. Players from ${sideName(1 - mine)} see only your village, never your name or your place on the map.` : web ? "Send this link to your friends once. After that, each of you presses Start game or Play with friends." : "This page is opened from a file, so it has no link. Friends can type this code once; the game then remembers it.";
 
   el.name.value = store("sulambiName") || "";
   $("#gturn").value = store("sulambiTurn") || "";
@@ -1448,7 +2504,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   $("#gnew").onclick = () => enter(saved() || fresh());
   /* a new link, when the old one reached somebody who should not have it */
   let sure = 0; $("#gfresh").onclick = async () => { const b = $("#gfresh"); if (performance.now() > sure) { sure = performance.now() + 5000; b.textContent = "Old link stops working. Sure?"; setTimeout(() => b.textContent = "New group", 5000); return; } sure = 0; b.textContent = "New group"; leave(); await new Promise(r => setTimeout(r, 300)); enter(fresh()); };
-  $("#gleave").onclick = leave; $("#gcopy").onclick = copy; $("#gmic").onclick = el.mic.onclick = micToggle; $("#bchat").onclick = write;
+  $("#gleave").onclick = leave; $("#gcopy").onclick = () => copy(); $("#gmic").onclick = el.mic.onclick = micToggle; $("#bchat").onclick = write;
   $("#bpals").onclick = () => el.box.hidden ? open() : shut(); document.querySelectorAll(".gclose").forEach(b => b.onclick = shut);
   /* one press: straight into my group; the window opens only when there is no name or group yet */
   $("#gopals").onclick = () => { pub = false; autoStart = false; if (saved()) { entry = true; enter(saved()); } else open(); };
@@ -1462,10 +2518,10 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     else if (e.code == "KeyY" && room) { e.preventDefault(); write(); }
     else if (e.code == "Escape" && !el.box.hidden) shut();
   });
-  addEventListener("pagehide", () => { if (wall && adGone) wall.bye(); if (porch) porch.R.leave().catch(() => {}); if (room) room.leave().catch(() => {}); });
+  addEventListener("pagehide", () => { if (bwall && VS && room) bwall.bye(); if (wall && adGone) wall.bye(); if (porch) porch.R.leave().catch(() => {}); if (room) room.leave().catch(() => {}); });
   /* opened by a friend's link: that group is mine from now on */
   const asked = /^#join-([a-z0-9]{8})(?:@|$)/i.exec(location.hash);
-  if (asked) { keep(tidy(asked[1])); $("#gtitle").textContent = "Play with your friends"; $("#gnew").textContent = "Play together"; } else if (saved()) $("#gnew").textContent = "Play with friends only";
+  if (asked) { keep(tidy(asked[1])); $("#gtitle").textContent = "Play with your friends"; $("#gnew").textContent = "Play together"; } else if (saved()) $("#gnew").textContent = "Play with friends";
   const home = $("#hname"); if (home) { home.value = el.name.value; home.oninput = () => { el.name.value = home.value; store("sulambiName", home.value); }; home.onkeydown = e => e.stopPropagation(); el.name.addEventListener("input", () => home.value = el.name.value); }
   label(); paint();
 })();
@@ -1480,7 +2536,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
 #fire{display:none}
 @media(pointer:coarse){#life{left:12px;bottom:auto;top:186px;min-width:120px;padding:5px 10px 7px}.walking #fire{display:block;position:fixed;right:108px;bottom:88px;width:78px;height:78px;border-radius:50%;background:#b3261edd;color:#fff}}
 </style>
-<div id="hurt"></div><div id="cross" hidden></div>
+<div id="vs" hidden><b></b><small></small></div><div id="hurt"></div><div id="cross" hidden></div>
 <div id="life" hidden><span></span><div><i></i></div><b></b></div>
 <script>/* Shooting, health and spaceship battles.
    Each game decides only about its own player: what it was hit by, and whether that was the end. */
@@ -1496,7 +2552,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
   const BODY = [[.35, .3, .8], [.85, .36, 1], [1.28, .36, 1], [1.7, .2, 2]], LOW = [[.3, .36, .8], [.72, .38, 1], [1.12, .22, 2]], RIDER = [[.6, .7, .7], [1.2, .45, 1], [1.72, .24, 2]];
   const balls = f => { const m = f.cur[0]; return m == "s" ? [[.95, 2.5, 1]] : m == "f" ? [[.4, 2.7, 1]] : m == "w" ? f.cur[9] > .5 ? LOW : BODY : RIDER; };
   const target = f => { const b = f.body; return f.cur[0] == "p" && b ? b : f; };
-  const foes = () => group().filter(f => f.cur && !f.away && !f.dead && !f.falling && f.id !== PL().id && (f.cur[0] == "p" ? f.body && !f.body.hide : "wbcsf".includes(f.cur[0])));
+  const foes = () => group().filter(f => f.cur && (!P().vs || f.foe) && !f.away && !f.dead && !f.falling && f.id !== PL().id && (f.cur[0] == "p" ? f.body && !f.body.hide : "wbcsf".includes(f.cur[0])));
   const G = window.wild = { wade: () => (W.wet || 0) > .03, splash, tick, bump, aim, map() {}, hear, fall, crash: (x, y, z) => { puff("spark", x, y, z, 18, 11, 1.3, .7); puff("smoke", x, y + .5, z, 10, 4, 2.6, 1.9); puff("dust", x, y, z, 12, 7, 2.2, 1.1); splash(x, z, 8); }, get falling() { return !!downed; }, broken, hitMe, shotsNow: () => bolts.filter(b => b.on), state: () => ({ health, hull, score: { ...score }, downed: !!downed, dead: !!W.dead, clock, shots, bolts: bolts.filter(b => b.on).length }) };
 
   /* ---------- Things to draw: bullets, arrows, grenades, sparks, smoke ---------- */
@@ -1742,12 +2798,12 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     /* killed: fall where I stand, come back after four seconds without the gun */
     health = 0; if (sim.ride.pillion.on || sim.ride.cur) sim.ride.off?.();
     W.dead = true; W.crouch = false; died = clock; third = W.third; sim.setThird(true); firing = false; KQ.me.gun = -1; KQ.me.yaw = W.yaw + Math.PI; W.vx = W.vz = 0;
-    const name = f ? f.name || "A friend" : ""; sim.toast(f ? name + " killed you" : "Your own grenade got you", "You are back in a moment.");
+    const name = f ? P().cap(f.name || "A friend") : ""; if (f?.foe) P().point(1 - P().mine); sim.toast(f ? name + " killed you" : "Your own grenade got you", "You are back in a moment.");
     P()?.tell?.("g", { d: 2, by: f ? f.id : "" }); P()?.note?.(null, f ? name + " killed you" : "You were caught by your own grenade"); P()?.hello?.();
   }
   function comeBack() {
     W.dead = false; health = 100; safe = clock + 4; sim.setThird(third);
-    let x = 0, z = 0; for (let i = 0; i < 40; i++) { const a = rnd(0, 6.28), r = rnd(4, 45), u = Math.cos(a) * r, v = Math.sin(a) * r; if (K.free(u, v)) { x = u; z = v; break; } }
+    const [hx, hz] = window.PLACE.home || [0, 0]; let x = hx, z = hz; for (let i = 0; i < 40; i++) { const a = rnd(0, 6.28), r = rnd(4, 45), u = hx + Math.cos(a) * r, v = hz + Math.sin(a) * r; if (K.free(u, v)) { x = u; z = v; break; } }
     sim.goPlace({ id: "friend", x, z }); P()?.tell?.("g", { d: 3 }); P()?.hello?.();
   }
   // A ship struck something solid: sparks, and damage when it was fast.
@@ -1762,7 +2818,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (!ufo().on || downed || shield > clock) return;
     hull -= dmg; hurtAt = clock; audio.thud(1); puff("spark", W.x, W.y + .9, W.z, 7, 6, .7, .4);
     if (hull > 0) return;
-    hull = 0; enemy = f.name || "a friend"; downed = { x: vel[0], y: Math.min(0, vel[1]), z: vel[2], puff: 0, t: 0 };
+    hull = 0; enemy = P().cap(f.name || "a friend"); if (f.foe) P().point(1 - P().mine); downed = { x: vel[0], y: Math.min(0, vel[1]), z: vel[2], puff: 0, t: 0 };
     audio.tone(620, 1.6, .16, "sawtooth", 70);
     sim.toast(enemy + " shot you down!", "Your spaceship is falling.");
     P().tell("g", { d: 1, by: f.id }); P().note(null, enemy + " shot you down");
@@ -1777,7 +2833,7 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
     if (T.y > g + .15 && d.t < 14) return;
     downed = null; repair = clock + 8; safe = clock + 6; audio.crash();
     puff("spark", T.x, T.y + .8, T.z, 22, 13, 1.6, .8); puff("smoke", T.x, T.y + 1, T.z, 14, 5, 3, 2); puff("dust", T.x, T.y + .3, T.z, 12, 7, 2.6, 1.2);
-    const r = Math.hypot(T.x, T.z), k = r > 940 ? 940 / r : 1, x = T.x * k, z = T.z * k;
+    const e0 = sim.edge?.(T.x, T.z) || [0, 0], r = Math.hypot(T.x - e0[0], T.z - e0[1]), k = r > 925 ? 925 / r : 1, x = e0[0] + (T.x - e0[0]) * k, z = e0[1] + (T.z - e0[1]) * k;
     ufo().crash(k < 1 ? null : x, z); T.y = T.eye = K.height(x, z); T.x = x; T.z = z;
     sim.goPlace({ id: "friend", x, z });
     P()?.tell?.("g", { d: 0 });
@@ -1797,17 +2853,18 @@ el.chat.hidden = true; el.mic.hidden = true; $("#bchat").hidden = true; el.chat.
       if (tip && Math.hypot(tip.x - q7[0], tip.y - q7[1], tip.z - q7[2]) < 1.6) { q7[0] = tip.x; q7[1] = tip.y; q7[2] = tip.z; }
       bolt(d[0], ...q7, false, tip ? v => f.body && KQ.muzzle(false, v, f.body) : null);
     } else if (n == "h") {
-      if (!Array.isArray(d) || d[0] != "x" || !Number.isFinite(d[1]) || f.dead) return;
+      if (P().vs && !f.foe || !Array.isArray(d) || d[0] != "x" || !Number.isFinite(d[1]) || f.dead) return;
       f.hits = (f.hits || []).filter(t => clock - t < 1); if (f.hits.length > 30) return; f.hits.push(clock);
       if (f.cur && f.id !== PL().id && !(f.cur[0] == "p" && f.on === P().id)) hitMe(f, clamp(d[1], 1, 150));
     } else if (n == "g" && d && typeof d == "object") {
       if (d.d === 3) { f.dead = false; return; }
       if (d.d === 2 && f.cur && "wbcp".includes(f.cur[0])) { f.dead = true; f.deadAt = clock; }
       if (d.d !== 2) f.falling = d.d === 1;
+      if ((d.d === 1 || d.d === 2) && P().vs && d.by) { const k = d.by === P().id ? P().mine : (g => g ? g.foe ? 1 - P().mine : P().mine : -1)(group().find(g => g.id === d.by)), v = f.foe ? 1 - P().mine : P().mine; if (k >= 0 && k !== v) P().point(k); }
       if (d.d === 1) {
         if (d.by === P().id) { score.ufos++; audio.cheer(); sim.toast("You shot down " + (f.name || "a friend") + "!", "Kills: " + score.ufos); P().note(null, "You shot down " + f.name); }
-        else P().note(null, (f.name || "A friend") + " was shot down");
-      } else if (d.d === 2) { if (d.by === P().id) { score.ufos++; audio.cheer(); sim.toast("You killed " + (f.name || "a friend") + "!", "Kills: " + score.ufos); } else P().note(null, (f.name || "A friend") + " was killed"); }
+        else P().note(null, P().cap(f.name || "A friend") + " was shot down");
+      } else if (d.d === 2) { if (d.by === P().id) { score.ufos++; audio.cheer(); sim.toast("You killed " + (f.name || "a friend") + "!", "Kills: " + score.ufos); } else P().note(null, P().cap(f.name || "A friend") + " was killed"); }
       else if (f.cur) { puff("spark", f.x, f.y + .8, f.z, 16, 11, 1.4, .8); puff("smoke", f.x, f.y + 1, f.z, 8, 4, 4, 2); const k = near(f.x, f.z); if (k > .05) audio.hiss(.9, .5 * k, 1300); }
     }
   }
